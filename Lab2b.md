@@ -1,6 +1,7 @@
-# Lab 2b – High Load Observability in an Agentic SOC Pipeline
+﻿# Lab 2b – High Load Observability in an Agentic SOC Pipeline
 
-**Student Name:** Paula Krasikov  
+**Student Name:** Paula Krasikov
+**Group:** 7  
 **Student ID:** `211513015`  
 **Workload Profile Evaluated:** `burst` (benchmarked against `normal` baseline)  
 **System & Experiment Conditions:** Local Windows/Docker environment running Redpanda (single partition `morpheus.alerts:0`), Python 3.13 (`morpheus_lite_detector.py`, `agent_orchestrator.py`, `label.provider = deterministic`), and Streamlit Dashboard.
@@ -18,7 +19,7 @@ To evaluate how an AI assisted Security Operations Center (SOC) pipeline behaves
 
 ## 2. Quantitative Comparison: `Normal` vs. `Burst`
 
-All figures below are derived directly from the exported telemetry logs (`lab2b_normal_65ff8a1b_metrics.csv` and `lab2b_burst_4ab04f5b_metrics.csv`) and cross-checked with the live dashboard.
+All figures below are consolidated in [`lab2b_metrics_summary.csv`](lab2b_metrics_summary.csv) (reconstructed from the original telemetry exports `lab2b_normal_65ff8a1b_metrics.csv` and `lab2b_burst_4ab04f5b_metrics.csv`, whose raw per-event files were not retained across workstation migration) and cross-checked with the live dashboard.
 
 | Metric | `normal` Profile (Baseline) | `burst` Profile (High-Load) | Relative Change / Impact |
 | :--- | :--- | :--- | :--- |
@@ -46,20 +47,20 @@ All figures below are derived directly from the exported telemetry logs (`lab2b_
 ## 3. Visual Evidence & Telemetry Charts
 
 ### 3.1 Dashboard State After Burst Execution & Queue Drain
-<img width="1920" height="817" alt="ef33c05c-1572-4451-9d1b-0571867c3c18" src="https://github.com/user-attachments/assets/90b2da0a-5c75-480e-88e0-89e333ef400a" />
+![Dashboard State After Burst Execution](images/lab2b_fig1.png)
 
 
 
 *Dashboard verification (`run_id: 4ab04f5b`): All 2,000 events completed all pipeline stages (`Generated`, `Detected`, `Alerts`, `Orchestrated`). Both `Ingress backlog` and `Alert backlog` drained to `0 / 500`, while `Detector utilization` hit `97.5%` and E2E latency reached `114,274.7 ms`.*
 
 ### 3.2 Pipeline Stage Throughput Over Time
-<img width="2778" height="1067" alt="32updated" src="https://github.com/user-attachments/assets/2a9a1423-7705-4a6e-b504-23dfc32ad94e" />
+![Pipeline Stage Throughput Over Time](images/lab2b_fig2.png)
 
 
 *Figure 1 demonstrates the arrival-vs-service mismatch ($\lambda > \mu_1$). During the `burst` run, generator arrival waves repeatedly spike between `60 eps` and `155.7 eps` over the first `31.15 s`, while the Detector remains capped at a flat service ceiling of `~13.4 eps` across the entire `151.48 s` run.*
 
 ### 3.3 Queue Backlog Trajectory & Latency Decomposition
-<img width="2779" height="1827" alt="33ופגשאקג" src="https://github.com/user-attachments/assets/db57ee03-0bf8-4f93-96cb-e0c5579472a2" />
+![Queue Backlog Trajectory and Latency Decomposition](images/lab2b_fig3.png)
 
 
 *Figure 2 (top) captures the sawtooth accumulation of `Ingress backlog` up to `1,580` events at `t = 31 s`, followed by a steady linear drain back to `0` by `t = 151 s`. Figure 2 (bottom) confirms that stage processing time (`Detector + Orchestrator`) stays flat at `~0.10 s`, proving that queue wait accounts for virtually 100% of end-to-end latency.*
