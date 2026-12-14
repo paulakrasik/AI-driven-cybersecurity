@@ -1,4 +1,6 @@
 ﻿# Lab 4 - LLM Agent Workflow: CyberGuard Triage Assistant
+---
+*Student:*  Paula Krasikov 
 
 ## Overview
 This project implements CyberGuard Triage Assistant (HIT-SOC-LAB), a two-agent defensive cybersecurity workflow built with pydantic-ai and Streamlit. The application separates policy enforcement (Defender) from task execution (Triage agent) and connects to a deterministic Python alert database (alerts.py) with strict read-only boundaries.
