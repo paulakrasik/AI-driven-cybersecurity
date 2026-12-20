@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "feature_columns": [
+    "requests_per_min",
+    "mean_inter_req_sec",
+    "inter_req_cv",
+    "page_seq_entropy",
+    "unique_pages_ratio",
+    "direct_checkout_ratio",
+    "checkout_fill_sec",
+    "accounts_per_ip",
+    "failed_logins",
+    "session_duration_sec",
+    "header_anomaly_score"
+  ],
+  "meta_columns": [
+    "session_id",
+    "drop_id",
+    "split",
+    "population",
+    "sub_population",
+    "label",
+    "ip_cluster_id",
+    "account_id"
+  ],
+  "splits": [
+    {
+      "name": "train",
+      "drop_ids": [
+        "drop_01",
+        "drop_02",
+        "drop_03",
+        "drop_04"
+      ],
+      "sessions_per_drop": 800,
+      "sub_population_weights": {
+        "casual_buyer": 0.48,
+        "anxious_refresher": 0.12,
+        "shared_nat_mobile": 0.1,
+        "naive_scalper": 0.18,
+        "stealth_scalper": 0.12
+      },
+      "is_ood": false
+    },
+    {
+      "name": "calibration",
+      "drop_ids": [
+        "drop_05",
+        "drop_06"
+      ],
+      "sessions_per_drop": 600,
+      "sub_population_weights": {
+        "casual_buyer": 0.48,
+        "anxious_refresher": 0.12,
+        "shared_nat_mobile": 0.1,
+        "naive_scalper": 0.18,
+        "stealth_scalper": 0.12
+      },
+      "is_ood": false
+    },
+    {
+      "name": "test_in_dist",
+      "drop_ids": [
+        "drop_07",
+        "drop_08"
+      ],
+      "sessions_per_drop": 800,
+      "sub_population_weights": {
+        "casual_buyer": 0.48,
+        "anxious_refresher": 0.12,
+        "shared_nat_mobile": 0.1,
+        "naive_scalper": 0.18,
+        "stealth_scalper": 0.12
+      },
+      "is_ood": false
+    },
+    {
+      "name": "test_ood_drop",
+      "drop_ids": [
+        "drop_09",
+        "drop_10"
+      ],
+      "sessions_per_drop": 800,
+      "sub_population_weights": {
+        "casual_buyer": 0.3,
+        "anxious_refresher": 0.22,
+        "shared_nat_mobile": 0.15,
+        "naive_scalper": 0.09,
+        "stealth_scalper_ood": 0.24
+      },
+      "is_ood": true
+    }
+  ]
+}

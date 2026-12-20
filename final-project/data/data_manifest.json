@@ -1,0 +1,75 @@
+{
+  "seed": 42,
+  "files": {
+    "train.csv": {
+      "rows": 3200,
+      "human_rows": 2213,
+      "bot_rows": 987,
+      "drop_ids": [
+        "drop_01",
+        "drop_02",
+        "drop_03",
+        "drop_04"
+      ],
+      "sub_populations": {
+        "anxious_refresher": 406,
+        "casual_buyer": 1526,
+        "naive_scalper": 616,
+        "shared_nat_mobile": 281,
+        "stealth_scalper": 371
+      },
+      "sha256": "560428a09a4a7173fdfa3dbe0237142e123dd0ad431fe5f40024db7cb47c7708"
+    },
+    "calibration.csv": {
+      "rows": 1200,
+      "human_rows": 826,
+      "bot_rows": 374,
+      "drop_ids": [
+        "drop_05",
+        "drop_06"
+      ],
+      "sub_populations": {
+        "anxious_refresher": 121,
+        "casual_buyer": 577,
+        "naive_scalper": 243,
+        "shared_nat_mobile": 128,
+        "stealth_scalper": 131
+      },
+      "sha256": "59de585485d0dc201d4cb5c59761086d28057d84a651808086314e75a4626631"
+    },
+    "test_in_dist.csv": {
+      "rows": 1600,
+      "human_rows": 1112,
+      "bot_rows": 488,
+      "drop_ids": [
+        "drop_07",
+        "drop_08"
+      ],
+      "sub_populations": {
+        "anxious_refresher": 187,
+        "casual_buyer": 760,
+        "naive_scalper": 289,
+        "shared_nat_mobile": 165,
+        "stealth_scalper": 199
+      },
+      "sha256": "44193330855c1f5cde7f6a00929a56dd7fc8ec461de38eeef127d77129384e4f"
+    },
+    "test_ood_drop.csv": {
+      "rows": 1600,
+      "human_rows": 1066,
+      "bot_rows": 534,
+      "drop_ids": [
+        "drop_09",
+        "drop_10"
+      ],
+      "sub_populations": {
+        "anxious_refresher": 344,
+        "casual_buyer": 486,
+        "naive_scalper": 151,
+        "shared_nat_mobile": 236,
+        "stealth_scalper_ood": 383
+      },
+      "sha256": "31dbf2c7f2076ee1fee4a0bccd6e72c9fdd492da6880d0d23f479b1dd3bb36b6"
+    }
+  }
+}

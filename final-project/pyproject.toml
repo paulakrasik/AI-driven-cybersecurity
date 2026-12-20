@@ -1,0 +1,25 @@
+[project]
+name = "launch-queue-bot-defense"
+version = "0.3.0"
+description = "Behavioral bot detection and adversarial ML in simulated product-launch queues (HIT AI-Driven Cybersecurity Final Project)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scikit-learn>=1.4.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+m4 = [
+    "shap>=0.45.0",
+    "jupyter>=1.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
