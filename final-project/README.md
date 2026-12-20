@@ -3,7 +3,7 @@
 **HIT — AI-Driven Cybersecurity | Final Project (Type 2: Integrated Project)**
 - **Author:** Paula Krasikov (Group 7 — Solo Project)
 - **Instructor:** Dr. Andrei Kojukhov
-- **Current Milestone Status:** M1 Approved (96 formative) · **M2 & M3 Submitted (2026-12-20)**
+- **Current Milestone Status:** M1 Approved · **M2 & M3 Submitted (2026-12-20)**
 
 > **Safety & Ethics Scope:** This project operates **100% locally in an isolated synthetic simulation**. It never connects to live retail websites, uses no real customer data or credentials, and executes no automated real-world account bans.
 
