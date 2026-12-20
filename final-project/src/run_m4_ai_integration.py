@@ -59,12 +59,14 @@ def evaluate_four_models_for_seed(seed: int) -> tuple[Dict[str, pd.DataFrame], L
     for model in _build_four_models(seed=seed):
         model.fit(train_df)
         cal_scores = model.score(cal_df)
+        train_scores = model.score(train_df)
         id_scores = model.score(test_id_df)
         ood_scores = model.score(test_ood_df)
 
         for budget in FPR_BUDGETS:
             thresh = calibrate_threshold_for_fpr(cal_scores, cal_y, target_fpr=budget)
             for split_name, df_s, sc in (
+                ("train", train_df, train_scores),
                 ("calibration", cal_df, cal_scores),
                 ("test_in_dist", test_id_df, id_scores),
                 ("test_ood_drop", test_ood_df, ood_scores),
@@ -242,6 +244,31 @@ def main() -> None:
     splits_42, rows_42 = evaluate_four_models_for_seed(seed=DEFAULT_SEED)
     df_42 = pd.DataFrame(rows_42)
     df_42.to_csv(RESULTS_DIR / "m4_four_model_comparison.csv", index=False)
+
+    # Save explicit Train vs Cal vs Test ID vs Test OOD overfitting audit (Seed 42, 5% budget)
+    audit_rows = []
+    sub5 = df_42[df_42["fpr_budget"] == 0.05]
+    for m_name in ("rule_baseline", "isolation_forest", "autoencoder", "random_forest"):
+        m_sub = sub5[sub5["model"] == m_name].set_index("split")
+        audit_rows.append(
+            {
+                "model": m_name,
+                "train_roc_auc": float(m_sub.loc["train", "roc_auc"]),
+                "cal_roc_auc": float(m_sub.loc["calibration", "roc_auc"]),
+                "test_id_roc_auc": float(m_sub.loc["test_in_dist", "roc_auc"]),
+                "test_ood_roc_auc": float(m_sub.loc["test_ood_drop", "roc_auc"]),
+                "auc_gap_train_vs_id": round(float(m_sub.loc["train", "roc_auc"] - m_sub.loc["test_in_dist", "roc_auc"]), 4),
+                "train_f1": float(m_sub.loc["train", "f1"]),
+                "test_id_f1": float(m_sub.loc["test_in_dist", "f1"]),
+                "test_ood_f1": float(m_sub.loc["test_ood_drop", "f1"]),
+                "f1_gap_train_vs_id": round(float(m_sub.loc["train", "f1"] - m_sub.loc["test_in_dist", "f1"]), 4),
+                "train_human_fpr": float(m_sub.loc["train", "fpr_human_overall"]),
+                "test_id_human_fpr": float(m_sub.loc["test_in_dist", "fpr_human_overall"]),
+                "test_ood_human_fpr": float(m_sub.loc["test_ood_drop", "fpr_human_overall"]),
+            }
+        )
+    audit_df = pd.DataFrame(audit_rows)
+    audit_df.to_csv(RESULTS_DIR / "m4_overfitting_audit.csv", index=False)
 
     all_rows = list(rows_42)
     for s in MULTI_SEEDS:

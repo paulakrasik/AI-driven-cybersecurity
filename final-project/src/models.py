@@ -192,8 +192,8 @@ class RandomForestDetector(BaseBotDetector):
         self.n_estimators = n_estimators
         self.model = RandomForestClassifier(
             n_estimators=n_estimators,
-            max_depth=10,
-            min_samples_leaf=5,
+            max_depth=6,
+            min_samples_leaf=15,
             class_weight="balanced",
             random_state=random_state,
             n_jobs=1,

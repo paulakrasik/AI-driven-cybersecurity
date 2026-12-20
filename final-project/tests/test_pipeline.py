@@ -8,6 +8,7 @@ import pytest
 from src.data_generator import generate_all_splits
 from src.features import LeakageSafePreprocessor
 from src.models import (
+    AutoencoderDetector,
     IsolationForestDetector,
     RandomForestDetector,
     RuleBasedBotDetector,
@@ -60,3 +61,28 @@ def test_isolation_forest_trains_only_on_humans() -> None:
     only_bots = splits["train"].loc[splits["train"]["label"] == 1].reset_index(drop=True)
     with pytest.raises(ValueError, match="requires human"):
         IsolationForestDetector(random_state=42).fit(only_bots)
+
+
+def test_bounded_train_vs_test_generalization_gap() -> None:
+    """Verify none of the four detectors severely overfits the training scenarios."""
+    splits = generate_all_splits(seed=42)
+    train_df = splits["train"]
+    cal_df = splits["calibration"]
+    test_id_df = splits["test_in_dist"]
+    cal_y = cal_df["label"].to_numpy(dtype=int)
+
+    for model in (
+        RuleBasedBotDetector(),
+        IsolationForestDetector(random_state=42),
+        AutoencoderDetector(random_state=42),
+        RandomForestDetector(random_state=42),
+    ):
+        model.fit(train_df)
+        thresh = calibrate_threshold_for_fpr(model.score(cal_df), cal_y, target_fpr=0.05)
+        tr_m = evaluate_predictions(model.score(train_df), train_df, thresh)
+        te_m = evaluate_predictions(model.score(test_id_df), test_id_df, thresh)
+
+        auc_gap = tr_m["roc_auc"] - te_m["roc_auc"]
+        f1_gap = tr_m["f1"] - te_m["f1"]
+        assert auc_gap < 0.04, f"{model.name} AUC overfitting gap too large: {auc_gap:.4f}"
+        assert f1_gap < 0.06, f"{model.name} F1 overfitting gap too large: {f1_gap:.4f}"

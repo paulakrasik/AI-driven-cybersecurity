@@ -54,13 +54,13 @@ Source: [`results/baseline_summary.csv`](../results/baseline_summary.csv) and [`
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `calibration` | Rule Baseline | 0.2758 | 0.8824 | 0.8422 | 1.0000 | 0.5496 | 0.8618 | 0.9567 | 0.0508 | 0.3058 | 0.0391 |
 | `calibration` | Isolation Forest | 0.4072 | 0.8814 | 0.8342 | 1.0000 | 0.5267 | 0.8571 | 0.9415 | 0.0508 | 0.1240 | 0.1875 |
-| `calibration` | Random Forest | 0.3424 | 0.8981 | 0.9893 | 1.0000 | 0.9695 | 0.9415 | 0.9932 | 0.0508 | 0.1901 | 0.1406 |
+| `calibration` | Random Forest | 0.4187 | 0.8981 | 0.9893 | 1.0000 | 0.9695 | 0.9415 | 0.9921 | 0.0508 | 0.1901 | 0.1484 |
 | **`test_in_dist`** | **Rule Baseline** | 0.2758 | 0.9150 | 0.8381 | 1.0000 | 0.6030 | 0.8749 | 0.9606 | **0.0342** | 0.1765 | 0.0303 |
 | **`test_in_dist`** | **Isolation Forest** | 0.4072 | 0.8493 | 0.7971 | 1.0000 | 0.5025 | 0.8224 | 0.9297 | **0.0621** | 0.1123 | 0.2364 |
-| **`test_in_dist`** | **Random Forest** | 0.3424 | 0.8667 | 0.9857 | 1.0000 | 0.9648 | 0.9223 | 0.9914 | **0.0665** | 0.1818 | 0.2303 |
+| **`test_in_dist`** | **Random Forest** | 0.4187 | 0.8835 | 0.9795 | 1.0000 | 0.9497 | 0.9291 | 0.9901 | **0.0567** | 0.1658 | 0.1879 |
 | **`test_ood_drop`** | **Rule Baseline** | 0.2758 | 0.5994 | 0.3895 | 1.0000 | **0.1488** | 0.4722 | 0.6844 | **0.1304** | **0.3750** | 0.0424 |
 | **`test_ood_drop`** | **Isolation Forest** | 0.4072 | 0.6398 | 0.3858 | 1.0000 | **0.1436** | 0.4813 | 0.6588 | **0.1088** | 0.1860 | 0.2203 |
-| **`test_ood_drop`** | **Random Forest** | 0.3424 | 0.7949 | 0.8202 | 1.0000 | **0.7493** | 0.8074 | 0.9020 | **0.1060** | 0.1948 | 0.1949 |
+| **`test_ood_drop`** | **Random Forest** | 0.4187 | 0.7974 | 0.7959 | 1.0000 | **0.7154** | 0.7966 | 0.8951 | **0.1013** | 0.1890 | 0.1822 |
 
 ### 3.2 Seed 42 Results — Strict 2% Human FPR Budget (Challenge Tier)
 
@@ -68,10 +68,10 @@ Source: [`results/baseline_summary.csv`](../results/baseline_summary.csv) and [`
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `test_in_dist` | Rule Baseline | 0.3196 | 0.9373 | 0.7357 | 0.3518 | 0.8243 | 0.0216 | 0.1230 | 0.0061 |
 | `test_in_dist` | Isolation Forest | 0.4786 | 0.9282 | 0.7152 | 0.3015 | 0.8079 | 0.0243 | 0.0321 | 0.1152 |
-| `test_in_dist` | Random Forest | 0.5912 | 0.9507 | 0.9488 | 0.8744 | 0.9497 | 0.0216 | 0.0749 | 0.0606 |
+| `test_in_dist` | Random Forest | 0.5963 | 0.9520 | 0.9344 | 0.8392 | 0.9431 | 0.0207 | 0.0642 | 0.0667 |
 | `test_ood_drop` | Rule Baseline | 0.3196 | 0.7331 | 0.3240 | 0.0574 | 0.4494 | 0.0591 | 0.1744 | 0.0127 |
 | `test_ood_drop` | Isolation Forest | 0.4786 | 0.8116 | 0.3146 | 0.0444 | 0.4534 | 0.0366 | 0.0640 | 0.0720 |
-| `test_ood_drop` | Random Forest | 0.5912 | 0.9023 | 0.6573 | 0.5222 | 0.7606 | 0.0356 | 0.0727 | 0.0551 |
+| `test_ood_drop` | Random Forest | 0.5963 | 0.8924 | 0.6367 | 0.4935 | 0.7432 | 0.0385 | 0.0785 | 0.0593 |
 
 ### 3.3 Five-Seed Stability Summary (`42, 101, 202, 303, 404`, 5% FPR Budget)
 
@@ -81,10 +81,10 @@ Source: [`results/multi_seed_summary.csv`](../results/multi_seed_summary.csv).
 |---|---|---:|---:|---:|---:|---:|
 | `test_in_dist` | Rule Baseline | 0.8852 ± 0.0255 | 0.8248 ± 0.0150 | 0.5466 ± 0.0475 | 0.8537 ± 0.0142 | 0.0451 ± 0.0099 |
 | `test_in_dist` | Isolation Forest | 0.8588 ± 0.0113 | 0.7795 ± 0.0141 | 0.4298 ± 0.0430 | 0.8171 ± 0.0066 | 0.0543 ± 0.0072 |
-| `test_in_dist` | Random Forest | 0.8713 ± 0.0212 | 0.9886 ± 0.0023 | 0.9707 ± 0.0051 | 0.9261 ± 0.0116 | 0.0619 ± 0.0120 |
+| `test_in_dist` | Random Forest | 0.8774 ± 0.0182 | 0.9840 ± 0.0028 | 0.9589 ± 0.0056 | 0.9275 ± 0.0097 | 0.0581 ± 0.0095 |
 | `test_ood_drop` | Rule Baseline | 0.6215 ± 0.0372 | 0.3793 ± 0.0318 | 0.1577 ± 0.0264 | 0.4704 ± 0.0300 | 0.1178 ± 0.0221 |
 | `test_ood_drop` | Isolation Forest | 0.6723 ± 0.0282 | 0.3600 ± 0.0304 | 0.1317 ± 0.0132 | 0.4684 ± 0.0287 | 0.0888 ± 0.0120 |
-| `test_ood_drop` | Random Forest | 0.7964 ± 0.0242 | 0.8309 ± 0.0385 | 0.7715 ± 0.0463 | 0.8126 ± 0.0169 | 0.1078 ± 0.0171 |
+| `test_ood_drop` | Random Forest | 0.7932 ± 0.0142 | 0.8066 ± 0.0370 | 0.7378 ± 0.0468 | 0.7993 ± 0.0166 | 0.1065 ± 0.0109 |
 
 ![Model Comparison ID vs OOD](../results/figures/model_comparison_fpr_budget.png)
 
@@ -94,11 +94,11 @@ Source: [`results/multi_seed_summary.csv`](../results/multi_seed_summary.csv).
 
 ## 4. Key Analytical Findings from M3 Baseline
 
-1. **Simple bots are trivial; evasive bots expose model limits.** Every model detects 100% of `naive_scalper` sessions across all splits and seeds. Under the unseen OOD launch (`test_ood_drop`), however, evasive-bot recall at the 5% budget collapses to **14.9%** (Rules), **14.4%** (Isolation Forest), and drops sharply from **96.5% to 74.9%** (Random Forest; **52.2%** at the strict 2% budget).
+1. **Simple bots are trivial; evasive bots expose model limits.** Every model detects 100% of `naive_scalper` sessions across all splits and seeds. Under the unseen OOD launch (`test_ood_drop`), however, evasive-bot recall at the 5% budget collapses to **14.9%** (Rules), **14.4%** (Isolation Forest), and drops sharply from **95.0% to 71.5%** (Random Forest; **49.4%** at the strict 2% budget).
 2. **Overall FPR hides severe sub-population harm.** While `casual_buyer` FPR stays near **0.0%–1.2%**, edge-case legitimate shoppers bear almost all false positives:
    - Rule Baseline flags **17.7% (ID) → 37.5% (OOD)** of `anxious_refresher` human fans because static speed/ratio rules confuse frantic F5 refreshing with bots.
    - Isolation Forest flags **23.6% (ID) / 22.0% (OOD)** of `shared_nat_mobile` buyers because shared IP clusters look statistically unusual relative to typical 1-account-per-IP humans.
-3. **Threshold calibration drifts under distribution shift.** Thresholds strictly calibrated to `≤ 5%` human FPR on `calibration.csv` drift to **10.6%–13.0%** realized human FPR on `test_ood_drop.csv` when launch urgency rises. This empirically motivates both **periodic recalibration** and **non-autonomous RAI governance**.
+3. **Threshold calibration drifts under distribution shift.** Thresholds strictly calibrated to `≤ 5%` human FPR on `calibration.csv` drift to **10.1%–13.0%** realized human FPR on `test_ood_drop.csv` when launch urgency rises. This empirically motivates both **periodic recalibration** and **non-autonomous RAI governance**.
 
 ---
 
@@ -108,41 +108,24 @@ Full sample inputs/outputs are saved in [`results/sample_predictions.csv`](../re
 
 ### Case A — Borderline Human Trap (`drop_07_sess_00552`, `test_in_dist`, Ground Truth: Human `shared_nat_mobile`)
 - **Observed Telemetry:** `accounts_per_ip = 7.0` ($z = +2.65$ vs. human mean `2.03`), `checkout_fill_sec = 8.47 s`, `requests_per_min = 16.6`, `page_seq_entropy = 1.85`, `failed_logins = 0`, `header_anomaly_score = 0.11`.
-- **Model Scores (5% threshold):** Rule Baseline = `0.1842` (Allow), Isolation Forest = `0.2250` (Allow), Random Forest = `0.4966` (Flagged → **`HUMAN_REVIEW`** tier; `cross_model_disagreement = True`).
+- **Model Scores (5% threshold):** Rule Baseline = `0.1842` (Allow), Isolation Forest = `0.2250` (Allow), Random Forest = `0.5408` (Flagged → **`HUMAN_REVIEW`** tier; `cross_model_disagreement = True`).
 - **Meta-AI Verification & Analyst Decision:** Only `accounts_per_ip` deviates strongly; browsing entropy, timing, and header score look completely human. Consistent with university/office NAT. **Governed Decision:** `request_more_evidence` (check payment instrument uniqueness / device attestation; do NOT block).
 
 ### Case B — High-Risk False Positive (`drop_07_sess_00458`, `test_in_dist`, Ground Truth: Human `anxious_refresher`)
 - **Observed Telemetry:** `direct_checkout_ratio = 0.6535`, `unique_pages_ratio = 0.1344`, `checkout_fill_sec = 8.72 s`, `header_anomaly_score = 0.3701`, `accounts_per_ip = 3.0`, `failed_logins = 0`, `requests_per_min = 15.5`.
-- **Model Scores:** Rule Baseline = `0.1936` (Allow), Isolation Forest = `0.3765` (Allow), Random Forest = `0.9350` (**`RECOMMEND_CHALLENGE`**; `autonomous_ban_permitted = False`).
-- **Meta-AI Challenge:** Despite RF emitting **0.9350**, both Rule Baseline and Isolation Forest disagree, and `requests_per_min` (`15.5`) plus `failed_logins` (`0`) contradict aggressive bot automation. Treating `0.935` as a calibrated 93.5% probability of malice would wrongly ban a legitimate buyer using browser autofill and a privacy extension. **Governed Decision:** `reject` permanent block; at most issue a reversible step-up challenge or `request_more_evidence`.
+- **Model Scores:** Rule Baseline = `0.1936` (Allow), Isolation Forest = `0.3765` (Allow), Random Forest = `0.9160` (**`RECOMMEND_CHALLENGE`**; `autonomous_ban_permitted = False`).
+- **Meta-AI Challenge:** Despite RF emitting **0.9160**, both Rule Baseline and Isolation Forest disagree, and `requests_per_min` (`15.5`) plus `failed_logins` (`0`) contradict aggressive bot automation. Treating `0.916` as a calibrated 91.6% probability of malice would wrongly ban a legitimate buyer using browser autofill and a privacy extension. **Governed Decision:** `reject` permanent block; at most issue a reversible step-up challenge or `request_more_evidence`.
 
-### Case C — Missed-Event Audit Sample / False Negative (`drop_07_sess_00723`, `test_in_dist`, Ground Truth: `stealth_scalper` Bot)
-- **Observed Telemetry:** `requests_per_min = 21.8`, `inter_req_cv = 0.47`, `page_seq_entropy = 0.97` ($z = -1.80$), `checkout_fill_sec = 14.87 s`, `accounts_per_ip = 2.0`, `header_anomaly_score = 0.11`.
-- **Model Scores:** Rule Baseline = `0.1207` (Allow), Isolation Forest = `0.1700` (Allow), Random Forest = `0.2010` (Allow). **All three models unanimously agreed `ALLOW`.**
-- **Meta-AI Reflection:** Unanimous agreement across three detectors reading the *same* session telemetry did **not** guarantee benignity. By throttling checkout and spoofing headers/jitter, the evasive bot blended into normal traffic. Including random low-score sessions in post-drop audit queues is necessary to surface blind spots and feed verified labels into M4–M5 adversarial retraining.
+### Case C — Missed-Event Audit Sample / False Negative (`drop_08_sess_00739`, `test_in_dist`, Ground Truth: `stealth_scalper` Bot)
+- **Observed Telemetry:** `requests_per_min = 14.2`, `inter_req_cv = 0.33`, `page_seq_entropy = 2.18`, `checkout_fill_sec = 12.04 s`, `accounts_per_ip = 4.0`, `header_anomaly_score = 0.31` ($z = +1.83$).
+- **Model Scores:** Rule Baseline = `0.1703` (Allow), Isolation Forest = `0.2606` (Allow), Random Forest = `0.2284` (Allow). **All three models unanimously agreed `ALLOW`.**
+- **Meta-AI Reflection:** Unanimous agreement across three detectors reading the *same* session telemetry did **not** guarantee benignity. By throttling checkout and spoofing browsing breadth, the evasive bot blended into normal traffic. Including random low-score sessions in post-drop audit queues is necessary to surface blind spots and feed verified labels into M4–M5 adversarial retraining.
 
 ---
 
 ## 6. Automated Verification (`pytest`)
 
-All 13 automated tests in `tests/` passed cleanly on 2026-12-20:
-
-```text
-tests/test_data_generator.py::test_deterministic_generation PASSED
-tests/test_data_generator.py::test_different_seeds_produce_distinct_features PASSED
-tests/test_data_generator.py::test_schema_and_finite_values PASSED
-tests/test_data_generator.py::test_zero_scenario_and_entity_leakage PASSED
-tests/test_data_generator.py::test_leakage_guard_catches_overlap PASSED
-tests/test_data_generator.py::test_ood_split_contains_unseen_stealth_variant PASSED
-tests/test_governance.py::test_rai_router_never_allows_autonomous_ban PASSED
-tests/test_governance.py::test_attack_mapping_not_forced_on_normal_human PASSED
-tests/test_governance.py::test_review_queue_includes_missed_events_and_fp_cases PASSED
-tests/test_governance.py::test_human_decision_validation PASSED
-tests/test_pipeline.py::test_preprocessor_rejects_nan_and_unfitted PASSED
-tests/test_pipeline.py::test_models_output_bounded_scores_and_meet_calibration_budget PASSED
-tests/test_pipeline.py::test_isolation_forest_trains_only_on_humans PASSED
-============================== 13 passed in 7.69s ==============================
-```
+All **18 automated tests** across M3 and M4 (including `test_bounded_train_vs_test_generalization_gap` verifying bounded Train–Test overfitting gaps) passed cleanly on 2026-12-20 (`18 passed in 22.33s`).
 
 ---
 

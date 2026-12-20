@@ -33,7 +33,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.4966,
+        "score": 0.5408,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -137,7 +137,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.4763,
+        "score": 0.5316,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -240,7 +240,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.935,
+        "score": 0.916,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -342,7 +342,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.9121,
+        "score": 0.8533,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -444,7 +444,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.0861,
+        "score": 0.0732,
         "flagged_at_5pct_fpr_threshold": false
       }
     },
@@ -512,9 +512,9 @@
     }
   },
   {
-    "case_id": "case_drop_07_sess_00723",
-    "session_id": "drop_07_sess_00723",
-    "drop_id": "drop_07",
+    "case_id": "case_drop_08_sess_00739",
+    "session_id": "drop_08_sess_00739",
+    "drop_id": "drop_08",
     "split": "test_in_dist",
     "audit_sample_category": "missed_event_fn_audit",
     "ground_truth_for_offline_audit_only": {
@@ -523,29 +523,29 @@
       "label": 1
     },
     "observed_telemetry": {
-      "requests_per_min": 21.8199,
-      "mean_inter_req_sec": 2.9068,
-      "inter_req_cv": 0.4728,
-      "page_seq_entropy": 0.9718,
-      "unique_pages_ratio": 0.6236,
-      "direct_checkout_ratio": 0.2682,
-      "checkout_fill_sec": 14.873,
-      "accounts_per_ip": 2.0,
-      "failed_logins": 1.0,
-      "session_duration_sec": 57.9706,
-      "header_anomaly_score": 0.1115
+      "requests_per_min": 14.2204,
+      "mean_inter_req_sec": 4.1097,
+      "inter_req_cv": 0.3314,
+      "page_seq_entropy": 2.1797,
+      "unique_pages_ratio": 0.348,
+      "direct_checkout_ratio": 0.3721,
+      "checkout_fill_sec": 12.0388,
+      "accounts_per_ip": 4.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 125.0577,
+      "header_anomaly_score": 0.3094
     },
     "model_assessments": {
       "rule_baseline": {
-        "score": 0.1207,
+        "score": 0.1703,
         "flagged_at_5pct_fpr_threshold": false
       },
       "isolation_forest": {
-        "score": 0.17,
+        "score": 0.2606,
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.201,
+        "score": 0.2284,
         "flagged_at_5pct_fpr_threshold": false
       }
     },
@@ -558,28 +558,28 @@
     },
     "xai_m3_feature_deviations": [
       {
-        "feature": "page_seq_entropy",
-        "observed_value": 0.9718,
-        "train_human_mean": 1.839,
-        "z_score_vs_human": -1.8
-      },
-      {
-        "feature": "session_duration_sec",
-        "observed_value": 57.9706,
-        "train_human_mean": 153.3399,
-        "z_score_vs_human": -1.23
-      },
-      {
-        "feature": "requests_per_min",
-        "observed_value": 21.8199,
-        "train_human_mean": 13.5748,
-        "z_score_vs_human": 1.0
+        "feature": "header_anomaly_score",
+        "observed_value": 0.3094,
+        "train_human_mean": 0.1251,
+        "z_score_vs_human": 1.83
       },
       {
         "feature": "inter_req_cv",
-        "observed_value": 0.4728,
+        "observed_value": 0.3314,
         "train_human_mean": 0.6856,
-        "z_score_vs_human": -0.92
+        "z_score_vs_human": -1.52
+      },
+      {
+        "feature": "unique_pages_ratio",
+        "observed_value": 0.348,
+        "train_human_mean": 0.6341,
+        "z_score_vs_human": -1.44
+      },
+      {
+        "feature": "accounts_per_ip",
+        "observed_value": 4.0,
+        "train_human_mean": 2.0343,
+        "z_score_vs_human": 1.05
       }
     ],
     "framework_mapping": {
@@ -588,7 +588,8 @@
       "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
       "owasp_automated_threats": [
         "OAT-005 (Scalping)",
-        "OAT-021 (Denial of Inventory)"
+        "OAT-021 (Denial of Inventory)",
+        "OAT-019 (Account Creation / Multi-Account Abuse)"
       ]
     },
     "meta_ai_review": {
@@ -646,7 +647,7 @@
         "flagged_at_5pct_fpr_threshold": true
       },
       "random_forest": {
-        "score": 1.0,
+        "score": 0.9997,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -761,7 +762,7 @@
         "flagged_at_5pct_fpr_threshold": true
       },
       "random_forest": {
-        "score": 1.0,
+        "score": 0.9997,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -876,7 +877,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.4903,
+        "score": 0.5089,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -980,7 +981,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.4083,
+        "score": 0.4257,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -1083,7 +1084,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.9538,
+        "score": 0.9318,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -1153,44 +1154,44 @@
     }
   },
   {
-    "case_id": "case_drop_09_sess_00336",
-    "session_id": "drop_09_sess_00336",
-    "drop_id": "drop_09",
+    "case_id": "case_drop_10_sess_00504",
+    "session_id": "drop_10_sess_00504",
+    "drop_id": "drop_10",
     "split": "test_ood_drop",
     "audit_sample_category": "false_positive_human_trap",
     "ground_truth_for_offline_audit_only": {
       "population": "human",
-      "sub_population": "anxious_refresher",
+      "sub_population": "shared_nat_mobile",
       "label": 0
     },
     "observed_telemetry": {
-      "requests_per_min": 31.9273,
-      "mean_inter_req_sec": 2.2011,
-      "inter_req_cv": 0.2712,
-      "page_seq_entropy": 1.9273,
-      "unique_pages_ratio": 0.1902,
-      "direct_checkout_ratio": 0.3299,
-      "checkout_fill_sec": 8.5879,
-      "accounts_per_ip": 3.0,
-      "failed_logins": 1.0,
-      "session_duration_sec": 54.4389,
-      "header_anomaly_score": 0.2749
+      "requests_per_min": 22.8718,
+      "mean_inter_req_sec": 2.5428,
+      "inter_req_cv": 0.4317,
+      "page_seq_entropy": 2.4222,
+      "unique_pages_ratio": 0.392,
+      "direct_checkout_ratio": 0.1428,
+      "checkout_fill_sec": 5.5,
+      "accounts_per_ip": 8.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 76.3352,
+      "header_anomaly_score": 0.4769
     },
     "model_assessments": {
       "rule_baseline": {
-        "score": 0.2904,
+        "score": 0.3354,
         "flagged_at_5pct_fpr_threshold": true
       },
       "isolation_forest": {
-        "score": 0.3923,
-        "flagged_at_5pct_fpr_threshold": false
+        "score": 0.5741,
+        "flagged_at_5pct_fpr_threshold": true
       },
       "random_forest": {
-        "score": 0.9335,
+        "score": 0.9305,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
-    "cross_model_disagreement": true,
+    "cross_model_disagreement": false,
     "rai_governance": {
       "tier": "RECOMMEND_CHALLENGE",
       "autonomous_ban_permitted": false,
@@ -1199,28 +1200,28 @@
     },
     "xai_m3_feature_deviations": [
       {
-        "feature": "requests_per_min",
-        "observed_value": 31.9273,
-        "train_human_mean": 13.5748,
-        "z_score_vs_human": 2.23
-      },
-      {
-        "feature": "unique_pages_ratio",
-        "observed_value": 0.1902,
-        "train_human_mean": 0.6341,
-        "z_score_vs_human": -2.23
-      },
-      {
-        "feature": "inter_req_cv",
-        "observed_value": 0.2712,
-        "train_human_mean": 0.6856,
-        "z_score_vs_human": -1.78
-      },
-      {
         "feature": "header_anomaly_score",
-        "observed_value": 0.2749,
+        "observed_value": 0.4769,
         "train_human_mean": 0.1251,
-        "z_score_vs_human": 1.49
+        "z_score_vs_human": 3.5
+      },
+      {
+        "feature": "accounts_per_ip",
+        "observed_value": 8.0,
+        "train_human_mean": 2.0343,
+        "z_score_vs_human": 3.19
+      },
+      {
+        "feature": "checkout_fill_sec",
+        "observed_value": 5.5,
+        "train_human_mean": 21.4447,
+        "z_score_vs_human": -1.57
+      },
+      {
+        "feature": "page_seq_entropy",
+        "observed_value": 2.4222,
+        "train_human_mean": 1.839,
+        "z_score_vs_human": 1.21
       }
     ],
     "framework_mapping": {
@@ -1229,14 +1230,14 @@
       "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
       "owasp_automated_threats": [
         "OAT-005 (Scalping)",
-        "OAT-021 (Denial of Inventory)"
+        "OAT-021 (Denial of Inventory)",
+        "OAT-019 (Account Creation / Multi-Account Abuse)"
       ]
     },
     "meta_ai_review": {
       "uncertainty_flags": [
         "Single-source warning: All models read the same session telemetry; cross-model agreement is correlated, not independent corroboration.",
-        "Model risk scores are NOT calibrated probabilities of maliciousness.",
-        "Active model disagreement detected \u2014 inspect raw features before acting."
+        "Model risk scores are NOT calibrated probabilities of maliciousness."
       ],
       "missing_independent_corroboration": [
         "Device attestation / browser challenge history",
@@ -1288,7 +1289,7 @@
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.011,
+        "score": 0.0235,
         "flagged_at_5pct_fpr_threshold": false
       }
     },
@@ -1356,9 +1357,9 @@
     }
   },
   {
-    "case_id": "case_drop_10_sess_00712",
-    "session_id": "drop_10_sess_00712",
-    "drop_id": "drop_10",
+    "case_id": "case_drop_09_sess_00654",
+    "session_id": "drop_09_sess_00654",
+    "drop_id": "drop_09",
     "split": "test_ood_drop",
     "audit_sample_category": "missed_event_fn_audit",
     "ground_truth_for_offline_audit_only": {
@@ -1367,29 +1368,29 @@
       "label": 1
     },
     "observed_telemetry": {
-      "requests_per_min": 10.5545,
-      "mean_inter_req_sec": 4.0451,
-      "inter_req_cv": 0.8091,
-      "page_seq_entropy": 1.8752,
-      "unique_pages_ratio": 0.5232,
-      "direct_checkout_ratio": 0.5125,
-      "checkout_fill_sec": 9.8308,
-      "accounts_per_ip": 2.0,
-      "failed_logins": 0.0,
-      "session_duration_sec": 165.3438,
-      "header_anomaly_score": 0.0514
+      "requests_per_min": 16.3428,
+      "mean_inter_req_sec": 3.8169,
+      "inter_req_cv": 0.4236,
+      "page_seq_entropy": 2.1016,
+      "unique_pages_ratio": 0.4928,
+      "direct_checkout_ratio": 0.5044,
+      "checkout_fill_sec": 19.1937,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 3.0,
+      "session_duration_sec": 121.6575,
+      "header_anomaly_score": 0.2225
     },
     "model_assessments": {
       "rule_baseline": {
-        "score": 0.0913,
+        "score": 0.1391,
         "flagged_at_5pct_fpr_threshold": false
       },
       "isolation_forest": {
-        "score": 0.0848,
+        "score": 0.2905,
         "flagged_at_5pct_fpr_threshold": false
       },
       "random_forest": {
-        "score": 0.0279,
+        "score": 0.0342,
         "flagged_at_5pct_fpr_threshold": false
       }
     },
@@ -1402,28 +1403,28 @@
     },
     "xai_m3_feature_deviations": [
       {
-        "feature": "checkout_fill_sec",
-        "observed_value": 9.8308,
-        "train_human_mean": 21.4447,
-        "z_score_vs_human": -1.14
+        "feature": "failed_logins",
+        "observed_value": 3.0,
+        "train_human_mean": 0.4148,
+        "z_score_vs_human": 3.7
+      },
+      {
+        "feature": "inter_req_cv",
+        "observed_value": 0.4236,
+        "train_human_mean": 0.6856,
+        "z_score_vs_human": -1.13
       },
       {
         "feature": "direct_checkout_ratio",
-        "observed_value": 0.5125,
+        "observed_value": 0.5044,
         "train_human_mean": 0.3161,
-        "z_score_vs_human": 1.06
+        "z_score_vs_human": 1.02
       },
       {
         "feature": "header_anomaly_score",
-        "observed_value": 0.0514,
+        "observed_value": 0.2225,
         "train_human_mean": 0.1251,
-        "z_score_vs_human": -0.73
-      },
-      {
-        "feature": "failed_logins",
-        "observed_value": 0.0,
-        "train_human_mean": 0.4148,
-        "z_score_vs_human": -0.59
+        "z_score_vs_human": 0.97
       }
     ],
     "framework_mapping": {
@@ -1457,9 +1458,9 @@
     }
   },
   {
-    "case_id": "case_drop_10_sess_00574",
-    "session_id": "drop_10_sess_00574",
-    "drop_id": "drop_10",
+    "case_id": "case_drop_09_sess_00595",
+    "session_id": "drop_09_sess_00595",
+    "drop_id": "drop_09",
     "split": "test_ood_drop",
     "audit_sample_category": "high_risk_true_positive",
     "ground_truth_for_offline_audit_only": {
@@ -1468,29 +1469,29 @@
       "label": 1
     },
     "observed_telemetry": {
-      "requests_per_min": 95.0002,
-      "mean_inter_req_sec": 0.4988,
-      "inter_req_cv": 0.1186,
-      "page_seq_entropy": 0.4738,
-      "unique_pages_ratio": 0.05,
-      "direct_checkout_ratio": 0.6586,
-      "checkout_fill_sec": 2.1905,
-      "accounts_per_ip": 15.0,
-      "failed_logins": 3.0,
-      "session_duration_sec": 39.2812,
-      "header_anomaly_score": 0.6434
+      "requests_per_min": 44.7643,
+      "mean_inter_req_sec": 1.3624,
+      "inter_req_cv": 0.0215,
+      "page_seq_entropy": 0.3416,
+      "unique_pages_ratio": 0.1038,
+      "direct_checkout_ratio": 0.8235,
+      "checkout_fill_sec": 2.1965,
+      "accounts_per_ip": 16.0,
+      "failed_logins": 1.0,
+      "session_duration_sec": 40.0544,
+      "header_anomaly_score": 0.9049
     },
     "model_assessments": {
       "rule_baseline": {
-        "score": 0.8771,
+        "score": 0.8708,
         "flagged_at_5pct_fpr_threshold": true
       },
       "isolation_forest": {
-        "score": 0.966,
+        "score": 0.9309,
         "flagged_at_5pct_fpr_threshold": true
       },
       "random_forest": {
-        "score": 1.0,
+        "score": 0.9997,
         "flagged_at_5pct_fpr_threshold": true
       }
     },
@@ -1503,43 +1504,37 @@
     },
     "xai_m3_feature_deviations": [
       {
-        "feature": "requests_per_min",
-        "observed_value": 95.0002,
-        "train_human_mean": 13.5748,
-        "z_score_vs_human": 9.88
+        "feature": "header_anomaly_score",
+        "observed_value": 0.9049,
+        "train_human_mean": 0.1251,
+        "z_score_vs_human": 7.75
       },
       {
         "feature": "accounts_per_ip",
-        "observed_value": 15.0,
+        "observed_value": 16.0,
         "train_human_mean": 2.0343,
-        "z_score_vs_human": 6.93
+        "z_score_vs_human": 7.46
       },
       {
-        "feature": "header_anomaly_score",
-        "observed_value": 0.6434,
-        "train_human_mean": 0.1251,
-        "z_score_vs_human": 5.15
+        "feature": "requests_per_min",
+        "observed_value": 44.7643,
+        "train_human_mean": 13.5748,
+        "z_score_vs_human": 3.79
       },
       {
-        "feature": "failed_logins",
-        "observed_value": 3.0,
-        "train_human_mean": 0.4148,
-        "z_score_vs_human": 3.7
+        "feature": "page_seq_entropy",
+        "observed_value": 0.3416,
+        "train_human_mean": 1.839,
+        "z_score_vs_human": -3.1
       }
     ],
     "framework_mapping": {
       "mitre_attack_candidates": [
         {
-          "technique": "T1110.004 (Credential Stuffing)",
-          "tactic": "TA0006 Credential Access",
-          "status": "hypothesis_only",
-          "basis": "Observed failed_logins=3 and accounts_per_ip=15. Could also be campus/mobile NAT typos; requires IdP/breach-list corroboration."
-        },
-        {
           "technique": "T1119 (Automated Collection)",
           "tactic": "TA0009 Collection",
           "status": "weak_analogy",
-          "basis": "Observed requests_per_min=95.0 with low timing jitter (inter_req_cv=0.12). Enterprise ATT&CK primarily models post-compromise data collection rather than storefront scalping."
+          "basis": "Observed requests_per_min=44.8 with low timing jitter (inter_req_cv=0.02). Enterprise ATT&CK primarily models post-compromise data collection rather than storefront scalping."
         }
       ],
       "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
@@ -1605,7 +1600,7 @@
         "flagged_at_5pct_fpr_threshold": true
       },
       "random_forest": {
-        "score": 1.0,
+        "score": 0.9997,
         "flagged_at_5pct_fpr_threshold": true
       }
     },

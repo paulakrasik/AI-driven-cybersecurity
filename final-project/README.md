@@ -73,7 +73,7 @@ python -m venv .venv
 .venv/Scripts/pytest.exe -v
 ```
 
-Current verified result: **17 passed in 21.35s** (reproducibility, zero cross-split scenario/entity leakage, Autoencoder human-only training & determinism, calibration budget enforcement, no autonomous bans, missed-event review sampling, budget-constrained adversarial optimization, and disjoint 3-round arms-race drops).
+Current verified result: **18 passed in 22.33s** (reproducibility, zero cross-split scenario/entity leakage, bounded Train–Test overfitting gap across all 4 models, Autoencoder human-only training & determinism, calibration budget enforcement, no autonomous bans, missed-event review sampling, budget-constrained adversarial optimization, and disjoint 3-round arms-race drops).
 
 ---
 
@@ -84,11 +84,11 @@ Current verified result: **17 passed in 21.35s** (reproducibility, zero cross-sp
 | `test_in_dist` | Rule Baseline | 0.9150 | 0.8381 | 0.6030 | 0.8749 | 0.0342 | 0.1765 | 0.0303 |
 | `test_in_dist` | Isolation Forest | 0.8493 | 0.7971 | 0.5025 | 0.8224 | 0.0621 | 0.1123 | 0.2364 |
 | `test_in_dist` | Autoencoder (M4) | 0.8642 | 0.6127 | 0.2613 | 0.7170 | 0.0423 | 0.0374 | 0.1394 |
-| `test_in_dist` | Random Forest | 0.8667 | 0.9857 | 0.9648 | 0.9223 | 0.0665 | 0.1818 | 0.2303 |
+| `test_in_dist` | Random Forest | 0.8835 | 0.9795 | 0.9497 | 0.9291 | 0.0567 | 0.1658 | 0.1879 |
 | `test_ood_drop` | Rule Baseline | 0.5994 | 0.3895 | 0.1488 | 0.4722 | 0.1304 | 0.3750 | 0.0424 |
 | `test_ood_drop` | Isolation Forest | 0.6398 | 0.3858 | 0.1436 | 0.4813 | 0.1088 | 0.1860 | 0.2203 |
 | `test_ood_drop` | Autoencoder (M4) | 0.7712 | 0.3914 | 0.1828 | 0.5193 | **0.0582** | **0.0494** | 0.1356 |
-| `test_ood_drop` | Random Forest | 0.7949 | 0.8202 | 0.7493 | 0.8074 | 0.1060 | 0.1948 | 0.1949 |
+| `test_ood_drop` | Random Forest | 0.7974 | 0.7959 | 0.7154 | 0.7966 | 0.1013 | 0.1890 | 0.1822 |
 
 See [`docs/M3_Working_Baseline.md`](docs/M3_Working_Baseline.md) for the baseline/Meta-AI walkthroughs and [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md) for the 3-round adversarial arms race and empirical feature spoofability analysis.
 
