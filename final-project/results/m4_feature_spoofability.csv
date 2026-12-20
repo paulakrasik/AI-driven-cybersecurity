@@ -1,0 +1,12 @@
+feature,prior_spoofability,human_mean,round0_bot_mean,round3_bot_mean,abs_z_gap_round0,abs_z_gap_round3,z_gap_reduction,univariate_auc_round0,univariate_auc_round3,auc_drop,empirical_resilience
+checkout_fill_sec,medium,21.8078,8.3299,7.6958,1.37,1.435,-0.064,0.9294,0.9532,-0.0237,hard_to_spoof
+direct_checkout_ratio,easy_medium,0.3136,0.5528,0.5434,1.35,1.297,0.053,0.8446,0.8289,0.0157,hard_to_spoof
+requests_per_min,easy,13.2141,23.408,20.2933,1.29,0.896,0.394,0.8272,0.8026,0.0245,hard_to_spoof
+mean_inter_req_sec,easy,6.2948,3.1115,3.3345,0.737,0.685,0.052,0.8172,0.793,0.0242,hard_to_spoof
+inter_req_cv,easy_medium,0.6938,0.4719,0.4805,0.932,0.896,0.036,0.7672,0.7648,0.0024,hard_to_spoof
+header_anomaly_score,medium,0.129,0.3377,0.243,1.934,1.056,0.878,0.8777,0.7531,0.1246,hard_to_spoof
+unique_pages_ratio,easy,0.6251,0.4985,0.4622,0.642,0.826,-0.184,0.7052,0.7436,-0.0383,hard_to_spoof
+page_seq_entropy,easy,1.8566,1.5114,1.517,0.778,0.766,0.013,0.7305,0.7393,-0.0088,hard_to_spoof
+session_duration_sec,medium,146.1962,76.9239,110.5221,0.978,0.504,0.474,0.8352,0.6632,0.1719,moderately_resilient
+failed_logins,medium_hard,0.4047,1.0503,0.88,0.986,0.726,0.26,0.6828,0.6531,0.0296,moderately_resilient
+accounts_per_ip,hard_costly,2.1844,4.6683,2.2133,1.218,0.014,1.204,0.8649,0.6038,0.2611,moderately_resilient

@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest, RandomForestClassifier
 from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score, roc_auc_score
+from sklearn.neural_network import MLPRegressor
 
 from src.config import FEATURE_COLUMNS
 from src.features import LeakageSafePreprocessor, extract_xy
@@ -112,6 +113,73 @@ class IsolationForestDetector(BaseBotDetector):
         raw = -self.model.decision_function(X)
         denom = max(self._raw_max - self._raw_min, 1e-6)
         return np.clip((raw - self._raw_min) / denom, 0.0, 1.0)
+
+
+class AutoencoderDetector(BaseBotDetector):
+    """Unsupervised neural Autoencoder (11->16->4->16->11) trained strictly on human sessions.
+
+    Anomaly risk score is derived from per-session reconstruction MSE normalized using
+    robust quantiles fitted strictly on the human training split (zero leakage).
+    """
+
+    name = "autoencoder"
+
+    def __init__(
+        self,
+        random_state: int = 42,
+        hidden_layer_sizes: tuple[int, ...] = (16, 4, 16),
+        max_iter: int = 250,
+    ) -> None:
+        self.random_state = random_state
+        self.hidden_layer_sizes = hidden_layer_sizes
+        self.max_iter = max_iter
+        self.preprocessor = LeakageSafePreprocessor()
+        self.model = MLPRegressor(
+            hidden_layer_sizes=hidden_layer_sizes,
+            activation="relu",
+            solver="adam",
+            alpha=1e-3,
+            batch_size=64,
+            learning_rate_init=3e-3,
+            max_iter=max_iter,
+            early_stopping=True,
+            validation_fraction=0.15,
+            n_iter_no_change=15,
+            random_state=random_state,
+        )
+        self._mse_min: float = 0.0
+        self._mse_max: float = 1.0
+        self._fitted = False
+
+    def reconstruction_error(self, df: pd.DataFrame) -> np.ndarray:
+        """Compute raw per-sample mean squared reconstruction error in scaled feature space."""
+        if not self._fitted:
+            raise RuntimeError("AutoencoderDetector must be fit before scoring.")
+        X = self.preprocessor.transform(df)
+        X_hat = self.model.predict(X)
+        return np.mean((X - X_hat) ** 2, axis=1)
+
+    def fit(self, train_df: pd.DataFrame) -> "AutoencoderDetector":
+        human_train = train_df.loc[train_df["label"] == 0].reset_index(drop=True)
+        if human_train.empty:
+            raise ValueError("AutoencoderDetector requires human (label=0) training sessions.")
+
+        X_human = self.preprocessor.fit_transform(human_train)
+        self.model.fit(X_human, X_human)
+
+        # Log-scaled MSE compresses heavy-tailed outliers cleanly into [0, 1]
+        train_mse = np.mean((X_human - self.model.predict(X_human)) ** 2, axis=1)
+        log_mse = np.log1p(train_mse)
+        self._mse_min = float(np.quantile(log_mse, 0.01))
+        self._mse_max = float(np.quantile(log_mse, 0.99) * 1.45)
+        self._fitted = True
+        return self
+
+    def score(self, df: pd.DataFrame) -> np.ndarray:
+        mse = self.reconstruction_error(df)
+        log_mse = np.log1p(mse)
+        denom = max(self._mse_max - self._mse_min, 1e-6)
+        return np.clip((log_mse - self._mse_min) / denom, 0.0, 1.0)
 
 
 class RandomForestDetector(BaseBotDetector):

@@ -1,0 +1,89 @@
+[
+  {
+    "round": 0,
+    "phase": "baseline_evasive_bot",
+    "cost_budget": 0.0,
+    "profile_cost": 0.0,
+    "profile": {
+      "rpm_mean": 23.5,
+      "inter_cv_mean": 0.47,
+      "entropy_mean": 1.55,
+      "uniq_ratio_mean": 0.5,
+      "direct_ratio_mean": 0.54,
+      "checkout_log_mean": 2.05,
+      "accts_per_ip_extra": 2.6,
+      "failed_logins_rate": 0.95,
+      "duration_log_mean": 4.25,
+      "header_anom_alpha": 3.0
+    }
+  },
+  {
+    "round": 1,
+    "phase": "attacker_adapted",
+    "probe_evasion_rate": 0.3778,
+    "probe_mean_risk_score": 0.4455,
+    "probe_speed_win_prob": 0.3834,
+    "probe_effective_win_rate": 0.1098,
+    "profile_cost": 1.0795,
+    "cost_budget": 1.2,
+    "candidates_evaluated": 55,
+    "profile": {
+      "rpm_mean": 20.503085958124238,
+      "inter_cv_mean": 0.6830769938109067,
+      "entropy_mean": 1.6546788257826845,
+      "uniq_ratio_mean": 0.472255312014012,
+      "direct_ratio_mean": 0.24250772863480377,
+      "checkout_log_mean": 2.350644694142578,
+      "accts_per_ip_extra": 2.458112780545224,
+      "failed_logins_rate": 0.6647967735493726,
+      "duration_log_mean": 4.4962759663771035,
+      "header_anom_alpha": 2.5733448019250513
+    }
+  },
+  {
+    "round": 2,
+    "phase": "attacker_adapted",
+    "probe_evasion_rate": 0.5111,
+    "probe_mean_risk_score": 0.4759,
+    "probe_speed_win_prob": 0.3559,
+    "probe_effective_win_rate": 0.1426,
+    "profile_cost": 2.2313,
+    "cost_budget": 2.6,
+    "candidates_evaluated": 55,
+    "profile": {
+      "rpm_mean": 12.719673376935583,
+      "inter_cv_mean": 0.7161582977669145,
+      "entropy_mean": 1.5198123767556384,
+      "uniq_ratio_mean": 0.7749222320048674,
+      "direct_ratio_mean": 0.5226321355399209,
+      "checkout_log_mean": 2.3038268590237787,
+      "accts_per_ip_extra": 1.4368887009196252,
+      "failed_logins_rate": 0.9799234573201923,
+      "duration_log_mean": 4.587708072135663,
+      "header_anom_alpha": 2.7214475145167
+    }
+  },
+  {
+    "round": 3,
+    "phase": "attacker_adapted",
+    "probe_evasion_rate": 0.4,
+    "probe_mean_risk_score": 0.6374,
+    "probe_speed_win_prob": 0.5206,
+    "probe_effective_win_rate": 0.185,
+    "profile_cost": 3.3273,
+    "cost_budget": 4.2,
+    "candidates_evaluated": 55,
+    "profile": {
+      "rpm_mean": 20.284016238100623,
+      "inter_cv_mean": 0.49100187728418077,
+      "entropy_mean": 1.5240871537136895,
+      "uniq_ratio_mean": 0.467232533194675,
+      "direct_ratio_mean": 0.5465353783659428,
+      "checkout_log_mean": 1.9672912814050467,
+      "accts_per_ip_extra": 1.1955632459072894,
+      "failed_logins_rate": 0.9702190159822379,
+      "duration_log_mean": 4.624302520338524,
+      "header_anom_alpha": 1.9530519043955317
+    }
+  }
+]
