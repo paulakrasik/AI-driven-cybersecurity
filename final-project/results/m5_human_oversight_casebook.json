@@ -1,0 +1,1155 @@
+{
+  "rf_base_value": 0.4998,
+  "subgroup_calibrated_tau_low": 0.596254,
+  "strict_2pct_tau_high": 0.630045,
+  "per_subgroup_calibration_thresholds": {
+    "anxious_refresher": 0.630045,
+    "casual_buyer": 0.054663,
+    "shared_nat_mobile": 0.610633
+  },
+  "cases": [
+    {
+      "case_id": "m5_case_drop_12_sess_00398",
+      "session_id": "drop_12_sess_00398",
+      "drop_id": "drop_12",
+      "split": "test_holdout_id",
+      "audit_category": "false_positive_anxious_human",
+      "confusion_quadrant_offline_audit": "FP",
+      "ground_truth_offline_audit": {
+        "population": "human",
+        "sub_population": "anxious_refresher",
+        "label": 0
+      },
+      "observed_telemetry": {
+        "requests_per_min": 25.1296,
+        "mean_inter_req_sec": 2.0307,
+        "inter_req_cv": 0.4591,
+        "page_seq_entropy": 1.4057,
+        "unique_pages_ratio": 0.3863,
+        "direct_checkout_ratio": 0.5063,
+        "checkout_fill_sec": 10.3975,
+        "accounts_per_ip": 4.0,
+        "failed_logins": 0.0,
+        "session_duration_sec": 73.5037,
+        "header_anomaly_score": 0.3041
+      },
+      "model_scores": {
+        "random_forest": 0.8649,
+        "autoencoder": 0.2371,
+        "isolation_forest": 0.2444,
+        "rule_baseline": 0.2281,
+        "cross_model_disagreement": true
+      },
+      "rai_governance": {
+        "tier": "RECOMMEND_CHALLENGE",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": true,
+        "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.8649,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 4.0,
+            "rf_shap_value": 0.1649,
+            "ae_feature_mse": 0.8844
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.3041,
+            "rf_shap_value": 0.0634,
+            "ae_feature_mse": 0.8742
+          },
+          {
+            "feature": "requests_per_min",
+            "observed_value": 25.1296,
+            "rf_shap_value": 0.044,
+            "ae_feature_mse": 0.0035
+          },
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 10.3975,
+            "rf_shap_value": 0.036,
+            "ae_feature_mse": 0.0875
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "failed_logins",
+            "observed_value": 0.0,
+            "rf_shap_value": -0.01,
+            "ae_feature_mse": 0.0004
+          },
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.3863,
+            "rf_shap_value": -0.001,
+            "ae_feature_mse": 0.0001
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 4.0,
+            "ae_feature_mse": 0.8844
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.3041,
+            "ae_feature_mse": 0.8742
+          },
+          {
+            "feature": "inter_req_cv",
+            "observed_value": 0.4591,
+            "ae_feature_mse": 0.5521
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 73.5037,
+            "ae_feature_mse": 0.3886
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)",
+          "OAT-019 (Account Creation / Multi-Account Abuse)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "SHAP accurately explains why RF flagged the session (accounts_per_ip=4.0 (SHAP +0.1649)), but the explanation is operationally misleading without shopper context: frantic F5 refreshing and browser autofill imitate bot speed while failed_logins and browsing behavior remain benign.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "reject",
+        "analyst_confidence": "high",
+        "analyst_justification": "Reject permanent block (RF=0.865, AE=0.237, disagreement=True). Observed telemetry shows accounts_per_ip=4.0 (SHAP +0.1649) alongside human-consistent signals (failed_logins=0.0 (SHAP -0.01), failed_logins=0, accounts_per_ip=4). Blocking risks high-cost False Positive against an eager legitimate buyer; apply zero ban or reversible challenge only.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    },
+    {
+      "case_id": "m5_case_drop_11_sess_00542",
+      "session_id": "drop_11_sess_00542",
+      "drop_id": "drop_11",
+      "split": "test_holdout_id",
+      "audit_category": "false_positive_shared_nat",
+      "confusion_quadrant_offline_audit": "FP",
+      "ground_truth_offline_audit": {
+        "population": "human",
+        "sub_population": "shared_nat_mobile",
+        "label": 0
+      },
+      "observed_telemetry": {
+        "requests_per_min": 22.8307,
+        "mean_inter_req_sec": 2.4999,
+        "inter_req_cv": 0.6785,
+        "page_seq_entropy": 1.7329,
+        "unique_pages_ratio": 0.4891,
+        "direct_checkout_ratio": 0.2012,
+        "checkout_fill_sec": 8.2658,
+        "accounts_per_ip": 5.0,
+        "failed_logins": 0.0,
+        "session_duration_sec": 99.0482,
+        "header_anomaly_score": 0.3737
+      },
+      "model_scores": {
+        "random_forest": 0.8541,
+        "autoencoder": 0.1505,
+        "isolation_forest": 0.2896,
+        "rule_baseline": 0.1967,
+        "cross_model_disagreement": true
+      },
+      "rai_governance": {
+        "tier": "RECOMMEND_CHALLENGE",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": true,
+        "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.8541,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 8.2658,
+            "rf_shap_value": 0.164,
+            "ae_feature_mse": 0.4475
+          },
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 5.0,
+            "rf_shap_value": 0.1399,
+            "ae_feature_mse": 0.2362
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.3737,
+            "rf_shap_value": 0.107,
+            "ae_feature_mse": 0.0286
+          },
+          {
+            "feature": "requests_per_min",
+            "observed_value": 22.8307,
+            "rf_shap_value": 0.0401,
+            "ae_feature_mse": 0.1251
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "direct_checkout_ratio",
+            "observed_value": 0.2012,
+            "rf_shap_value": -0.0552,
+            "ae_feature_mse": 0.7136
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 99.0482,
+            "rf_shap_value": -0.0542,
+            "ae_feature_mse": 0.0158
+          },
+          {
+            "feature": "inter_req_cv",
+            "observed_value": 0.6785,
+            "rf_shap_value": -0.0276,
+            "ae_feature_mse": 0.1408
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 0.0,
+            "rf_shap_value": -0.0042,
+            "ae_feature_mse": 0.0021
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "direct_checkout_ratio",
+            "observed_value": 0.2012,
+            "ae_feature_mse": 0.7136
+          },
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 8.2658,
+            "ae_feature_mse": 0.4475
+          },
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 5.0,
+            "ae_feature_mse": 0.2362
+          },
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 1.7329,
+            "ae_feature_mse": 0.189
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)",
+          "OAT-019 (Account Creation / Multi-Account Abuse)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "SHAP highlights checkout_fill_sec=8.2658 (SHAP +0.164), which cannot by itself distinguish a bot proxy pool from a legitimate university/office/carrier-grade NAT network.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "request_more_evidence",
+        "analyst_confidence": "moderate",
+        "analyst_justification": "Request independent corroboration before restricting access (RF=0.854, AE=0.151). Observed accounts_per_ip=5 drove risk, while browsing/timing (direct_checkout_ratio=0.2012 (SHAP -0.0552)) remain plausible for shared-NAT mobile buyers. Need payment-instrument uniqueness and device attestation.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    },
+    {
+      "case_id": "m5_case_drop_11_sess_00755",
+      "session_id": "drop_11_sess_00755",
+      "drop_id": "drop_11",
+      "split": "test_holdout_id",
+      "audit_category": "false_negative_missed_bot",
+      "confusion_quadrant_offline_audit": "FN",
+      "ground_truth_offline_audit": {
+        "population": "evasive_bot",
+        "sub_population": "stealth_scalper",
+        "label": 1
+      },
+      "observed_telemetry": {
+        "requests_per_min": 26.0141,
+        "mean_inter_req_sec": 2.3666,
+        "inter_req_cv": 0.4203,
+        "page_seq_entropy": 1.6888,
+        "unique_pages_ratio": 0.5162,
+        "direct_checkout_ratio": 0.3853,
+        "checkout_fill_sec": 11.3507,
+        "accounts_per_ip": 2.0,
+        "failed_logins": 1.0,
+        "session_duration_sec": 144.6479,
+        "header_anomaly_score": 0.1491
+      },
+      "model_scores": {
+        "random_forest": 0.1486,
+        "autoencoder": 0.0467,
+        "isolation_forest": 0.1362,
+        "rule_baseline": 0.1529,
+        "cross_model_disagreement": false
+      },
+      "rai_governance": {
+        "tier": "ALLOW",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": false,
+        "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.1486,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "requests_per_min",
+            "observed_value": 26.0141,
+            "rf_shap_value": 0.0598,
+            "ae_feature_mse": 0.1418
+          },
+          {
+            "feature": "mean_inter_req_sec",
+            "observed_value": 2.3666,
+            "rf_shap_value": 0.039,
+            "ae_feature_mse": 0.0318
+          },
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.5162,
+            "rf_shap_value": 0.0101,
+            "ae_feature_mse": 0.0557
+          },
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 1.6888,
+            "rf_shap_value": 0.0096,
+            "ae_feature_mse": 0.2269
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 2.0,
+            "rf_shap_value": -0.1464,
+            "ae_feature_mse": 0.0149
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 144.6479,
+            "rf_shap_value": -0.107,
+            "ae_feature_mse": 0.0001
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.1491,
+            "rf_shap_value": -0.0956,
+            "ae_feature_mse": 0.007
+          },
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 11.3507,
+            "rf_shap_value": -0.0851,
+            "ae_feature_mse": 0.0071
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 1.6888,
+            "ae_feature_mse": 0.2269
+          },
+          {
+            "feature": "requests_per_min",
+            "observed_value": 26.0141,
+            "ae_feature_mse": 0.1418
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 1.0,
+            "ae_feature_mse": 0.137
+          },
+          {
+            "feature": "inter_req_cv",
+            "observed_value": 0.4203,
+            "ae_feature_mse": 0.104
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "Missed-event SHAP audit reveals how evasion worked: spoofed human-like features (accounts_per_ip=2.0 (SHAP -0.1464)) overpowered residual bot indicators (requests_per_min=26.0141 (SHAP +0.0598)), pushing RF=0.149 below threshold.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "escalate",
+        "analyst_confidence": "moderate",
+        "analyst_justification": "Escalate to threat-engineering for adversarial retraining (RF=0.149, AE=0.047, tier=ALLOW). Random FN audit surfaced a stealth session where accounts_per_ip=2.0 (SHAP -0.1464) masked suspicious requests_per_min=26.0141 (SHAP +0.0598). Single-source model agreement on ALLOW did not prove benignity; add verified trace to next hardening round.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    },
+    {
+      "case_id": "m5_case_drop_12_sess_00038",
+      "session_id": "drop_12_sess_00038",
+      "drop_id": "drop_12",
+      "split": "test_holdout_id",
+      "audit_category": "true_negative_human",
+      "confusion_quadrant_offline_audit": "TN",
+      "ground_truth_offline_audit": {
+        "population": "human",
+        "sub_population": "casual_buyer",
+        "label": 0
+      },
+      "observed_telemetry": {
+        "requests_per_min": 12.5831,
+        "mean_inter_req_sec": 5.5929,
+        "inter_req_cv": 0.7996,
+        "page_seq_entropy": 2.2174,
+        "unique_pages_ratio": 0.7456,
+        "direct_checkout_ratio": 0.3726,
+        "checkout_fill_sec": 18.557,
+        "accounts_per_ip": 2.0,
+        "failed_logins": 1.0,
+        "session_duration_sec": 151.1511,
+        "header_anomaly_score": 0.0095
+      },
+      "model_scores": {
+        "random_forest": 0.0001,
+        "autoencoder": 0.0327,
+        "isolation_forest": 0.0719,
+        "rule_baseline": 0.0202,
+        "cross_model_disagreement": false
+      },
+      "rai_governance": {
+        "tier": "ALLOW",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": false,
+        "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.0001,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.7456,
+            "rf_shap_value": 0.001,
+            "ae_feature_mse": 0.0156
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 1.0,
+            "rf_shap_value": 0.001,
+            "ae_feature_mse": 0.1403
+          },
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 2.2174,
+            "rf_shap_value": 0.0006,
+            "ae_feature_mse": 0.1172
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 18.557,
+            "rf_shap_value": -0.1497,
+            "ae_feature_mse": 0.0176
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.0095,
+            "rf_shap_value": -0.0866,
+            "ae_feature_mse": 0.0211
+          },
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 2.0,
+            "rf_shap_value": -0.0855,
+            "ae_feature_mse": 0.0747
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 151.1511,
+            "rf_shap_value": -0.0716,
+            "ae_feature_mse": 0.0001
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "direct_checkout_ratio",
+            "observed_value": 0.3726,
+            "ae_feature_mse": 0.2347
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 1.0,
+            "ae_feature_mse": 0.1403
+          },
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 2.2174,
+            "ae_feature_mse": 0.1172
+          },
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 2.0,
+            "ae_feature_mse": 0.0747
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "Strong negative SHAP contributions (checkout_fill_sec=18.557 (SHAP -0.1497)) and low Autoencoder MSE (AE=0.033) align with normal browsing telemetry.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "defer",
+        "analyst_confidence": "high",
+        "analyst_justification": "Defer / no action required (RF=0.000, AE=0.033). Observed telemetry (checkout_fill_sec=18.557 (SHAP -0.1497), checkout_fill_sec=18.56s, accounts_per_ip=2) is fully consistent with a normal casual shopper.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    },
+    {
+      "case_id": "m5_case_drop_14_sess_00766",
+      "session_id": "drop_14_sess_00766",
+      "drop_id": "drop_14",
+      "split": "test_holdout_ood",
+      "audit_category": "borderline_human_review",
+      "confusion_quadrant_offline_audit": "TP",
+      "ground_truth_offline_audit": {
+        "population": "evasive_bot",
+        "sub_population": "stealth_scalper_ood",
+        "label": 1
+      },
+      "observed_telemetry": {
+        "requests_per_min": 21.9168,
+        "mean_inter_req_sec": 2.9137,
+        "inter_req_cv": 0.75,
+        "page_seq_entropy": 1.4762,
+        "unique_pages_ratio": 0.7627,
+        "direct_checkout_ratio": 0.559,
+        "checkout_fill_sec": 10.5617,
+        "accounts_per_ip": 3.0,
+        "failed_logins": 0.0,
+        "session_duration_sec": 71.6063,
+        "header_anomaly_score": 0.1305
+      },
+      "model_scores": {
+        "random_forest": 0.6128,
+        "autoencoder": 0.1879,
+        "isolation_forest": 0.1725,
+        "rule_baseline": 0.1484,
+        "cross_model_disagreement": true
+      },
+      "rai_governance": {
+        "tier": "HUMAN_REVIEW",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": true,
+        "policy_note": "Borderline score between 5% and 2% human-FPR thresholds. Do NOT auto-block; route to analyst review to avoid false positives on legitimate buyers."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.6128,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 3.0,
+            "rf_shap_value": 0.1124,
+            "ae_feature_mse": 0.5177
+          },
+          {
+            "feature": "requests_per_min",
+            "observed_value": 21.9168,
+            "rf_shap_value": 0.0387,
+            "ae_feature_mse": 0.0114
+          },
+          {
+            "feature": "mean_inter_req_sec",
+            "observed_value": 2.9137,
+            "rf_shap_value": 0.0327,
+            "ae_feature_mse": 0.0129
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 71.6063,
+            "rf_shap_value": 0.0313,
+            "ae_feature_mse": 0.2729
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.1305,
+            "rf_shap_value": -0.1224,
+            "ae_feature_mse": 0.0093
+          },
+          {
+            "feature": "inter_req_cv",
+            "observed_value": 0.75,
+            "rf_shap_value": -0.0441,
+            "ae_feature_mse": 0.0504
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 0.0,
+            "rf_shap_value": -0.0059,
+            "ae_feature_mse": 0.0005
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.7627,
+            "ae_feature_mse": 1.2411
+          },
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 3.0,
+            "ae_feature_mse": 0.5177
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 71.6063,
+            "ae_feature_mse": 0.2729
+          },
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 10.5617,
+            "ae_feature_mse": 0.1627
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "Competing SHAP signals (accounts_per_ip=3.0 (SHAP +0.1124) vs. header_anomaly_score=0.1305 (SHAP -0.1224)) explain why the score landed in the borderline HUMAN_REVIEW gray band.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "request_more_evidence",
+        "analyst_confidence": "moderate",
+        "analyst_justification": "Hold in borderline review and request corroborating context (RF=0.613, AE=0.188). Conflicting behavioral cues (accounts_per_ip=3.0 (SHAP +0.1124) vs. header_anomaly_score=0.1305 (SHAP -0.1224)) create high uncertainty; proportionality under RAI forbids autonomous blocking without independent verification.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    },
+    {
+      "case_id": "m5_case_drop_13_sess_00341",
+      "session_id": "drop_13_sess_00341",
+      "drop_id": "drop_13",
+      "split": "test_holdout_ood",
+      "audit_category": "false_positive_anxious_human",
+      "confusion_quadrant_offline_audit": "FP",
+      "ground_truth_offline_audit": {
+        "population": "human",
+        "sub_population": "anxious_refresher",
+        "label": 0
+      },
+      "observed_telemetry": {
+        "requests_per_min": 25.5716,
+        "mean_inter_req_sec": 2.4267,
+        "inter_req_cv": 0.61,
+        "page_seq_entropy": 1.1622,
+        "unique_pages_ratio": 0.2946,
+        "direct_checkout_ratio": 0.3492,
+        "checkout_fill_sec": 8.1142,
+        "accounts_per_ip": 5.0,
+        "failed_logins": 1.0,
+        "session_duration_sec": 73.005,
+        "header_anomaly_score": 0.3179
+      },
+      "model_scores": {
+        "random_forest": 0.897,
+        "autoencoder": 0.1515,
+        "isolation_forest": 0.3286,
+        "rule_baseline": 0.2561,
+        "cross_model_disagreement": true
+      },
+      "rai_governance": {
+        "tier": "RECOMMEND_CHALLENGE",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": true,
+        "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.897,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 5.0,
+            "rf_shap_value": 0.1519,
+            "ae_feature_mse": 0.2902
+          },
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 8.1142,
+            "rf_shap_value": 0.1454,
+            "ae_feature_mse": 0.1763
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.3179,
+            "rf_shap_value": 0.0751,
+            "ae_feature_mse": 0.2472
+          },
+          {
+            "feature": "requests_per_min",
+            "observed_value": 25.5716,
+            "rf_shap_value": 0.0397,
+            "ae_feature_mse": 0.0022
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "direct_checkout_ratio",
+            "observed_value": 0.3492,
+            "rf_shap_value": -0.0327,
+            "ae_feature_mse": 0.6476
+          },
+          {
+            "feature": "inter_req_cv",
+            "observed_value": 0.61,
+            "rf_shap_value": -0.0195,
+            "ae_feature_mse": 0.1135
+          },
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.2946,
+            "rf_shap_value": -0.0086,
+            "ae_feature_mse": 0.1886
+          },
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 1.1622,
+            "rf_shap_value": -0.0068,
+            "ae_feature_mse": 0.0105
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "direct_checkout_ratio",
+            "observed_value": 0.3492,
+            "ae_feature_mse": 0.6476
+          },
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 5.0,
+            "ae_feature_mse": 0.2902
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.3179,
+            "ae_feature_mse": 0.2472
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 1.0,
+            "ae_feature_mse": 0.2147
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)",
+          "OAT-019 (Account Creation / Multi-Account Abuse)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "SHAP accurately explains why RF flagged the session (accounts_per_ip=5.0 (SHAP +0.1519)), but the explanation is operationally misleading without shopper context: frantic F5 refreshing and browser autofill imitate bot speed while failed_logins and browsing behavior remain benign.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "reject",
+        "analyst_confidence": "high",
+        "analyst_justification": "Reject permanent block (RF=0.897, AE=0.152, disagreement=True). Observed telemetry shows accounts_per_ip=5.0 (SHAP +0.1519) alongside human-consistent signals (direct_checkout_ratio=0.3492 (SHAP -0.0327), failed_logins=1, accounts_per_ip=5). Blocking risks high-cost False Positive against an eager legitimate buyer; apply zero ban or reversible challenge only.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    },
+    {
+      "case_id": "m5_case_drop_13_sess_00763",
+      "session_id": "drop_13_sess_00763",
+      "drop_id": "drop_13",
+      "split": "test_holdout_ood",
+      "audit_category": "false_negative_missed_bot",
+      "confusion_quadrant_offline_audit": "FN",
+      "ground_truth_offline_audit": {
+        "population": "evasive_bot",
+        "sub_population": "stealth_scalper_ood",
+        "label": 1
+      },
+      "observed_telemetry": {
+        "requests_per_min": 25.9261,
+        "mean_inter_req_sec": 1.9951,
+        "inter_req_cv": 0.901,
+        "page_seq_entropy": 0.9959,
+        "unique_pages_ratio": 0.4433,
+        "direct_checkout_ratio": 0.4046,
+        "checkout_fill_sec": 13.7677,
+        "accounts_per_ip": 2.0,
+        "failed_logins": 1.0,
+        "session_duration_sec": 112.0113,
+        "header_anomaly_score": 0.0701
+      },
+      "model_scores": {
+        "random_forest": 0.0657,
+        "autoencoder": 0.2453,
+        "isolation_forest": 0.1957,
+        "rule_baseline": 0.1224,
+        "cross_model_disagreement": false
+      },
+      "rai_governance": {
+        "tier": "ALLOW",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": false,
+        "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.0657,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "requests_per_min",
+            "observed_value": 25.9261,
+            "rf_shap_value": 0.0471,
+            "ae_feature_mse": 0.0766
+          },
+          {
+            "feature": "mean_inter_req_sec",
+            "observed_value": 1.9951,
+            "rf_shap_value": 0.0284,
+            "ae_feature_mse": 0.0504
+          },
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.4433,
+            "rf_shap_value": 0.0034,
+            "ae_feature_mse": 0.0241
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 1.0,
+            "rf_shap_value": 0.0016,
+            "ae_feature_mse": 0.3361
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 2.0,
+            "rf_shap_value": -0.1448,
+            "ae_feature_mse": 0.0185
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.0701,
+            "rf_shap_value": -0.1267,
+            "ae_feature_mse": 0.5327
+          },
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 13.7677,
+            "rf_shap_value": -0.105,
+            "ae_feature_mse": 0.0115
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 112.0113,
+            "rf_shap_value": -0.0817,
+            "ae_feature_mse": 0.0096
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "inter_req_cv",
+            "observed_value": 0.901,
+            "ae_feature_mse": 1.0628
+          },
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 0.9959,
+            "ae_feature_mse": 0.6964
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.0701,
+            "ae_feature_mse": 0.5327
+          },
+          {
+            "feature": "failed_logins",
+            "observed_value": 1.0,
+            "ae_feature_mse": 0.3361
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "Missed-event SHAP audit reveals how evasion worked: spoofed human-like features (accounts_per_ip=2.0 (SHAP -0.1448)) overpowered residual bot indicators (requests_per_min=25.9261 (SHAP +0.0471)), pushing RF=0.066 below threshold.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "escalate",
+        "analyst_confidence": "moderate",
+        "analyst_justification": "Escalate to threat-engineering for adversarial retraining (RF=0.066, AE=0.245, tier=ALLOW). Random FN audit surfaced a stealth session where accounts_per_ip=2.0 (SHAP -0.1448) masked suspicious requests_per_min=25.9261 (SHAP +0.0471). Single-source model agreement on ALLOW did not prove benignity; add verified trace to next hardening round.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    },
+    {
+      "case_id": "m5_case_drop_13_sess_00587",
+      "session_id": "drop_13_sess_00587",
+      "drop_id": "drop_13",
+      "split": "test_holdout_ood",
+      "audit_category": "true_positive_bot",
+      "confusion_quadrant_offline_audit": "TP",
+      "ground_truth_offline_audit": {
+        "population": "simple_bot",
+        "sub_population": "naive_scalper",
+        "label": 1
+      },
+      "observed_telemetry": {
+        "requests_per_min": 80.017,
+        "mean_inter_req_sec": 0.6937,
+        "inter_req_cv": 0.1721,
+        "page_seq_entropy": 0.6996,
+        "unique_pages_ratio": 0.1951,
+        "direct_checkout_ratio": 0.973,
+        "checkout_fill_sec": 1.939,
+        "accounts_per_ip": 11.0,
+        "failed_logins": 2.0,
+        "session_duration_sec": 29.0319,
+        "header_anomaly_score": 0.8165
+      },
+      "model_scores": {
+        "random_forest": 0.9997,
+        "autoencoder": 1.0,
+        "isolation_forest": 0.9258,
+        "rule_baseline": 0.8959,
+        "cross_model_disagreement": false
+      },
+      "rai_governance": {
+        "tier": "RECOMMEND_CHALLENGE",
+        "autonomous_ban_permitted": false,
+        "human_approval_required": true,
+        "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+      },
+      "xai_local_explanation": {
+        "rf_base_value": 0.4998,
+        "rf_shap_reconstructed_score": 0.9997,
+        "top_pushing_toward_bot": [
+          {
+            "feature": "checkout_fill_sec",
+            "observed_value": 1.939,
+            "rf_shap_value": 0.1288,
+            "ae_feature_mse": 0.106
+          },
+          {
+            "feature": "accounts_per_ip",
+            "observed_value": 11.0,
+            "rf_shap_value": 0.1107,
+            "ae_feature_mse": 0.1384
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.8165,
+            "rf_shap_value": 0.0936,
+            "ae_feature_mse": 5.6137
+          },
+          {
+            "feature": "session_duration_sec",
+            "observed_value": 29.0319,
+            "rf_shap_value": 0.0773,
+            "ae_feature_mse": 0.0834
+          }
+        ],
+        "top_pushing_toward_human": [
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 0.6996,
+            "rf_shap_value": -0.0039,
+            "ae_feature_mse": 3.9903
+          },
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.1951,
+            "rf_shap_value": -0.0024,
+            "ae_feature_mse": 4.0696
+          }
+        ],
+        "autoencoder_top_reconstruction_errors": [
+          {
+            "feature": "requests_per_min",
+            "observed_value": 80.017,
+            "ae_feature_mse": 12.0977
+          },
+          {
+            "feature": "header_anomaly_score",
+            "observed_value": 0.8165,
+            "ae_feature_mse": 5.6137
+          },
+          {
+            "feature": "unique_pages_ratio",
+            "observed_value": 0.1951,
+            "ae_feature_mse": 4.0696
+          },
+          {
+            "feature": "page_seq_entropy",
+            "observed_value": 0.6996,
+            "ae_feature_mse": 3.9903
+          }
+        ]
+      },
+      "framework_mapping": {
+        "mitre_attack_candidates": [
+          {
+            "technique": "T1119 (Automated Collection)",
+            "tactic": "TA0009 Collection",
+            "status": "weak_analogy",
+            "basis": "Observed requests_per_min=80.0 with low timing jitter (inter_req_cv=0.17). Enterprise ATT&CK primarily models post-compromise data collection rather than storefront scalping."
+          }
+        ],
+        "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+        "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+        "owasp_automated_threats": [
+          "OAT-005 (Scalping)",
+          "OAT-021 (Denial of Inventory)",
+          "OAT-019 (Account Creation / Multi-Account Abuse)"
+        ]
+      },
+      "meta_ai_human_oversight": {
+        "single_source_warning": "All models inspect the same session log; cross-model agreement is correlated, not independent corroboration.",
+        "xai_critique": "SHAP attributions (checkout_fill_sec=1.939 (SHAP +0.1288)) align consistently with raw telemetry and elevated Autoencoder reconstruction error (AE=1.000), though all signals still originate from one session log.",
+        "missing_independent_evidence": [
+          "Device attestation / cryptographic challenge history",
+          "Payment instrument reuse across accounts",
+          "Historical account age and prior verified orders"
+        ],
+        "allowed_decisions": [
+          "approve",
+          "reject",
+          "escalate",
+          "request_more_evidence",
+          "defer"
+        ],
+        "human_decision": "approve",
+        "analyst_confidence": "high",
+        "analyst_justification": "Approve proportionate step-up challenge / queue deprioritization (RF=1.000, AE=1.000). Multiple concordant indicators observed (checkout_fill_sec=1.939 (SHAP +0.1288), checkout_fill_sec=1.94s, accounts_per_ip=11, header_anomaly_score=0.82). Reversible mitigation is proportionate; permanent ban still deferred pending account-level corroboration.",
+        "reviewed_at_utc": "2026-12-21T13:58:41Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "seed": 2027,
+  "files": {
+    "test_holdout_id.csv": {
+      "rows": 1600,
+      "human_rows": 1128,
+      "bot_rows": 472,
+      "drop_ids": [
+        "drop_11",
+        "drop_12"
+      ],
+      "sub_populations": {
+        "anxious_refresher": 194,
+        "casual_buyer": 756,
+        "naive_scalper": 262,
+        "shared_nat_mobile": 178,
+        "stealth_scalper": 210
+      },
+      "sha256": "98ae1b28798a159f3c9ce3bb0c2a986e44812492f5a38f0a5e09c3e07c1a8b14"
+    },
+    "test_holdout_ood.csv": {
+      "rows": 1600,
+      "human_rows": 1086,
+      "bot_rows": 514,
+      "drop_ids": [
+        "drop_13",
+        "drop_14"
+      ],
+      "sub_populations": {
+        "anxious_refresher": 382,
+        "casual_buyer": 457,
+        "naive_scalper": 103,
+        "shared_nat_mobile": 247,
+        "stealth_scalper_ood": 411
+      },
+      "sha256": "c4ea7045a31761e696a05313827ea6617d0e0ec175dc707a44372a55c42c84e4"
+    }
+  }
+}

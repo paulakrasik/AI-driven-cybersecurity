@@ -76,10 +76,10 @@ final-project/
 | Milestone | Target Date | Scope | Status |
 |---|---|---|---|
 | **M1** — Scope & Kickoff | 2026-12-06 | Approved topic, solo scope, use case, success criteria, repo plan | Approved |
-| **M2** — Architecture & Data | 2026-12-13 | Architecture diagram, synthetic data design, scenario splits, threat model, evaluation & Meta-AI plan | Submitted (2026-12-20) |
-| **M3** — Working Baseline | 2026-12-20 | Runnable baseline pipeline (Rules, Isolation Forest, Random Forest), frozen synthetic data, sample I/O, tests, README | Submitted (2026-12-20) |
-| **M4** — AI Integration | 2027-01-03 | Autoencoder model, adversarial evasive bot optimizer, 3-round arms race & feature spoofability analysis | Submitted (2026-12-20) |
-| **M5** — End-to-End Integration | 2027-01-10 | Complete multi-round arms race + SHAP integration (including FP/FN) + reproducible notebook | Planned |
+| **M2** — Architecture & Data | 2026-12-13 | Architecture diagram, synthetic data design, scenario splits, threat model, evaluation & Meta-AI plan | Approved (2026-12-21) |
+| **M3** — Working Baseline | 2026-12-20 | Runnable baseline pipeline (Rules, Isolation Forest, Random Forest), frozen synthetic data, sample I/O, tests, README | Approved (2026-12-21) |
+| **M4** — AI Integration | 2027-01-03 | Autoencoder model, adversarial evasive bot optimizer, 3-round arms race & feature spoofability analysis | Approved (2026-12-21) |
+| **M5** — End-to-End Integration | 2027-01-10 | Post-tuning independent holdout (`seed=2027`), OOD calibration, exact TreeSHAP + TP/TN/FP/FN human oversight casebook, error handling, pinned dependencies & executed demo notebook | Submitted (2026-12-21) |
 | **M6** — Testing & Evaluation | 2027-01-17 | Full evaluation across normal, adversarial, and OOD scenarios; Meta-AI casebook & ATT&CK gap audit | Planned |
 | **M7** — Release Candidate | 2027-01-24 | Code freeze, draft report, reproducibility audit, instructor feedback | Planned |
 | **M8** — Final Submission | 2027-01-31 | Final code, README, report, evaluation evidence, live demo presentation | Planned |

@@ -34,11 +34,11 @@ Source: [`results/m4_four_model_comparison.csv`](../results/m4_four_model_compar
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `test_in_dist` | Rule Baseline | Heuristic | 0.9150 | 0.8381 | 0.6030 | 0.8749 | 0.9606 | 0.0342 | 0.1765 | 0.0303 |
 | `test_in_dist` | Isolation Forest | Unsup. ML | 0.8493 | 0.7971 | 0.5025 | 0.8224 | 0.9297 | 0.0621 | 0.1123 | 0.2364 |
-| **`test_in_dist`** | **Autoencoder** | **Unsup. DL** | **0.8642** | **0.6127** | **0.2613** | **0.7170** | **0.8469** | **0.0423** | **0.0374** | **0.1394** |
+| **`test_in_dist`** | **Autoencoder** | **Unsup. DL** | **0.8642** | **0.6127** | **0.2613** | **0.7170** | **0.8469** | **0.0423** | **0.0481** | **0.1515** |
 | `test_in_dist` | Random Forest | Supervised | 0.8835 | 0.9795 | 0.9497 | 0.9291 | 0.9901 | 0.0567 | 0.1658 | 0.1879 |
 | `test_ood_drop` | Rule Baseline | Heuristic | 0.5994 | 0.3895 | 0.1488 | 0.4722 | 0.6844 | 0.1304 | 0.3750 | 0.0424 |
 | `test_ood_drop` | Isolation Forest | Unsup. ML | 0.6398 | 0.3858 | 0.1436 | 0.4813 | 0.6588 | 0.1088 | 0.1860 | 0.2203 |
-| **`test_ood_drop`** | **Autoencoder** | **Unsup. DL** | **0.7712** | **0.3914** | **0.1828** | **0.5193** | **0.7053** | **0.0582** | **0.0494** | **0.1356** |
+| **`test_ood_drop`** | **Autoencoder** | **Unsup. DL** | **0.7712** | **0.3914** | **0.1828** | **0.5193** | **0.7053** | **0.0582** | **0.0610** | **0.1271** |
 | `test_ood_drop` | Random Forest | Supervised | 0.7974 | 0.7959 | 0.7154 | 0.7966 | 0.8951 | 0.1013 | 0.1890 | 0.1822 |
 
 ### 2.2 Explicit Overfitting & Generalization Audit (Train vs. Calibration vs. Test ID vs. Unseen OOD)
@@ -47,10 +47,10 @@ Source: [`results/m4_overfitting_audit.csv`](../results/m4_overfitting_audit.csv
 
 | Model | Train AUC | Cal AUC | Test ID AUC | **AUC Gap (Train − ID)** | Train F1 | Test ID F1 | **F1 Gap (Train − ID)** | Test OOD F1 | Train / ID / OOD Human FPR |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Rule Baseline | 0.9747 | 0.9769 | 0.9804 | -0.0057 | 0.8518 | 0.8749 | -0.0231 | 0.4722 | 5.5% / 3.4% / 13.0% |
-| Isolation Forest | 0.9559 | 0.9651 | 0.9596 | -0.0037 | 0.8202 | 0.8224 | -0.0022 | 0.4813 | 6.1% / 6.2% / 10.9% |
-| Autoencoder | 0.9303 | 0.9212 | 0.9077 | +0.0226 | 0.7606 | 0.7170 | +0.0436 | 0.5193 | 3.7% / 4.2% / **5.8%** |
-| Random Forest (`depth=6, leaf=15`) | 0.9987 | 0.9960 | 0.9953 | +0.0034 | 0.9584 | 0.9291 | +0.0293 | 0.7966 | 3.5% / 5.7% / 10.1% |
+| Rule Baseline | 0.9747 | 0.9769 | 0.9804 | -0.0057 | 0.8518 | 0.8749 | -0.0231 | 0.4722 | 0.0547 / 0.0342 / 0.1304 |
+| Isolation Forest | 0.9559 | 0.9651 | 0.9596 | -0.0037 | 0.8202 | 0.8224 | -0.0022 | 0.4813 | 0.0610 / 0.0621 / 0.1088 |
+| Autoencoder | 0.9303 | 0.9212 | 0.9077 | +0.0226 | 0.7606 | 0.7170 | +0.0436 | 0.5193 | 0.0371 / 0.0423 / **0.0582** |
+| Random Forest (`depth=6, leaf=15`) | 0.9987 | 0.9960 | 0.9953 | +0.0034 | 0.9584 | 0.9291 | +0.0293 | 0.7966 | 0.0348 / 0.0567 / 0.1013 |
 
 - **No severe overfitting:** All four models keep `Train − Test ID` ROC-AUC gaps under **0.023** and F1 gaps under **0.044** (verified automatically by `test_bounded_train_vs_test_generalization_gap`). Tightening Random Forest regularization from `(depth=10, leaf=5)` to `(depth=6, leaf=15)` reduced the Train–ID F1 gap from `4.1%` to `2.9%` while improving Test ID F1 (`0.922 → 0.929`) and lowering Test ID Human FPR (`6.65% → 5.67%`).
 - **Autoencoder OOD stability:** Across **5 seeds** ([`results/m4_multi_seed_summary.csv`](../results/m4_multi_seed_summary.csv)), Autoencoder holds **OOD Human FPR = `5.44% ± 0.41%`** (only `4.34% ± 1.33%` on anxious human buyers) while outperforming both Isolation Forest (`F1 0.468`, FPR `8.88%`) and Rule Baseline (`F1 0.470`, FPR `11.78%`) under distribution shift.

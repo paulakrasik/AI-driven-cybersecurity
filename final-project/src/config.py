@@ -12,6 +12,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
 DEFAULT_SEED: int = 42
+INDEPENDENT_HOLDOUT_SEED: int = 2027
 MULTI_SEEDS: Tuple[int, ...] = (42, 101, 202, 303, 404)
 FPR_BUDGETS: Tuple[float, ...] = (0.02, 0.05)
 
@@ -123,6 +124,36 @@ DEFAULT_SPLIT_SPECS: Tuple[SplitSpec, ...] = (
             "anxious_refresher": 0.22,
             "shared_nat_mobile": 0.15,
             "naive_scalper": 0.09,
+            "stealth_scalper_ood": 0.24,
+        },
+        is_ood=True,
+    ),
+)
+
+# Brand-new locked-box independent holdout test splits created AFTER M3/M4 tuning (M5)
+INDEPENDENT_HOLDOUT_SPLIT_SPECS: Tuple[SplitSpec, ...] = (
+    SplitSpec(
+        name="test_holdout_id",
+        drop_ids=("drop_11", "drop_12"),
+        sessions_per_drop=800,
+        sub_population_weights={
+            "casual_buyer": 0.48,
+            "anxious_refresher": 0.12,
+            "shared_nat_mobile": 0.10,
+            "naive_scalper": 0.18,
+            "stealth_scalper": 0.12,
+        },
+        is_ood=False,
+    ),
+    SplitSpec(
+        name="test_holdout_ood",
+        drop_ids=("drop_13", "drop_14"),
+        sessions_per_drop=800,
+        sub_population_weights={
+            "casual_buyer": 0.28,
+            "anxious_refresher": 0.24,
+            "shared_nat_mobile": 0.16,
+            "naive_scalper": 0.08,
             "stealth_scalper_ood": 0.24,
         },
         is_ood=True,

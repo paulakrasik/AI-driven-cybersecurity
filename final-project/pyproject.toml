@@ -1,23 +1,26 @@
 [project]
 name = "launch-queue-bot-defense"
-version = "0.3.0"
+version = "0.5.0"
 description = "Behavioral bot detection and adversarial ML in simulated product-launch queues (HIT AI-Driven Cybersecurity Final Project)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = "==3.12.*"
 dependencies = [
-    "numpy>=1.26.0",
-    "pandas>=2.1.0",
-    "scikit-learn>=1.4.0",
-    "matplotlib>=3.8.0",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scikit-learn==1.10.0",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
+    "shap==0.54.1",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0.0",
-]
-m4 = [
-    "shap>=0.45.0",
-    "jupyter>=1.0.0",
+    "pytest==9.2.0",
+    "nbformat==5.11.1",
+    "nbconvert==7.18.0",
+    "nbclient==0.11.0",
+    "ipykernel==7.4.0",
+    "jupyter-client==8.10.0",
 ]
 
 [tool.pytest.ini_options]

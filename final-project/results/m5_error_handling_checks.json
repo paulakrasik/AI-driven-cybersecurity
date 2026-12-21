@@ -1,0 +1,27 @@
+[
+  {
+    "check": "missing_feature_column",
+    "status": "handled_cleanly",
+    "error": "Missing required feature columns: ['checkout_fill_sec']"
+  },
+  {
+    "check": "nan_feature_value",
+    "status": "handled_cleanly",
+    "error": "Input features contain NaN or infinite values."
+  },
+  {
+    "check": "infinite_feature_value",
+    "status": "handled_cleanly",
+    "error": "Input features contain NaN or infinite values."
+  },
+  {
+    "check": "invalid_governance_decision",
+    "status": "handled_cleanly",
+    "error": "Invalid decision 'auto_ban_permanently'. Must be one of ('approve', 'reject', 'escalate', 'request_more_evidence', 'defer')."
+  },
+  {
+    "check": "short_analyst_justification",
+    "status": "handled_cleanly",
+    "error": "Justification must cite observed evidence and uncertainty (>= 15 chars)."
+  }
+]

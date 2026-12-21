@@ -25,6 +25,8 @@ from src.config import (
     DEFAULT_SEED,
     DEFAULT_SPLIT_SPECS,
     FEATURE_COLUMNS,
+    INDEPENDENT_HOLDOUT_SEED,
+    INDEPENDENT_HOLDOUT_SPLIT_SPECS,
     META_COLUMNS,
     SplitSpec,
 )
@@ -229,6 +231,18 @@ def generate_all_splits(
 
     verify_no_leakage(splits)
     return splits
+
+
+def generate_independent_holdout_splits(
+    seed: int = INDEPENDENT_HOLDOUT_SEED,
+    split_specs: Tuple[SplitSpec, ...] = INDEPENDENT_HOLDOUT_SPLIT_SPECS,
+) -> Dict[str, pd.DataFrame]:
+    """Generate brand-new locked-box independent holdout splits (drop_11..drop_14).
+
+    Uses a dedicated independent seed and disjoint drop/entity namespaces so models
+    and thresholds tuned during M3-M5 are evaluated once on truly unseen data.
+    """
+    return generate_all_splits(seed=seed, split_specs=split_specs)
 
 
 def verify_no_leakage(splits: Dict[str, pd.DataFrame]) -> None:

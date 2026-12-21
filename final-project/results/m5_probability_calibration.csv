@@ -1,0 +1,9 @@
+model,calibrator,split,brier_raw,brier_calibrated,ece_raw,ece_calibrated
+random_forest,isotonic,test_holdout_id,0.0323,0.026,0.0497,0.0099
+random_forest,isotonic,test_holdout_ood,0.09,0.1099,0.0401,0.0893
+random_forest,platt,test_holdout_id,0.0323,0.0252,0.0497,0.0211
+random_forest,platt,test_holdout_ood,0.09,0.1022,0.0401,0.0765
+autoencoder,isotonic,test_holdout_id,0.1106,0.1087,0.0566,0.035
+autoencoder,isotonic,test_holdout_ood,0.184,0.2021,0.0495,0.1339
+autoencoder,platt,test_holdout_id,0.1106,0.1069,0.0566,0.0237
+autoencoder,platt,test_holdout_ood,0.184,0.1967,0.0495,0.1166
