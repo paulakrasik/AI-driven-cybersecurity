@@ -3,7 +3,7 @@
 **HIT — AI-Driven Cybersecurity | Final Project (Type 2: Integrated Project)**
 - **Author:** Paula Krasikov (Group 7 — Solo Project)
 - **Instructor:** Dr. Andrei Kojukhov
-- **Current Milestone Status:** M1–M4 Approved · **M5 Submitted (2026-12-21)**
+- **Current Milestone Status:** M1–M4 Approved · M5 Submitted (2026-12-21) · **M6 Submitted (2026-12-27)**
 
 > **Safety & Ethics Scope:** This project operates **100% locally in an isolated synthetic simulation**. It never connects to live retail websites, uses no real customer data or credentials, and executes no automated real-world account bans.
 
@@ -39,8 +39,9 @@ For full architectural diagrams, threat model (STRIDE, MITRE ATLAS, ATT&CK gap a
 | **M2 — Architecture & Data** | [`docs/M2_Architecture_and_Data.md`](docs/M2_Architecture_and_Data.md) | Approved |
 | **M3 — Working Baseline** | [`docs/M3_Working_Baseline.md`](docs/M3_Working_Baseline.md) | Approved |
 | **M4 — AI Integration** | [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md) (Autoencoder + 3-Round Arms Race) | Approved |
-| **M5 — End-to-End Integration** | [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md) (Independent Holdout, OOD Calibration, TreeSHAP + FP/FN Oversight, Live Demo Notebook) | Ready for review |
-| **M6–M8** | Extended Stress Evaluation, Release Candidate, Final Report & Presentation | Planned (Jan 2027) |
+| **M5 — End-to-End Integration** | [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md) (Independent Holdout, OOD Calibration, TreeSHAP + FP/FN Oversight, Live Demo Notebook) | Submitted (2026-12-21) |
+| **M6 — Testing & Evaluation** | [`docs/M6_Testing_and_Evaluation.md`](docs/M6_Testing_and_Evaluation.md) (7-Scenario Normal/Abnormal Stress Suite, Strict Calibration Bound, Verified Taxonomy Audit, Measured CPU Benchmark & Blind Human Oversight) | Ready for review |
+| **M7–M8** | Release Candidate, Final Report & Live Presentation | Planned (Jan 2027) |
 
 ---
 
@@ -58,7 +59,7 @@ python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt
 ```
 
-### Run the Reproducible M3, M4 & M5 Pipelines
+### Run the Reproducible M3, M4, M5 & M6 Pipelines
 
 ```bash
 # M3: Frozen dataset, 3 baseline models, 5-seed check, Meta-AI review queue & plots
@@ -69,6 +70,10 @@ python -m venv .venv
 
 # M5: Independent holdout (seed=2027), OOD calibration, TreeSHAP + FP/FN casebook & error checks
 .venv/Scripts/python.exe -m src.run_m5_end_to_end
+
+# M6: 7-scenario normal/abnormal stress suite (24 disjoint drops), strict calibration audit,
+#     verified framework coverage, measured CPU latency benchmark & blind analyst queue
+.venv/Scripts/python.exe -m src.run_m6_evaluation
 
 # Optional: Re-execute the unified end-to-end Jupyter demo notebook
 .venv/Scripts/jupyter-nbconvert.exe --to notebook --execute --inplace notebooks/01_end_to_end_demo.ipynb
@@ -82,7 +87,7 @@ All direct dependencies are strictly pinned with exact `==` versions in [`requir
 .venv/Scripts/pytest.exe -v
 ```
 
-Current verified result: **26 passed** (reproducibility, zero cross-split leakage across all 14 drops including the independent `seed=2027` holdout, bounded Train–Test overfitting gap across all 4 models, Autoencoder human-only training & determinism, OOD calibration FPR reduction, exact TreeSHAP additivity & AE MSE decomposition, zero autonomous bans, 4-quadrant TP/TN/FP/FN human oversight audit trail, 5 error-handling probes, exact dependency pinning, and automated report-to-CSV reconciliation).
+Current verified result: **33 passed** (reproducibility, zero cross-split leakage across all 24 drops `drop_01`–`drop_24`, bounded Train–Test overfitting gap across all 4 models, Autoencoder human-only training & determinism, strict calibration bound enforcement `<= 2.0%` / `<= 5.0%`, OOD calibration FPR & asymmetric-cost reduction, exact TreeSHAP additivity & AE MSE decomposition, zero autonomous bans, strictly label-blind analyst queue isolation, framework coverage guard, measured CPU latency sanity, 5 error-handling probes, exact dependency pinning, and automated report-to-CSV reconciliation across M3–M6).
 
 ---
 
@@ -110,7 +115,7 @@ Current verified result: **26 passed** (reproducibility, zero cross-split leakag
 | `test_holdout_ood` | **`rf_subgroup_aware`** (Recommended `tau_high`) | 0.6300 | **0.9226** | 0.5798 | 0.4745 | 0.7121 | **0.0230** | **0.0288** | **0.0567** |
 | `test_holdout_ood` | `hybrid_rf_ae_subgroup` (`0.70 RF + 0.30 AE`) | 0.5738 | 0.9094 | 0.5467 | 0.4331 | 0.6829 | **0.0258** | 0.0314 | 0.0648 |
 
-See [`docs/M3_Working_Baseline.md`](docs/M3_Working_Baseline.md), [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md), [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md), and [`notebooks/01_end_to_end_demo.ipynb`](notebooks/01_end_to_end_demo.ipynb) for full details.
+See [`docs/M3_Working_Baseline.md`](docs/M3_Working_Baseline.md), [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md), [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md), [`docs/M6_Testing_and_Evaluation.md`](docs/M6_Testing_and_Evaluation.md), and [`notebooks/01_end_to_end_demo.ipynb`](notebooks/01_end_to_end_demo.ipynb) for full details.
 
 ---
 
@@ -127,27 +132,31 @@ final-project/
 │   ├── M2_Architecture_and_Data.md
 │   ├── M3_Working_Baseline.md
 │   ├── M4_AI_Integration.md
-│   └── M5_End_to_End_Integration.md
+│   ├── M5_End_to_End_Integration.md
+│   └── M6_Testing_and_Evaluation.md
 ├── src/
 │   ├── config.py                # Feature schema, spoofability map, base + holdout split specs
 │   ├── data_generator.py        # Reproducible synthetic launch-queue generator + leakage guard
 │   ├── features.py              # Leakage-safe train-only scaler and schema validation
 │   ├── models.py                # Rule Baseline, Isolation Forest, Autoencoder, Random Forest
-│   ├── calibration.py           # Split-Conformal UCB, Subgroup-Aware, Hybrid & Platt/Isotonic (M5)
+│   ├── calibration.py           # Strict bound, Split-Conformal UCB, Subgroup-Aware, Hybrid & Platt/Isotonic
 │   ├── xai.py                   # Exact TreeSHAP, AE MSE decomposition & TP/TN/FP/FN casebook (M5)
+│   ├── evaluation.py            # 7-scenario stress suite, bootstrap CIs, framework audit, latency & blind queue (M6)
 │   ├── governance.py            # RAI 3-tier router, ATT&CK/ATLAS/OAT mapping, Meta-AI audit log
 │   ├── adversarial.py           # Isolated adaptive evasive bot & 3-round arms-race simulator (M4)
 │   ├── run_baseline.py          # End-to-end M3 baseline pipeline
 │   ├── run_m4_ai_integration.py # End-to-end M4 Autoencoder & arms-race pipeline
-│   └── run_m5_end_to_end.py     # End-to-end M5 independent holdout, calibration, SHAP & error checks
+│   ├── run_m5_end_to_end.py     # End-to-end M5 independent holdout, calibration, SHAP & error checks
+│   └── run_m6_evaluation.py     # End-to-end M6 testing, stress evaluation, latency & blind oversight
 ├── tests/
 │   ├── test_data_generator.py
 │   ├── test_pipeline.py
 │   ├── test_governance.py
 │   ├── test_m4_ai_integration.py
-│   └── test_m5_end_to_end.py    # Holdout, calibration, SHAP, oversight, pins & CSV reconciliation
+│   ├── test_m5_end_to_end.py    # Holdout, calibration, SHAP, oversight, pins & M3-M5 CSV reconciliation
+│   └── test_m6_evaluation.py    # 24-drop isolation, strict bound, blind queue, taxonomy, latency & M6 reconciliation
 ├── data/                        # Frozen seed-42 & independent seed-2027 CSVs + SHA-256 manifests
-├── results/                     # Verified metrics CSVs, SHAP/oversight JSON/JSONL, figures/
+├── results/                     # Verified M3-M6 metrics CSVs, SHAP/blind oversight JSON/JSONL, figures/
 ├── notebooks/
 │   ├── README.md
 │   └── 01_end_to_end_demo.ipynb # Executed unified end-to-end demonstration notebook (M5)

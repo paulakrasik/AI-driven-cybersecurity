@@ -1,0 +1,475 @@
+[
+  {
+    "case_id": "m6_blind_drop_16_sess_00746",
+    "session_id": "drop_16_sess_00746",
+    "drop_id": "drop_16",
+    "scenario_context": "S2_benign_flash_surge",
+    "blind_review_notice": "Ground-truth labels are strictly withheld in this analyst-facing queue.",
+    "observed_telemetry": {
+      "requests_per_min": 22.4375,
+      "mean_inter_req_sec": 2.6167,
+      "inter_req_cv": 0.3621,
+      "page_seq_entropy": 1.1278,
+      "unique_pages_ratio": 0.507,
+      "direct_checkout_ratio": 0.5502,
+      "checkout_fill_sec": 9.3921,
+      "accounts_per_ip": 5.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 69.3909,
+      "header_anomaly_score": 0.2793
+    },
+    "model_scores": {
+      "random_forest": 0.9328,
+      "autoencoder": 0.2864,
+      "isolation_forest": 0.3018,
+      "rule_baseline": 0.302,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9328,
+      "top_pushing_toward_bot": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 5.0,
+          "rf_shap_value": 0.1524,
+          "ae_feature_mse": 0.4039
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 9.3921,
+          "rf_shap_value": 0.1234,
+          "ae_feature_mse": 0.1405
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2793,
+          "rf_shap_value": 0.0478,
+          "ae_feature_mse": 1.1681
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 69.3909,
+          "rf_shap_value": 0.0318,
+          "ae_feature_mse": 0.2231
+        }
+      ],
+      "top_pushing_toward_human": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.1278,
+          "rf_shap_value": -0.0096,
+          "ae_feature_mse": 0.0862
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 0.0,
+          "rf_shap_value": -0.0086,
+          "ae_feature_mse": 0.001
+        }
+      ],
+      "autoencoder_top_reconstruction_errors": [
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2793,
+          "ae_feature_mse": 1.1681
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.3621,
+          "ae_feature_mse": 0.9596
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 5.0,
+          "ae_feature_mse": 0.4039
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.507,
+          "ae_feature_mse": 0.3263
+        }
+      ]
+    },
+    "framework_mapping": {
+      "mitre_attack_candidates": [],
+      "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+      "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+      "owasp_automated_threats": [
+        "OAT-005 (Scalping)",
+        "OAT-021 (Denial of Inventory)",
+        "OAT-019 (Account Creation / Multi-Account Abuse)"
+      ]
+    },
+    "telemetry_sha256_16": "7345b346b0902aa3",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "m6_blind_drop_20_bot_sess_00203",
+    "session_id": "drop_20_bot_sess_00203",
+    "drop_id": "drop_20",
+    "scenario_context": "S5_residential_proxy_stealth",
+    "blind_review_notice": "Ground-truth labels are strictly withheld in this analyst-facing queue.",
+    "observed_telemetry": {
+      "requests_per_min": 13.1445,
+      "mean_inter_req_sec": 4.1835,
+      "inter_req_cv": 0.7848,
+      "page_seq_entropy": 2.4522,
+      "unique_pages_ratio": 0.6593,
+      "direct_checkout_ratio": 0.3598,
+      "checkout_fill_sec": 17.3765,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 121.1399,
+      "header_anomaly_score": 0.0144
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.0752,
+      "isolation_forest": 0.0337,
+      "rule_baseline": 0.0035,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_pushing_toward_bot": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6593,
+          "rf_shap_value": 0.0019,
+          "ae_feature_mse": 0.0609
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.4522,
+          "rf_shap_value": 0.0002,
+          "ae_feature_mse": 0.9024
+        }
+      ],
+      "top_pushing_toward_human": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 17.3765,
+          "rf_shap_value": -0.1296,
+          "ae_feature_mse": 0.0003
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.1204,
+          "ae_feature_mse": 0.033
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0144,
+          "rf_shap_value": -0.0852,
+          "ae_feature_mse": 0.0001
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 121.1399,
+          "rf_shap_value": -0.0594,
+          "ae_feature_mse": 0.0002
+        }
+      ],
+      "autoencoder_top_reconstruction_errors": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.4522,
+          "ae_feature_mse": 0.9024
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.3598,
+          "ae_feature_mse": 0.0712
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6593,
+          "ae_feature_mse": 0.0609
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 4.1835,
+          "ae_feature_mse": 0.0333
+        }
+      ]
+    },
+    "framework_mapping": {
+      "mitre_attack_candidates": [],
+      "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+      "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+      "owasp_automated_threats": [
+        "OAT-005 (Scalping)",
+        "OAT-021 (Denial of Inventory)"
+      ]
+    },
+    "telemetry_sha256_16": "ca0c3350bffe6213",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "m6_blind_drop_21_bot_sess_00099",
+    "session_id": "drop_21_bot_sess_00099",
+    "drop_id": "drop_21",
+    "scenario_context": "S6_credential_stuffing_burst",
+    "blind_review_notice": "Ground-truth labels are strictly withheld in this analyst-facing queue.",
+    "observed_telemetry": {
+      "requests_per_min": 43.7197,
+      "mean_inter_req_sec": 1.5312,
+      "inter_req_cv": 0.2586,
+      "page_seq_entropy": 1.0167,
+      "unique_pages_ratio": 0.2651,
+      "direct_checkout_ratio": 0.8379,
+      "checkout_fill_sec": 5.2625,
+      "accounts_per_ip": 7.0,
+      "failed_logins": 7.0,
+      "session_duration_sec": 52.5077,
+      "header_anomaly_score": 0.5027
+    },
+    "model_scores": {
+      "random_forest": 0.9995,
+      "autoencoder": 1.0,
+      "isolation_forest": 0.8447,
+      "rule_baseline": 0.6724,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9995,
+      "top_pushing_toward_bot": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 5.2625,
+          "rf_shap_value": 0.1288,
+          "ae_feature_mse": 0.0129
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 7.0,
+          "rf_shap_value": 0.1136,
+          "ae_feature_mse": 0.1336
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.5027,
+          "rf_shap_value": 0.0942,
+          "ae_feature_mse": 0.8577
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 52.5077,
+          "rf_shap_value": 0.0731,
+          "ae_feature_mse": 0.2377
+        }
+      ],
+      "top_pushing_toward_human": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.0167,
+          "rf_shap_value": -0.0034,
+          "ae_feature_mse": 0.157
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.2651,
+          "rf_shap_value": -0.0021,
+          "ae_feature_mse": 0.7967
+        }
+      ],
+      "autoencoder_top_reconstruction_errors": [
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.8379,
+          "ae_feature_mse": 7.6884
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 7.0,
+          "ae_feature_mse": 7.0834
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.2586,
+          "ae_feature_mse": 5.3439
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 43.7197,
+          "ae_feature_mse": 1.5688
+        }
+      ]
+    },
+    "framework_mapping": {
+      "mitre_attack_candidates": [
+        {
+          "technique": "T1110.004 (Credential Stuffing)",
+          "tactic": "TA0006 Credential Access",
+          "status": "hypothesis_only",
+          "basis": "Observed failed_logins=7 and accounts_per_ip=7. Could also be campus/mobile NAT typos; requires IdP/breach-list corroboration."
+        }
+      ],
+      "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+      "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+      "owasp_automated_threats": [
+        "OAT-005 (Scalping)",
+        "OAT-021 (Denial of Inventory)",
+        "OAT-019 (Account Creation / Multi-Account Abuse)"
+      ]
+    },
+    "telemetry_sha256_16": "f898b61aed6e061d",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "m6_blind_drop_23_bot_sess_00155",
+    "session_id": "drop_23_bot_sess_00155",
+    "drop_id": "drop_23",
+    "scenario_context": "S7_slow_drip_low_and_slow",
+    "blind_review_notice": "Ground-truth labels are strictly withheld in this analyst-facing queue.",
+    "observed_telemetry": {
+      "requests_per_min": 11.381,
+      "mean_inter_req_sec": 5.853,
+      "inter_req_cv": 0.6967,
+      "page_seq_entropy": 2.2297,
+      "unique_pages_ratio": 0.6304,
+      "direct_checkout_ratio": 0.05,
+      "checkout_fill_sec": 16.1665,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 98.1172,
+      "header_anomaly_score": 0.0762
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.0836,
+      "isolation_forest": 0.0387,
+      "rule_baseline": 0.0091,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_pushing_toward_bot": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6304,
+          "rf_shap_value": 0.0023,
+          "ae_feature_mse": 0.2399
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.2297,
+          "rf_shap_value": 0.0002,
+          "ae_feature_mse": 0.0299
+        }
+      ],
+      "top_pushing_toward_human": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 16.1665,
+          "rf_shap_value": -0.1271,
+          "ae_feature_mse": 0.0506
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.126,
+          "ae_feature_mse": 0.0357
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0762,
+          "rf_shap_value": -0.0974,
+          "ae_feature_mse": 0.0297
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 98.1172,
+          "rf_shap_value": -0.039,
+          "ae_feature_mse": 0.3299
+        }
+      ],
+      "autoencoder_top_reconstruction_errors": [
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 98.1172,
+          "ae_feature_mse": 0.3299
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.05,
+          "ae_feature_mse": 0.3255
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6304,
+          "ae_feature_mse": 0.2399
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.6967,
+          "ae_feature_mse": 0.1091
+        }
+      ]
+    },
+    "framework_mapping": {
+      "mitre_attack_candidates": [],
+      "mitre_attack_gap_note": "No forced ATT&CK mapping applied if behavior is purely storefront queue automation. OWASP Automated Threats (OAT) is the better-fitting operational taxonomy for scalping.",
+      "mitre_atlas_context": "AML.T0015 / AML.T0043 (Evade ML Model via behavioral mimicry \u2014 evaluated in arms race)",
+      "owasp_automated_threats": [
+        "OAT-005 (Scalping)",
+        "OAT-021 (Denial of Inventory)"
+      ]
+    },
+    "telemetry_sha256_16": "8a83d2be841f1f1e",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  }
+]

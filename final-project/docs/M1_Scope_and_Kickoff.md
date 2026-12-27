@@ -80,6 +80,6 @@ final-project/
 | **M3** — Working Baseline | 2026-12-20 | Runnable baseline pipeline (Rules, Isolation Forest, Random Forest), frozen synthetic data, sample I/O, tests, README | Approved (2026-12-21) |
 | **M4** — AI Integration | 2027-01-03 | Autoencoder model, adversarial evasive bot optimizer, 3-round arms race & feature spoofability analysis | Approved (2026-12-21) |
 | **M5** — End-to-End Integration | 2027-01-10 | Post-tuning independent holdout (`seed=2027`), OOD calibration, exact TreeSHAP + TP/TN/FP/FN human oversight casebook, error handling, pinned dependencies & executed demo notebook | Submitted (2026-12-21) |
-| **M6** — Testing & Evaluation | 2027-01-17 | Full evaluation across normal, adversarial, and OOD scenarios; Meta-AI casebook & ATT&CK gap audit | Planned |
+| **M6** — Testing & Evaluation | 2027-01-17 | 7-scenario normal/abnormal stress suite (24 disjoint drops), strict calibration bound audit, verified taxonomy coverage, measured CPU latency benchmark & strictly label-blind human oversight | Submitted (2026-12-27) |
 | **M7** — Release Candidate | 2027-01-24 | Code freeze, draft report, reproducibility audit, instructor feedback | Planned |
 | **M8** — Final Submission | 2027-01-31 | Final code, README, report, evaluation evidence, live demo presentation | Planned |

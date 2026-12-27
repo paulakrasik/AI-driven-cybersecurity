@@ -83,9 +83,38 @@ def evaluate_probability_calibration(
 
 
 def calibrate_threshold_standard(cal_scores: np.ndarray, cal_df: pd.DataFrame, target_fpr: float) -> float:
-    """Standard pooled empirical quantile on calibration human sessions."""
+    """Standard pooled empirical quantile on calibration human sessions (M3 baseline)."""
     human_scores = cal_scores[cal_df["label"].to_numpy(dtype=int) == 0]
     return float(np.quantile(human_scores, 1.0 - target_fpr, method="higher"))
+
+
+def calibrate_threshold_strict_fpr(cal_scores: np.ndarray, cal_df: pd.DataFrame, target_fpr: float) -> float:
+    """Strict-bound calibration guaranteeing realized calibration human FPR <= target_fpr under `>=`.
+
+    Under inclusive prediction (`score >= threshold`), `np.quantile(..., 1 - alpha, method='higher')`
+    can flag `floor(N * alpha) + 1` humans (e.g., 17/826 = 2.06% at alpha=0.02, 42/826 = 5.08% at
+    alpha=0.05). Selecting the exact order statistic allowing at most `k = floor(N * alpha)` flagged
+    humans enforces `realized_cal_fpr <= target_fpr` strictly (e.g., 16/826 = 1.94%, 41/826 = 4.96%).
+    """
+    if not (0.0 < target_fpr < 1.0):
+        raise ValueError(f"target_fpr must be in (0, 1), got {target_fpr}")
+    human_scores = np.sort(cal_scores[cal_df["label"].to_numpy(dtype=int) == 0])
+    n = len(human_scores)
+    if n == 0:
+        raise ValueError("Calibration split contains no human sessions.")
+
+    max_allowed_fp = int(np.floor(n * target_fpr))
+    if max_allowed_fp <= 0:
+        return float(np.nextafter(human_scores[-1], np.inf))
+
+    # Candidate threshold is just above the (n - max_allowed_fp - 1)-th score so at most max_allowed_fp
+    # scores satisfy `score >= threshold` even when duplicate scores occur near the boundary.
+    boundary_idx = n - max_allowed_fp - 1
+    candidate = float(np.nextafter(human_scores[boundary_idx], np.inf))
+    while int(np.sum(human_scores >= candidate)) > max_allowed_fp and boundary_idx < n - 1:
+        boundary_idx += 1
+        candidate = float(np.nextafter(human_scores[boundary_idx], np.inf))
+    return candidate
 
 
 def calibrate_threshold_conformal_ucb(

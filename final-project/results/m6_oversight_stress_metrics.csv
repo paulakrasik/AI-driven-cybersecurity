@@ -1,0 +1,8 @@
+scenario,cross_model_disagreement_rate,disagreement_rate_on_humans,unanimous_allow_fn_rate_of_bots,rf_human_review_band_sessions,rf_recommend_challenge_sessions,autonomous_bans_executed
+S1_normal_id_holdout,0.2444,0.1764,0.0127,43,461,0
+S2_benign_flash_surge,0.3194,0.3108,0.0769,77,132,0
+S3_ood_flash_drop,0.3862,0.2716,0.1751,117,323,0
+S4_extreme_bot_flood,0.3194,0.2586,0.1171,100,881,0
+S5_residential_proxy_stealth,0.1906,0.2135,0.8518,53,48,0
+S6_credential_stuffing_burst,0.1913,0.1473,0.0,30,496,0
+S7_slow_drip_low_and_slow,0.11,0.1375,0.9542,26,16,0

@@ -1,0 +1,79 @@
+[
+  {
+    "framework": "MITRE ATT&CK (Enterprise)",
+    "id": "T1110.004",
+    "official_name": "Brute Force: Credential Stuffing",
+    "tactic_or_category": "TA0006 \u2014 Credential Access",
+    "domain_fit": "Conditional (hypothesis_only when failed_logins >= 3 & accounts_per_ip >= 3; requires IdP/breach-list corroboration)"
+  },
+  {
+    "framework": "MITRE ATT&CK (Enterprise)",
+    "id": "T1119",
+    "official_name": "Automated Collection",
+    "tactic_or_category": "TA0009 \u2014 Collection",
+    "domain_fit": "Weak analogy (post-compromise data harvesting; triggered conservatively only at RPM >= 35 & CV <= 0.25)"
+  },
+  {
+    "framework": "MITRE ATT&CK (Enterprise)",
+    "id": "T1078",
+    "official_name": "Valid Accounts",
+    "tactic_or_category": "TA0001 \u2014 Initial Access",
+    "domain_fit": "Not mapped from session logs alone (cannot distinguish newly created bot accounts from compromised legitimate accounts)"
+  },
+  {
+    "framework": "MITRE ATLAS",
+    "id": "AML.T0040",
+    "official_name": "ML Model Inference API Access",
+    "tactic_or_category": "ML Model Access",
+    "domain_fit": "Direct fit (adversary black-box probing of launch-queue risk/block feedback in arms race)"
+  },
+  {
+    "framework": "MITRE ATLAS",
+    "id": "AML.T0015",
+    "official_name": "Evade ML Model",
+    "tactic_or_category": "Defense Evasion",
+    "domain_fit": "Direct fit (adaptive behavioral mimicry lowering detector score below calibrated threshold)"
+  },
+  {
+    "framework": "MITRE ATLAS",
+    "id": "AML.T0043",
+    "official_name": "Craft Adversarial Data",
+    "tactic_or_category": "ML Attack Staging",
+    "domain_fit": "Direct fit (optimizing jitter, decoy pages, proxy rotation under sellout-speed constraints)"
+  },
+  {
+    "framework": "MITRE ATLAS",
+    "id": "AML.T0044",
+    "official_name": "Full ML Model Access",
+    "tactic_or_category": "ML Model Access",
+    "domain_fit": "Analytical governance risk (leaking analyst-facing SHAP explanations enables targeted feature evasion)"
+  },
+  {
+    "framework": "OWASP Automated Threats (OAT v1.2)",
+    "id": "OAT-005",
+    "official_name": "Scalping",
+    "tactic_or_category": "Business Logic / Inventory Abuse",
+    "domain_fit": "Primary operational fit (automated acquisition of limited-edition launch inventory)"
+  },
+  {
+    "framework": "OWASP Automated Threats (OAT v1.2)",
+    "id": "OAT-021",
+    "official_name": "Denial of Inventory",
+    "tactic_or_category": "Business Logic / Inventory Abuse",
+    "domain_fit": "Primary operational fit (depleting queue/cart stock to lock out human shoppers)"
+  },
+  {
+    "framework": "OWASP Automated Threats (OAT v1.2)",
+    "id": "OAT-019",
+    "official_name": "Account Creation",
+    "tactic_or_category": "Account / Identity Abuse",
+    "domain_fit": "Direct operational fit when elevated accounts_per_ip >= 4 indicates multi-account bot farms"
+  },
+  {
+    "framework": "OWASP Automated Threats (OAT v1.2)",
+    "id": "OAT-008",
+    "official_name": "Credential Stuffing",
+    "tactic_or_category": "Authentication Abuse",
+    "domain_fit": "Direct operational fit on credential-stuffing bursts (pairs with ATT&CK T1110.004 hypothesis)"
+  }
+]

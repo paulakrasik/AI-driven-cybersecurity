@@ -1,0 +1,8 @@
+scenario,n_humans,n_bots,attack_any_rate_bots,attack_t1110_rate_bots,attack_t1119_rate_bots,attack_any_rate_humans,attack_any_rate_casual_humans,owasp_oat_core_coverage_bots,owasp_oat_019_rate_bots,mitre_atlas_applicable
+S1_normal_id_holdout,1128,472,0.5508,0.3136,0.4873,0.0142,0.0,1.0,0.875,False
+S2_benign_flash_surge,1522,78,0.3974,0.1923,0.359,0.0322,0.0,1.0,0.5769,False
+S3_ood_flash_drop,1086,514,0.2062,0.1109,0.179,0.0359,0.0,1.0,0.4183,True
+S4_extreme_bot_flood,464,1136,0.5572,0.2843,0.5238,0.0323,0.0,1.0,0.6743,True
+S5_residential_proxy_stealth,1040,560,0.0,0.0,0.0,0.0173,0.0,1.0,0.0179,True
+S6_credential_stuffing_burst,1120,480,0.8542,0.8313,0.1688,0.0161,0.0,1.0,0.8792,False
+S7_slow_drip_low_and_slow,1120,480,0.0,0.0,0.0,0.0152,0.0,1.0,0.0271,True
