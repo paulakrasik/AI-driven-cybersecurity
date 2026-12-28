@@ -41,7 +41,7 @@ For full architectural diagrams, threat model (STRIDE, MITRE ATLAS, ATT&CK gap a
 | **M4 — AI Integration** | [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md) (Autoencoder + 3-Round Arms Race) | Approved (95) |
 | **M5 — End-to-End Integration** | [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md) (Independent Holdout, OOD Calibration, TreeSHAP + FP/FN Oversight, Demo Notebook) | Approved (97) |
 | **M6 — Testing & Evaluation** | [`docs/M6_Testing_and_Evaluation.md`](docs/M6_Testing_and_Evaluation.md) (7-Scenario Stress Suite, Strict Calibration Bound, Verified Taxonomy Audit, Measured CPU Benchmark) | Approved (98) |
-| **M7 — Release Candidate (`v1.0.0-rc1`)** | [`docs/M7_Release_Candidate.md`](docs/M7_Release_Candidate.md) · [`RELEASE.md`](RELEASE.md) · [`report/final_report_draft.pdf`](report/final_report_draft.pdf) (Code Freeze, Explicit Recall Trade-Off Matrix, 24-Case Strictly Scenario-Blind Audit, Clean Replay Verification & Draft Final Report) | **Ready for Review** |
+| **M7 — Release Candidate (`v1.0.0-rc1`)** | [`docs/M7_Release_Candidate.md`](docs/M7_Release_Candidate.md) · [`RELEASE.md`](RELEASE.md) · [`report/final_report_draft.pdf`](report/final_report_draft.pdf) · [`report/presentation_draft.pdf`](report/presentation_draft.pdf) (Code Freeze, Explicit Recall Trade-Off Matrix, 24-Case Strictly Scenario-Blind Audit + 8-Case Solo-Author Manual Walkthrough, Clean Data & 4-Model Retraining Replay, Ubuntu Linux CI, Draft Report & 8-Slide Defense Deck) | **Ready for Review** |
 | **M8 — Final Submission** | Final polished report, defense presentation slides & live walkthrough | Planned (Jan 2027) |
 
 ---
@@ -51,16 +51,23 @@ For full architectural diagrams, threat model (STRIDE, MITRE ATLAS, ATT&CK gap a
 Run all commands from inside `final-project/`:
 
 ```bash
-# Option A — using uv (recommended)
+# Windows (PowerShell / Git Bash) — Option A: uv (recommended)
 uv venv .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 
-# Option B — using standard python venv + pip
+# Windows — Option B: standard python venv + pip
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt
+
+# Linux / macOS (Second-Platform Verification — also automated in .github/workflows/final-project-ci.yml)
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pytest -v
 ```
 
-### Run the Reproducible M3–M7 Pipelines & Draft Report Builder
+### Run the Reproducible M3–M7 Pipelines, Draft Report & Presentation Builders
 
 ```bash
 # M3: Frozen dataset, 3 baseline models, 5-seed check, Meta-AI review queue & plots
@@ -76,17 +83,19 @@ python -m venv .venv
 #     verified framework coverage, measured CPU latency benchmark & oversight audit
 .venv/Scripts/python.exe -m src.run_m6_evaluation
 
-# M7: Explicit recall trade-off matrix, 24-case strictly scenario-blind audit, clean replay check & SHA-256 manifest
+# M7: Explicit recall trade-off matrix, 24-case strictly scenario-blind audit, 8-case manual
+#     walkthrough, clean data + 4-model retraining replay check & SHA-256 manifest
 .venv/Scripts/python.exe -m src.run_m7_release_candidate
 
-# Build 6-page Draft Final Report PDF directly from committed CSV/JSON artifacts
+# Build 6-page Draft Final Report PDF & 8-slide Draft Defense Presentation PDF directly from CSV/JSON
 .venv/Scripts/python.exe -m src.build_report_pdf
+.venv/Scripts/python.exe -m src.build_presentation_pdf
 
-# Optional: Re-execute the unified end-to-end Jupyter demo notebook
+# Optional: Re-execute the unified M3-M7 end-to-end Jupyter demo notebook
 .venv/Scripts/jupyter-nbconvert.exe --to notebook --execute --inplace notebooks/01_end_to_end_demo.ipynb
 ```
 
-All direct dependencies are strictly pinned with exact `==` versions in [`requirements.txt`](requirements.txt) and [`pyproject.toml`](pyproject.toml), with a full transitive lockfile in [`requirements-lock.txt`](requirements-lock.txt).
+All direct dependencies are strictly pinned with exact `==` versions in [`requirements.txt`](requirements.txt) and [`pyproject.toml`](pyproject.toml), with a full transitive lockfile in [`requirements-lock.txt`](requirements-lock.txt) and automated Ubuntu Linux CI verification in [`../.github/workflows/final-project-ci.yml`](../.github/workflows/final-project-ci.yml).
 
 ### Run Automated Tests (`pytest`)
 
@@ -94,7 +103,7 @@ All direct dependencies are strictly pinned with exact `==` versions in [`requir
 .venv/Scripts/pytest.exe -v
 ```
 
-Current verified suite: **38 passed** (reproducibility, zero cross-split leakage across all 24 drops `drop_01`–`drop_24`, clean temporary-directory deterministic data replay, bounded Train–Test overfitting gap across all 4 models, Autoencoder human-only training & determinism, strict calibration bound `<= 2.0%` / `<= 5.0%`, explicit M7 recall vs. FPR policy trade-off checks, exact TreeSHAP additivity & AE MSE decomposition, zero autonomous bans, 24-case fail-closed scenario/label-blind regex & schema isolation, framework coverage guard, measured CPU latency sanity, 5 error-handling probes, exact dependency pinning, valid Draft Report PDF, and automated report-to-CSV reconciliation across M3–M7).
+Current verified suite: **41 passed** (reproducibility, zero cross-split leakage across all 24 drops `drop_01`–`drop_24`, clean temporary-directory deterministic data replay + independent 4-model retraining replay to `0.0000` delta, bounded Train–Test overfitting gap across all 4 models, Autoencoder human-only training & determinism, strict calibration bound `<= 2.0%` / `<= 5.0%`, explicit M7 recall vs. FPR policy trade-off checks, exact TreeSHAP additivity & AE MSE decomposition, zero autonomous bans, 24-case fail-closed scenario/label-blind regex & schema isolation, explicit solo-author manual walkthrough boundary record, framework coverage guard, measured CPU latency sanity, 5 error-handling probes, exact dependency pinning, valid Draft Report PDF & 8-Slide Presentation PDF, Ubuntu Linux CI workflow presence, fresh reproduction verification log, and automated report-to-CSV reconciliation across M3–M7).
 
 ---
 
@@ -156,6 +165,7 @@ final-project/
 │   ├── governance.py            # RAI 3-tier router, ATT&CK/ATLAS/OAT mapping, Meta-AI audit log
 │   ├── adversarial.py           # Isolated adaptive evasive bot & 3-round arms-race simulator (M4)
 │   ├── build_report_pdf.py      # Reproducible 6-page Draft Final Report PDF builder (M7)
+│   ├── build_presentation_pdf.py # Reproducible 8-slide Draft Defense Presentation PDF builder (M7)
 │   ├── run_baseline.py          # End-to-end M3 baseline pipeline
 │   ├── run_m4_ai_integration.py # End-to-end M4 Autoencoder & arms-race pipeline
 │   ├── run_m5_end_to_end.py     # End-to-end M5 independent holdout, calibration, SHAP & error checks
@@ -177,5 +187,6 @@ final-project/
 └── report/
     ├── README.md
     ├── final_report_draft.md    # Draft final report (Markdown, M7 RC1)
-    └── final_report_draft.pdf   # Rendered 6-page Draft Final Report PDF (M7 RC1)
+    ├── final_report_draft.pdf   # Rendered 6-page Draft Final Report PDF (M7 RC1)
+    └── presentation_draft.pdf   # Rendered 8-slide Draft Defense Presentation PDF (M7 RC1)
 ```

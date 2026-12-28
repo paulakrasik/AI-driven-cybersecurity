@@ -1,11 +1,13 @@
 {
   "release_candidate_version": "v1.0.0-rc1",
-  "checked_at_utc": "2026-12-28T10:25:16Z",
+  "checked_at_utc": "2026-12-28T10:48:06Z",
   "python_version": "3.12.16",
   "platform": "Windows-11-10.0.26300-SP0",
-  "git_head_at_check": "4bbaab8",
+  "git_head_at_check": "0ffc240",
   "all_pinned_dependencies_match": true,
   "all_clean_data_replays_match": true,
+  "all_model_retraining_replays_match": true,
+  "all_model_retraining_exact_zero_delta": true,
   "pinned_dependencies": [
     {
       "package": "numpy",
@@ -134,6 +136,104 @@
       "lf_normalized_sha256_equal": true,
       "committed_matches_manifest": true,
       "sha256_lf": "66e8f1b309da75db"
+    }
+  ],
+  "model_retraining_replay": [
+    {
+      "model": "rule_baseline",
+      "split": "test_holdout_id",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.8396,
+      "replayed_f1": 0.8396,
+      "ref_fpr": 0.0594,
+      "replayed_fpr": 0.0594,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
+    },
+    {
+      "model": "rule_baseline",
+      "split": "test_holdout_ood",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.4198,
+      "replayed_f1": 0.4198,
+      "ref_fpr": 0.1436,
+      "replayed_fpr": 0.1436,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
+    },
+    {
+      "model": "isolation_forest",
+      "split": "test_holdout_id",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.7786,
+      "replayed_f1": 0.7786,
+      "ref_fpr": 0.078,
+      "replayed_fpr": 0.078,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
+    },
+    {
+      "model": "isolation_forest",
+      "split": "test_holdout_ood",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.4064,
+      "replayed_f1": 0.4064,
+      "ref_fpr": 0.1188,
+      "replayed_fpr": 0.1188,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
+    },
+    {
+      "model": "autoencoder",
+      "split": "test_holdout_id",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.706,
+      "replayed_f1": 0.706,
+      "ref_fpr": 0.0576,
+      "replayed_fpr": 0.0576,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
+    },
+    {
+      "model": "autoencoder",
+      "split": "test_holdout_ood",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.4059,
+      "replayed_f1": 0.4059,
+      "ref_fpr": 0.0764,
+      "replayed_fpr": 0.0764,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
+    },
+    {
+      "model": "random_forest",
+      "split": "test_holdout_id",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.9297,
+      "replayed_f1": 0.9297,
+      "ref_fpr": 0.0541,
+      "replayed_fpr": 0.0541,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
+    },
+    {
+      "model": "random_forest",
+      "split": "test_holdout_ood",
+      "fpr_budget": 0.05,
+      "ref_f1": 0.793,
+      "replayed_f1": 0.793,
+      "ref_fpr": 0.0958,
+      "replayed_fpr": 0.0958,
+      "max_abs_delta": 0.0,
+      "exact_zero_delta": true,
+      "within_tolerance": true
     }
   ]
 }

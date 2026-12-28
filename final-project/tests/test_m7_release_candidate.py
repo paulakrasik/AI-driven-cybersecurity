@@ -106,11 +106,73 @@ def test_m7_clean_environment_deterministic_replay_and_pins() -> None:
     repro = run_clean_reproducibility_check(PROJECT_ROOT)
     assert repro["all_pinned_dependencies_match"] is True
     assert repro["all_clean_data_replays_match"] is True
+    assert repro["all_model_retraining_replays_match"] is True
     assert len(repro["clean_data_replay"]) == 6
+    assert len(repro["model_retraining_replay"]) == 8  # 4 models x 2 independent holdout splits
     for split_rec in repro["clean_data_replay"]:
         assert split_rec["parsed_dataframe_equal"] is True
         assert split_rec["lf_normalized_sha256_equal"] is True
         assert split_rec["committed_matches_manifest"] is True
+    for retrain_rec in repro["model_retraining_replay"]:
+        assert retrain_rec["within_tolerance"] is True
+
+
+def test_m7_manual_walkthrough_distinguishes_protocol_and_forbids_bans() -> None:
+    manual_path = RESULTS_DIR / "m7_human_manual_review_record.json"
+    if not manual_path.exists():
+        pytest.skip("Run `python -m src.run_m7_release_candidate` first.")
+
+    rec = json.loads(manual_path.read_text(encoding="utf-8"))
+    assert rec["review_type"] == "exploratory_solo_author_manual_walkthrough"
+    assert rec["cases_reviewed"] == 8
+    assert rec["autonomous_bans_executed"] == 0
+    assert "human_competence_limitation" in rec["governance_boundary_disclosure"]
+    assert "deterministic_blind_protocol_scope" in rec["governance_boundary_disclosure"]
+    for case in rec["cases"]:
+        assert case["autonomous_ban_permitted"] is False
+        assert case["case_id"].startswith("RC1-CASE-")
+        assert case["manual_solo_author_decision"] in {
+            "approve",
+            "reject",
+            "escalate",
+            "request_more_evidence",
+            "defer",
+        }
+        assert len(case["manual_rationale"]) > 20
+
+
+def test_m7_presentation_pdf_ci_workflow_and_reproduction_log_valid() -> None:
+    slides_path = PROJECT_ROOT / "report" / "presentation_draft.pdf"
+    ci_path = PROJECT_ROOT.parent / ".github" / "workflows" / "final-project-ci.yml"
+    log_path = RESULTS_DIR / "m7_reproduction_log.txt"
+
+    assert slides_path.exists(), "Draft defense presentation PDF missing"
+    raw = slides_path.read_bytes()
+    assert raw.startswith(b"%PDF-"), "Presentation PDF must have valid %PDF header"
+    assert len(raw) > 100_000, "Presentation PDF unexpectedly small"
+
+    assert ci_path.exists(), "Linux second-platform GitHub Actions CI workflow missing"
+    ci_text = ci_path.read_text(encoding="utf-8")
+    assert "ubuntu-latest" in ci_text
+    assert "requirements.txt" in ci_text
+    assert "pytest" in ci_text
+
+    assert log_path.exists(), "Fresh reproduction log missing"
+    log_text = log_path.read_text(encoding="utf-8")
+    assert "All Pinned Dependencies Match: True" in log_text
+    assert "All Clean Data Replays Match:  True" in log_text
+    assert "All Retrained Models Match:    True" in log_text
+
+
+def test_m7_manifest_artifact_tree_hash_matches_reproduction_log() -> None:
+    manifest_path = RESULTS_DIR / "m7_release_manifest.json"
+    log_path = RESULTS_DIR / "m7_reproduction_log.txt"
+    if not manifest_path.exists() or not log_path.exists():
+        pytest.skip("Run `python -m src.run_m7_release_candidate` first.")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    log_text = log_path.read_text(encoding="utf-8")
+    assert len(manifest["artifact_tree_sha256"]) == 64
+    assert manifest["artifact_tree_sha256"] in log_text
 
 
 def test_m7_release_manifest_and_draft_pdf_exist_and_valid() -> None:

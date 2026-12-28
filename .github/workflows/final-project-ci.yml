@@ -1,0 +1,42 @@
+name: Final Project CI (Linux Second-Platform Verification)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-ci.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'final-project/**'
+  workflow_dispatch:
+
+jobs:
+  verify-release-candidate:
+    name: Python 3.12.16 Clean Replay & Pytest (Ubuntu Linux)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: final-project
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pinned Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install strictly pinned direct dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run M7 clean deterministic data & model-retraining replay check
+        run: |
+          python -c "from src.release_candidate import run_clean_reproducibility_check; r = run_clean_reproducibility_check(); assert r['all_pinned_dependencies_match']; assert r['all_clean_data_replays_match']; assert r['all_model_retraining_replays_match']; print('Linux Clean Replay PASS:', r['python_version'], r['platform'])"
+
+      - name: Execute full automated pytest verification suite
+        run: |
+          pytest -v

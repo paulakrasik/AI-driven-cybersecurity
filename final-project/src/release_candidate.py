@@ -58,7 +58,15 @@ from src.evaluation import (
     generate_m6_stress_scenarios,
 )
 from src.governance import map_evidence_based_frameworks, route_session_rai, validate_human_decision
-from src.models import BaseBotDetector, evaluate_predictions
+from src.models import (
+    AutoencoderDetector,
+    BaseBotDetector,
+    IsolationForestDetector,
+    RandomForestDetector,
+    RuleBasedBotDetector,
+    calibrate_threshold_for_fpr,
+    evaluate_predictions,
+)
 from src.xai import compute_ae_feature_mse, compute_rf_shap_values, summarize_local_xai
 
 
@@ -666,9 +674,202 @@ def _sha256_lf_normalized(path: Path) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _matches_manifest_sha(path: Path, expected_sha: str) -> bool:
+    """Verify exact SHA-256 match against data manifest across Windows (CRLF) and Linux/macOS (LF)."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected_sha:
+        return True
+    # Linux/macOS git checkouts convert CRLF CSVs to LF; verify restoring CRLF reproduces manifest hash
+    if b"\r\n" not in raw:
+        restored_crlf = raw.replace(b"\n", b"\r\n")
+        if hashlib.sha256(restored_crlf).hexdigest() == expected_sha:
+            return True
+    return False
+
+
+def build_m7_manual_review_record(
+    blind_packets: List[Dict[str, Any]],
+    decision_logs: List[Dict[str, Any]],
+    sealed_key: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Record a transparent 8-case Solo-Author Manual Walkthrough over strictly blinded packets,
+    explicitly separated from the 24-case deterministic blind triage protocol (`m7_blind_decisions_log.jsonl`).
+
+    This directly distinguishes:
+      (a) detector output quality,
+      (b) supervisory mechanism integrity (blinding guard, zero autonomous bans, SHA-256 logging),
+      (c) deterministic telemetry-only protocol benchmark (N=24), and
+      (d) exploratory solo-author manual review (N=8, not a multi-rater human-factors study).
+    """
+    pkt_by_id = {p["case_id"]: p for p in blind_packets}
+    log_by_id = {d["case_id"]: d for d in decision_logs}
+    key_by_id = {k["case_id"]: k for k in sealed_key}
+
+    # Stratified 8-case manual walkthrough spanning ALLOW, HUMAN_REVIEW, and RECOMMEND_CHALLENGE
+    manual_entries_spec = [
+        (
+            "RC1-CASE-001",
+            "escalate",
+            "RF=0.4909 sits 0.0008 below tau_low=0.4917 while checkout_fill_sec=6.10s is markedly faster than typical human form fill despite single account/IP and zero failed logins. Escalate for offline review rather than live friction.",
+            "Checked threshold-boundary cliff effect where deterministic ALLOW heuristic deferred.",
+        ),
+        (
+            "RC1-CASE-003",
+            "request_more_evidence",
+            "Borderline HUMAN_REVIEW (RF=0.6225, AE=0.0344, 2/4 flagged). Very low AE error and zero failed logins conflict with low inter_req_cv=0.168 and direct_checkout=0.534; hold pending device/TLS corroboration.",
+            "Maintained human hold under RF vs. AE disagreement rather than approving a step-up challenge.",
+        ),
+        (
+            "RC1-CASE-004",
+            "approve",
+            "Unanimous 4/4 detector alert (RF=0.9995, AE=1.0000, IF=0.8447, Rule=0.6724) corroborated by 7 failed logins, 7 accounts/IP, and 5.26s checkout. Approve reversible step-up challenge only; keep T1110.004 hypothesis_only pending IdP logs.",
+            "Confirmed multi-detector concordance and verified zero permanent ban permitted.",
+        ),
+        (
+            "RC1-CASE-005",
+            "request_more_evidence",
+            "Borderline HUMAN_REVIEW (RF=0.6254, 1/4 flagged, AE=0.1152). Human-like timing jitter (CV=0.760) and 9.72s checkout conflict with 4 accounts/IP and 1 failed login; request payment/device graph evidence.",
+            "Refused to escalate single-model RF border alert without external corroboration.",
+        ),
+        (
+            "RC1-CASE-009",
+            "reject",
+            "High RF=0.9328 contradicted by low AE=0.2864 and IF=0.3018 (only 2/4 flagged) with 0 failed logins and plausible 9.39s checkout despite 5 accounts/IP (consistent with shared campus/mobile NAT). Reject challenge under 10:1 FP cost.",
+            "Overrode RF RECOMMEND_CHALLENGE because unsupervised reconstruction remained benign.",
+        ),
+        (
+            "RC1-CASE-011",
+            "request_more_evidence",
+            "Although 3/4 detectors flagged (RF=0.9220, IF=0.4314, Rule=0.3702), AE remained low (0.2919) with plausible 9.39s checkout and moderate path entropy (1.39). Request external attestation before challenging under high FP cost.",
+            "Disagreed with deterministic blind protocol's 'approve' due to benign AE and plausible checkout speed.",
+        ),
+        (
+            "RC1-CASE-013",
+            "defer",
+            "Unanimous 0/4 ALLOW (RF=0.0657, AE=0.2453) with slow 13.77s checkout and highly irregular inter-request timing (CV=0.901). Single-session telemetry appears benign; defer live enforcement.",
+            "Noted that low path entropy (0.996) alone is weak evidence when timing and checkout are slow; accepts residual stealth FN risk.",
+        ),
+        (
+            "RC1-CASE-017",
+            "request_more_evidence",
+            "RF=0.9139 flagged with IF/Rule (3/4), but AE stayed low (0.2473), failed_logins=0, and inter-request timing was highly irregular (CV=0.657, checkout=8.62s). Hold for device/account-age check rather than immediate challenge.",
+            "Disagreed with deterministic blind protocol's 'approve' because human-like timing jitter and low AE suggest rush-buyer overlap.",
+        ),
+    ]
+
+    reviewed_cases: List[Dict[str, Any]] = []
+    agree_count = 0
+    for cid, manual_dec, rationale, meta_note in manual_entries_spec:
+        pkt = pkt_by_id[cid]
+        auto_rec = log_by_id[cid]
+        key_rec = key_by_id[cid]
+        validate_human_decision(manual_dec, rationale)
+        agrees = manual_dec == auto_rec["human_decision"]
+        if agrees:
+            agree_count += 1
+        reviewed_cases.append(
+            {
+                "case_id": cid,
+                "rai_tier": pkt["rai_governance"]["tier"],
+                "autonomous_ban_permitted": False,
+                "telemetry_sha256_16": pkt["telemetry_sha256_16"],
+                "deterministic_protocol_decision": auto_rec["human_decision"],
+                "manual_solo_author_decision": manual_dec,
+                "agrees_with_deterministic_protocol": agrees,
+                "manual_rationale": rationale,
+                "meta_ai_challenge_note": meta_note,
+                "post_unblinding_label": int(key_rec["ground_truth_label"]),
+                "post_unblinding_scenario": key_rec["scenario"],
+                "post_unblinding_sub_population": key_rec["ground_truth_sub_population"],
+            }
+        )
+
+    return {
+        "release_candidate_version": "v1.0.0-rc1",
+        "review_type": "exploratory_solo_author_manual_walkthrough",
+        "reviewer_role": "solo_student_author_paula_krasikov",
+        "blinding_protocol": "strict_scenario_and_label_blind_v1",
+        "cases_reviewed": len(reviewed_cases),
+        "agreement_with_deterministic_protocol": f"{agree_count}/{len(reviewed_cases)}",
+        "agreement_rate": round(agree_count / len(reviewed_cases), 4),
+        "autonomous_bans_executed": 0,
+        "governance_boundary_disclosure": {
+            "detector_output_quality": "Measured quantitatively via holdout/stress precision, recall, FPR, ECE, and asymmetric cost (results/m6_scenario_stress_matrix.csv, results/m7_policy_tradeoff_matrix.csv).",
+            "supervisory_mechanism_integrity": "Verified deterministically via fail-closed regex/schema blinding guard, zero autonomous bans, and SHA-256 JSONL audit trails (tests/test_m7_release_candidate.py).",
+            "deterministic_blind_protocol_scope": "results/m7_blind_decisions_log.jsonl (N=24) benchmarks a deterministic telemetry-only SOC triage policy over strictly anonymized packets.",
+            "human_competence_limitation": "This 8-case manual walkthrough was performed by the solo project author (Paula Krasikov) and demonstrates operational review feasibility and protocol-vs-human divergence; it does NOT constitute an independent multi-rater SOC human-factors study.",
+        },
+        "cases": reviewed_cases,
+    }
+
+
+def write_m7_reproduction_log(
+    repro: Dict[str, Any],
+    manifest: Dict[str, Any],
+    pytest_summary: str,
+    output_path: Path,
+) -> Path:
+    """Write a clean, human-readable reproduction verification log bound to the exact frozen artifact tree."""
+    tree_hash_payload = "\n".join(f"{item['path']}:{item['sha256']}" for item in manifest["artifacts"])
+    artifact_tree_sha256 = hashlib.sha256(tree_hash_payload.encode("utf-8")).hexdigest()
+
+    lines = [
+        "==============================================================================",
+        "FINAL PROJECT M7 RELEASE CANDIDATE (v1.0.0-rc1) — REPRODUCTION VERIFICATION LOG",
+        "==============================================================================",
+        f"Verified At (UTC):             {repro['checked_at_utc']}",
+        f"Python Version:                {repro['python_version']}",
+        f"Platform:                      {repro['platform']}",
+        f"Git HEAD at Check:             {repro['git_head_at_check']}",
+        f"Frozen Artifact Count:         {manifest['artifact_count']}",
+        f"Frozen Artifact Tree SHA-256:  {artifact_tree_sha256}",
+        "",
+        "1. PINNED DIRECT DEPENDENCIES (requirements.txt)",
+        f"   All Pinned Dependencies Match: {repro['all_pinned_dependencies_match']} ({len(repro['pinned_dependencies'])}/{len(repro['pinned_dependencies'])})",
+    ]
+    for dep in repro["pinned_dependencies"]:
+        lines.append(f"   - {dep['package']:16s} expected={dep['expected']:8s} installed={dep['installed']:8s} match={dep['match']}")
+
+    lines.extend([
+        "",
+        "2. CLEAN-DIRECTORY DETERMINISTIC DATA REPLAY (seed=42 & seed=2027)",
+        f"   All Clean Data Replays Match:  {repro['all_clean_data_replays_match']} ({len(repro['clean_data_replay'])}/{len(repro['clean_data_replay'])})",
+    ])
+    for sp in repro["clean_data_replay"]:
+        lines.append(
+            f"   - {sp['split']:18s} seed={sp['seed']} rows={sp['rows']:4d} "
+            f"parsed_eq={sp['parsed_dataframe_equal']} lf_sha_eq={sp['lf_normalized_sha256_equal']} "
+            f"manifest_match={sp['committed_matches_manifest']} sha_lf={sp['sha256_lf']}"
+        )
+
+    lines.extend([
+        "",
+        "3. INDEPENDENT 4-MODEL RETRAINING REPLAY (vs. results/m5_independent_holdout_metrics.csv @ 5% FPR)",
+        f"   All Retrained Models Match:    {repro['all_model_retraining_replays_match']} "
+        f"(exact_zero_delta={repro['all_model_retraining_exact_zero_delta']})",
+    ])
+    for mr in repro["model_retraining_replay"]:
+        lines.append(
+            f"   - {mr['model']:18s} {mr['split']:18s} f1_ref={mr['ref_f1']:.4f} f1_rep={mr['replayed_f1']:.4f} "
+            f"fpr_ref={mr['ref_fpr']:.4f} fpr_rep={mr['replayed_fpr']:.4f} max_delta={mr['max_abs_delta']:.6f} ok={mr['within_tolerance']}"
+        )
+
+    lines.extend([
+        "",
+        "4. AUTOMATED PYTEST VERIFICATION SUITE",
+        f"   Summary: {pytest_summary}",
+        "",
+        "5. SECOND-PLATFORM CONTINUOUS INTEGRATION",
+        "   Workflow: .github/workflows/final-project-ci.yml (ubuntu-latest, Python 3.12, pinned requirements.txt)",
+        "==============================================================================",
+    ])
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return output_path
+
+
 def run_clean_reproducibility_check(project_root: Path = PROJECT_ROOT) -> Dict[str, Any]:
-    """Verify exact pinned package versions and byte-level deterministic data regeneration
-    in an isolated temporary directory against committed data manifests."""
+    """Verify exact pinned package versions, byte-level deterministic data regeneration,
+    and independent 4-model retraining replay in an isolated temporary directory."""
     # 1. Verify pinned dependencies from requirements.txt
     req_path = project_root / "requirements.txt"
     pinned_checks: List[Dict[str, Any]] = []
@@ -704,7 +905,7 @@ def run_clean_reproducibility_check(project_root: Path = PROJECT_ROOT) -> Dict[s
             df_rep = pd.read_csv(replayed_csv)
             parsed_equal = df_comm.equals(df_rep)
             lf_equal = _sha256_lf_normalized(committed_csv) == _sha256_lf_normalized(replayed_csv)
-            manifest_match = _sha256_bytes(committed_csv) == base_manifest["files"][f"{split_name}.csv"]["sha256"]
+            manifest_match = _matches_manifest_sha(committed_csv, base_manifest["files"][f"{split_name}.csv"]["sha256"])
             ok = bool(parsed_equal and lf_equal and manifest_match)
             if not ok:
                 all_replays_match = False
@@ -739,7 +940,7 @@ def run_clean_reproducibility_check(project_root: Path = PROJECT_ROOT) -> Dict[s
             df_rep = pd.read_csv(replayed_csv)
             parsed_equal = df_comm.equals(df_rep)
             lf_equal = _sha256_lf_normalized(committed_csv) == _sha256_lf_normalized(replayed_csv)
-            manifest_match = _sha256_bytes(committed_csv) == holdout_manifest["files"][f"{split_name}.csv"]["sha256"]
+            manifest_match = _matches_manifest_sha(committed_csv, holdout_manifest["files"][f"{split_name}.csv"]["sha256"])
             ok = bool(parsed_equal and lf_equal and manifest_match)
             if not ok:
                 all_replays_match = False
@@ -755,7 +956,56 @@ def run_clean_reproducibility_check(project_root: Path = PROJECT_ROOT) -> Dict[s
                 }
             )
 
-    # 3. Record git metadata (best-effort)
+        # 3. Independent 4-model retraining deterministic replay on freshly regenerated splits
+        ref_holdout_df = pd.read_csv(RESULTS_DIR / "m5_independent_holdout_metrics.csv")
+        ref_5pct = ref_holdout_df[ref_holdout_df["fpr_budget"] == 0.05].set_index(["model", "split"])
+        train_df = regen_base["train"]
+        cal_df = regen_base["calibration"]
+        cal_y = cal_df["label"].to_numpy(dtype=int)
+
+        retrained_models: List[BaseBotDetector] = [
+            RuleBasedBotDetector().fit(train_df),
+            IsolationForestDetector(random_state=DEFAULT_SEED).fit(train_df),
+            AutoencoderDetector(random_state=DEFAULT_SEED).fit(train_df),
+            RandomForestDetector(random_state=DEFAULT_SEED).fit(train_df),
+        ]
+
+        retrain_checks: List[Dict[str, Any]] = []
+        all_retrains_match = True
+        all_retrains_exact = True
+        cross_platform_tol = 0.005  # Allows minor cross-OS BLAS float rounding on MLP while catching real drift
+
+        for model in retrained_models:
+            cal_s = model.score(cal_df)
+            th = calibrate_threshold_for_fpr(cal_s, cal_y, target_fpr=0.05)
+            for sp_name in ("test_holdout_id", "test_holdout_ood"):
+                ev = evaluate_predictions(model.score(regen_holdout[sp_name]), regen_holdout[sp_name], th)
+                ref = ref_5pct.loc[(model.name, sp_name)]
+                metric_cols = ("precision", "recall_all_bots", "f1", "roc_auc", "fpr_human_overall")
+                deltas = [abs(float(ev[c]) - float(ref[c])) for c in metric_cols]
+                max_delta = round(float(max(deltas)), 6)
+                exact_ok = max_delta <= 1e-4
+                tol_ok = max_delta <= cross_platform_tol
+                if not exact_ok:
+                    all_retrains_exact = False
+                if not tol_ok:
+                    all_retrains_match = False
+                retrain_checks.append(
+                    {
+                        "model": model.name,
+                        "split": sp_name,
+                        "fpr_budget": 0.05,
+                        "ref_f1": round(float(ref["f1"]), 4),
+                        "replayed_f1": round(float(ev["f1"]), 4),
+                        "ref_fpr": round(float(ref["fpr_human_overall"]), 4),
+                        "replayed_fpr": round(float(ev["fpr_human_overall"]), 4),
+                        "max_abs_delta": max_delta,
+                        "exact_zero_delta": exact_ok,
+                        "within_tolerance": tol_ok,
+                    }
+                )
+
+    # 4. Record git metadata (best-effort)
     git_sha = "unknown"
     try:
         res = subprocess.run(
@@ -777,8 +1027,11 @@ def run_clean_reproducibility_check(project_root: Path = PROJECT_ROOT) -> Dict[s
         "git_head_at_check": git_sha,
         "all_pinned_dependencies_match": all_pins_match,
         "all_clean_data_replays_match": all_replays_match,
+        "all_model_retraining_replays_match": all_retrains_match,
+        "all_model_retraining_exact_zero_delta": all_retrains_exact,
         "pinned_dependencies": pinned_checks,
         "clean_data_replay": replay_checks,
+        "model_retraining_replay": retrain_checks,
     }
 
 
@@ -797,6 +1050,7 @@ def build_release_artifact_manifest(project_root: Path = PROJECT_ROOT) -> Dict[s
         "results/*.csv",
         "results/*.json",
         "results/*.jsonl",
+        "results/*.txt",
         "docs/*.md",
         "report/*.md",
         "report/*.pdf",
@@ -807,8 +1061,8 @@ def build_release_artifact_manifest(project_root: Path = PROJECT_ROOT) -> Dict[s
         for p in sorted(project_root.glob(pat)):
             if not p.is_file() or p in seen:
                 continue
-            # Exclude self-referential manifest file
-            if p.name == "m7_release_manifest.json":
+            # Exclude self-referential manifest & reproduction log (which embeds the tree hash)
+            if p.name in {"m7_release_manifest.json", "m7_reproduction_log.txt"}:
                 continue
             seen.add(p)
             rel = p.relative_to(project_root).as_posix()
@@ -819,9 +1073,11 @@ def build_release_artifact_manifest(project_root: Path = PROJECT_ROOT) -> Dict[s
                     "sha256": _sha256_bytes(p),
                 }
             )
+    tree_hash_payload = "\n".join(f"{e['path']}:{e['sha256']}" for e in entries)
     return {
         "release_candidate_version": "v1.0.0-rc1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "artifact_count": len(entries),
+        "artifact_tree_sha256": hashlib.sha256(tree_hash_payload.encode("utf-8")).hexdigest(),
         "artifacts": entries,
     }

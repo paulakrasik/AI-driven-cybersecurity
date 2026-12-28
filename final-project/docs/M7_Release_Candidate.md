@@ -83,20 +83,21 @@ Source: [`results/m7_blind_oversight_summary.csv`](../results/m7_blind_oversight
 
 ![M7 Expanded 24-Case Strictly Scenario-Blind Oversight Audit](../results/figures/m7_blind_oversight_audit.png)
 
-### 2.3 Crucial Governance Distinction: Output Quality vs. Supervisory Mechanism vs. Human Competence
-Removing scenario hints produced a **far more honest and scientifically valuable finding** than the 4-case M6 review:
+### 2.3 Crucial Governance Distinction: Deterministic Blind Protocol vs. Solo-Author Manual Walkthrough
+Removing scenario hints produced a **far more honest and scientifically valuable finding** than the 4-case M6 review. To avoid conflating detector performance, supervisory machinery, and human judgment, we explicitly separate all four layers:
 1. **Detector Output Quality:** When extreme `anxious_refresher` or `shared_nat_mobile` humans trigger 3 of 4 detectors (`RC1-CASE-011`, `017`, `021`, `022`), they look indistinguishable from bots on 11 per-session HTTP/queue features; conversely, `S5` residential-proxy and `S7` slow-drip bots (`RC1-CASE-001`, `002`, `008`, `016`) blend completely into human browsing (`RF <= 0.4909`, `0/4` models flagged).
-2. **Supervisory Mechanism (Verified Here):** The 3-tier governance mechanism strictly enforced **zero autonomous permanent bans (`0/24`)**, held 100% of borderline `HUMAN_REVIEW` cases (`3` humans, `2` bots) for external corroboration rather than rushing to challenge, protected `8/12` humans from wrongful friction, rejected a high-RF shared-NAT FP (`RC1-CASE-009`, `AE=0.2864`) based purely on cross-model disagreement, and logged every decision with `meta_ai_challenge_check`, `uncertainty_note`, and `telemetry_sha256_16`.
-3. **Human Competence Boundary (Explicit Limitation):** Because this is a solo student project, blind decisions were executed by a deterministic/single-author telemetry-only review protocol. These results **verify the leak-free blinding architecture and demonstrate single-source telemetry ambiguity**, and must **not** be interpreted as an external multi-rater SOC analyst competence study.
+2. **Supervisory Mechanism (Verified Deterministically):** The 3-tier governance mechanism strictly enforced **zero autonomous permanent bans (`0/24`)**, held 100% of borderline `HUMAN_REVIEW` cases (`3` humans, `2` bots) for external corroboration rather than rushing to challenge, protected `8/12` humans from wrongful friction, rejected a high-RF shared-NAT FP (`RC1-CASE-009`, `AE=0.2864`) based purely on cross-model disagreement, and logged every decision with `meta_ai_challenge_check`, `uncertainty_note`, and `telemetry_sha256_16`.
+3. **Deterministic Blind Protocol (`N=24`) vs. Solo-Author Manual Walkthrough (`N=8`):** While [`results/m7_blind_decisions_log.jsonl`](../results/m7_blind_decisions_log.jsonl) evaluates a deterministic telemetry-only blind triage heuristic across all 24 packets, [`results/m7_human_manual_review_record.json`](../results/m7_human_manual_review_record.json) records an explicit 8-case manual solo-author walkthrough across stratified blind packets (`RC1-CASE-001`, `003`, `004`, `005`, `009`, `011`, `013`, `017`). Manual review agreed with the deterministic protocol on **`4/8` (`50.0%`)** cases and diverged honestly on 4 cases: it escalated `RC1-CASE-001` (`RF=0.4909`, `0.0008` below `tau_low`, `checkout=6.10s`, unblinded `S5` stealth bot) for offline audit, held `RC1-CASE-011` and `RC1-CASE-017` (`AE <= 0.292`, human-plausible timing/checkout, unblinded `anxious_refresher` humans) for more evidence instead of challenging, and deferred `RC1-CASE-013` (`RF=0.066`, `checkout=13.77s`, unblinded stealth bot).
+4. **Human Competence Boundary (Explicit Limitation):** Both reviews are solo-student validations demonstrating blinding integrity and protocol-vs-human divergence; neither constitutes an external multi-rater SOC human-factors study.
 
 ---
 
-## 3. Clean-Environment Deterministic Replay & Release Integrity Check
+## 3. Clean-Environment Deterministic Data & 4-Model Retraining Replay + Linux CI
 
-Source: [`results/m7_reproducibility_check.json`](../results/m7_reproducibility_check.json) and [`results/m7_release_manifest.json`](../results/m7_release_manifest.json).
+Source: [`results/m7_reproducibility_check.json`](../results/m7_reproducibility_check.json), [`results/m7_reproduction_log.txt`](../results/m7_reproduction_log.txt), [`results/m7_release_manifest.json`](../results/m7_release_manifest.json), and [`../../.github/workflows/final-project-ci.yml`](../../.github/workflows/final-project-ci.yml).
 
 - **Exact Pinned Runtime (`requirements.txt`):** **12/12** direct dependencies (`numpy==2.5.5`, `pandas==3.1.2`, `scikit-learn==1.10.0`, `scipy==1.18.1`, `matplotlib==3.11.2`, `shap==0.54.1`, `pytest==9.2.0`, `nbformat==5.11.1`, `nbconvert==7.18.0`, `nbclient==0.11.0`, `ipykernel==7.4.0`, `jupyter-client==8.10.0`) matched installed versions on Python `3.12.16`.
-- **Isolated Clean Data Replay:** All 6 committed CSV splits (`train`, `calibration`, `test_in_dist`, `test_ood_drop` at `seed=42`; `test_holdout_id`, `test_holdout_ood` at `seed=2027`) were regenerated into an isolated temporary directory and verified **100% DataFrame-identical** and **LF-normalized SHA-256 identical** to committed files and manifests:
+- **Isolated Clean Data Replay:** All 6 committed CSV splits (`train`, `calibration`, `test_in_dist`, `test_ood_drop` at `seed=42`; `test_holdout_id`, `test_holdout_ood` at `seed=2027`) were regenerated into an isolated temporary directory and verified **100% DataFrame-identical** and **LF-normalized SHA-256 identical** to committed files and manifests (with cross-platform CRLF/LF manifest verification for Linux/macOS):
 
 | Split | Seed | Rows | Parsed DataFrame Equal | LF SHA-256 Equal | Matches Manifest | SHA-256 Prefix (LF) |
 |---|---:|---:|:---:|:---:|:---:|---|
@@ -107,12 +108,18 @@ Source: [`results/m7_reproducibility_check.json`](../results/m7_reproducibility_
 | `test_holdout_id` | 2027 | 1,600 | PASS | PASS | PASS | `7145eeb720e78a4e` |
 | `test_holdout_ood` | 2027 | 1,600 | PASS | PASS | PASS | `66e8f1b309da75db` |
 
+- **Independent 4-Model Retraining Replay (`all_model_retraining_replays_match: true`, `exact_zero_delta: true`):** All 4 models (`RuleBasedBotDetector`, `IsolationForestDetector`, `AutoencoderDetector`, `RandomForestDetector`) were retrained from scratch inside the isolated clean replay on freshly regenerated `train.csv`, calibrated strictly on `calibration.csv`, and evaluated on regenerated `test_holdout_id` and `test_holdout_ood`, reproducing every committed metric (`precision`, `recall_all_bots`, `f1`, `roc_auc`, `fpr_human_overall`) in `results/m5_independent_holdout_metrics.csv` to **`0.000000` maximum absolute delta**.
+- **Second-Platform Continuous Integration:** GitHub Actions workflow [`.github/workflows/final-project-ci.yml`](../../.github/workflows/final-project-ci.yml) independently installs pinned `requirements.txt` on `ubuntu-latest` (Python `3.12`), runs the clean data + 4-model retraining replay check, and executes the full `pytest -v` suite on every push.
+
 ---
 
-## 4. Draft Final Report & Handoff to M8 (Final Submission)
+## 4. Draft Final Report, Draft Defense Presentation & Handoff to M8 (Final Submission)
 
 - **Draft Final Report (Ready for Instructor Feedback):**
   - Markdown source: [`report/final_report_draft.md`](../report/final_report_draft.md)
   - Rendered 6-page A4 PDF: [`report/final_report_draft.pdf`](../report/final_report_draft.pdf) (reproducible via `python -m src.build_report_pdf`)
-- **Code Freeze Record:** [`RELEASE.md`](../RELEASE.md) (`v1.0.0-rc1`)
-- **Remaining M8 Deliverables (Due 2027-01-31):** Incorporate any instructor feedback on this M7 draft report, build the concise final defense presentation slide deck (`report/`), and confirm final pre-defense build SHA.
+- **Draft Defense Presentation Deck (8-Slide 16:9 Widescreen PDF):**
+  - Rendered PDF: [`report/presentation_draft.pdf`](../report/presentation_draft.pdf) (reproducible directly from CSV/JSON artifacts via `python -m src.build_presentation_pdf`)
+- **Live Demonstration Notebook (M3–M7 Unified):** [`notebooks/01_end_to_end_demo.ipynb`](../notebooks/01_end_to_end_demo.ipynb) (20 cells executed cleanly with 0 errors)
+- **Code Freeze & Fresh Reproduction Log:** [`RELEASE.md`](../RELEASE.md) (`v1.0.0-rc1`) & [`results/m7_reproduction_log.txt`](../results/m7_reproduction_log.txt)
+- **Remaining M8 Finalization (Due 2027-01-31):** Incorporate any instructor feedback on the M7 draft report and draft slides, promote both to final versions, and confirm the final pre-defense build SHA.

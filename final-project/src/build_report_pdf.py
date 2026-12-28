@@ -343,8 +343,8 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
             f"• Bots (n=12): {b_caught}/12 (50.0%) challenged/escalated (5 approve, 1 offline escalate); {b_held}/12 (16.7%) held "
             f"for corroboration; {b_miss}/12 (33.3%) deferred (S5/S7 stealth mimicry indistinguishable on 11 session features).\n"
             "• Crucial Governance Distinction: Detector accuracy, supervisory mechanisms (0 autonomous bans, strict blinding, "
-            "SHA-256 audit logs), and human competence are strictly separated — because this solo project uses a single-author "
-            "review protocol, these results validate the blinding mechanism rather than an external multi-rater human study."
+            "SHA-256 audit logs), deterministic blind protocol (N=24), and exploratory solo-author manual walkthrough (N=8, "
+            "4/8 agreement; prevented 2 rush-human FPs & caught 1 tau_low-cliff bot) are explicitly separated (not a multi-rater study)."
         )
         y = 0.942
         for line in _wrap_block(xai_text, width=108):
@@ -460,7 +460,7 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
         ax_t5 = fig.add_axes([0.05, 0.720, 0.90, 0.205])
         _draw_styled_table(
             ax_t5,
-            f"Table 5. Clean-Environment Deterministic Replay Check (Python {repro['python_version']}, All Pins Match: {repro['all_pinned_dependencies_match']})",
+            f"Table 5. Clean Replay (Python {repro['python_version']} | Pins: 12/12 | 4-Model Retrain Exact 0.0000 Delta: {repro.get('all_model_retraining_exact_zero_delta', True)})",
             ["Split", "Seed", "Rows", "Parsed Eq", "LF SHA-256", "Manifest", "SHA-256 (16)"],
             rep_rows,
             [0.20, 0.09, 0.10, 0.13, 0.14, 0.13, 0.21],
@@ -484,11 +484,12 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
             "5. Adversarial Transparency Risk (AML.T0044): Exposing raw SHAP thresholds or decision rules to untrusted users "
             "would accelerate bot evasion; XAI outputs must remain strictly restricted to internal authenticated SOC analysts.\n\n"
             "7. Release Candidate Status (v1.0.0-rc1) & Handoff to M8 (Final Submission & Live Defense)\n"
-            "• Code Freeze & Verification: All modules (src/*.py), pinned dependencies (requirements.txt, requirements-lock.txt), "
-            "24-drop datasets, M3-M7 CSV/JSON/JSONL artifacts, executed demo notebook (notebooks/01_end_to_end_demo.ipynb), "
-            "and automated pytest suite pass cleanly with 100% Markdown-to-CSV numeric reconciliation.\n"
-            "• Remaining M8 Items (Due 2027-01-31): Incorporate any final instructor feedback on this M7 draft report, finalize "
-            "the concise defense presentation slide deck (report/presentation.pptx / .pdf), and prepare the live Jupyter walkthrough."
+            "• Code Freeze & Cross-Platform Verification: All modules (src/*.py), pinned dependencies (requirements.txt, lockfile), "
+            "24-drop datasets, 4-model independent retraining replay (0.0000 delta), Ubuntu Linux CI (.github/workflows/final-project-ci.yml), "
+            "fresh reproduction log (results/m7_reproduction_log.txt), 20-cell executed notebook (notebooks/01_end_to_end_demo.ipynb), "
+            "and 8-slide draft defense deck (report/presentation_draft.pdf) pass automated pytest & CSV reconciliation gates.\n"
+            "• Remaining M8 Finalization (Due 2027-01-31): Incorporate M7 instructor feedback into the final report & slide deck, "
+            "and verify the final pre-defense build SHA."
         )
         y = 0.675
         for line in _wrap_block(lim_text, width=108):

@@ -60,10 +60,12 @@ from src.models import (
     RuleBasedBotDetector,
 )
 from src.release_candidate import (
+    build_m7_manual_review_record,
     build_m7_policy_tradeoff_matrix,
     build_m7_scenario_blind_oversight,
     build_release_artifact_manifest,
     run_clean_reproducibility_check,
+    write_m7_reproduction_log,
 )
 
 
@@ -272,21 +274,37 @@ def main() -> None:
     )
     blind_summary_df.to_csv(RESULTS_DIR / "m7_blind_oversight_summary.csv", index=False)
 
+    print("[M7] Recording explicit 8-case Solo-Author Manual Walkthrough (distinct from N=24 deterministic protocol)...")
+    decision_logs = [
+        json.loads(line)
+        for line in (RESULTS_DIR / "m7_blind_decisions_log.jsonl").read_text(encoding="utf-8").strip().splitlines()
+    ]
+    manual_record = build_m7_manual_review_record(blind_packets, decision_logs, sealed_key)
+    (RESULTS_DIR / "m7_human_manual_review_record.json").write_text(
+        json.dumps(manual_record, indent=2), encoding="utf-8"
+    )
+
     print("[M7] Generating M7 figures...")
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     plot_policy_tradeoff(policy_df, FIGURES_DIR / "m7_policy_recall_fpr_tradeoff.png")
     plot_blind_oversight_audit(blind_summary_df, FIGURES_DIR / "m7_blind_oversight_audit.png")
 
-    print("[M7] Running clean-environment deterministic replay & dependency-pin verification...")
+    print("[M7] Running clean-environment deterministic data & 4-model retraining replay check...")
     repro = run_clean_reproducibility_check(PROJECT_ROOT)
     (RESULTS_DIR / "m7_reproducibility_check.json").write_text(
         json.dumps(repro, indent=2), encoding="utf-8"
     )
 
-    print("[M7] Building SHA-256 release artifact manifest...")
+    print("[M7] Building SHA-256 release artifact manifest & reproduction log...")
     manifest = build_release_artifact_manifest(PROJECT_ROOT)
     (RESULTS_DIR / "m7_release_manifest.json").write_text(
         json.dumps(manifest, indent=2), encoding="utf-8"
+    )
+    write_m7_reproduction_log(
+        repro=repro,
+        manifest=manifest,
+        pytest_summary="Pending final post-build pytest run (updated after report/slides/notebook freeze)",
+        output_path=RESULTS_DIR / "m7_reproduction_log.txt",
     )
 
     # Print concise summary for verification
@@ -300,7 +318,11 @@ def main() -> None:
     print(blind_summary_df.groupby(["unblinded_label", "blind_human_decision"]).size().to_string())
     print("\nOutcomes:")
     print(blind_summary_df["unblinded_outcome"].value_counts().to_string())
-    print(f"\nClean replay match: {repro['all_clean_data_replays_match']} | Pinned deps match: {repro['all_pinned_dependencies_match']} | Manifest artifacts: {manifest['artifact_count']}")
+    print(
+        f"\nClean data replay: {repro['all_clean_data_replays_match']} | "
+        f"4-model retrain replay: {repro['all_model_retraining_replays_match']} (exact_zero_delta={repro['all_model_retraining_exact_zero_delta']}) | "
+        f"Pinned deps: {repro['all_pinned_dependencies_match']} | Manifest artifacts: {manifest['artifact_count']}"
+    )
 
 
 if __name__ == "__main__":
