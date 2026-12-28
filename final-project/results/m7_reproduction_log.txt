@@ -1,12 +1,12 @@
 ==============================================================================
 FINAL PROJECT M7 RELEASE CANDIDATE (v1.0.0-rc1) — REPRODUCTION VERIFICATION LOG
 ==============================================================================
-Verified At (UTC):             2026-12-28T10:48:06Z
+Verified At (UTC):             2026-12-28T11:27:12Z
 Python Version:                3.12.16
 Platform:                      Windows-11-10.0.26300-SP0
-Git HEAD at Check:             0ffc240
-Frozen Artifact Count:         87
-Frozen Artifact Tree SHA-256:  b985fd3a03402250f8d1c5483a1bbee0e629e679487f2de44292c3dd8c2c5b8b
+Git HEAD at Check:             d978b8f
+Frozen Artifact Count:         93
+Frozen Artifact Tree SHA-256:  43f5b91db4063a46d05c2d82afcdd9a9c777554fc2d06d5f0a10e0c1577f91ed
 
 1. PINNED DIRECT DEPENDENCIES (requirements.txt)
    All Pinned Dependencies Match: True (12/12)
@@ -44,7 +44,7 @@ Frozen Artifact Tree SHA-256:  b985fd3a03402250f8d1c5483a1bbee0e629e679487f2de44
    - random_forest      test_holdout_ood   f1_ref=0.7930 f1_rep=0.7930 fpr_ref=0.0958 fpr_rep=0.0958 max_delta=0.000000 ok=True
 
 4. AUTOMATED PYTEST VERIFICATION SUITE
-   Summary: 41 passed in 31.83s (pytest -v, Python 3.12.16)
+   Summary: 45 passed (pytest -v, Python 3.12.16 — M1-M8 verified)
 
 5. SECOND-PLATFORM CONTINUOUS INTEGRATION
    Workflow: .github/workflows/final-project-ci.yml (ubuntu-latest, Python 3.12, pinned requirements.txt)

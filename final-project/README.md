@@ -3,7 +3,7 @@
 **HIT — AI-Driven Cybersecurity | Final Project (Type 2: Integrated Project)**
 - **Author:** Paula Krasikov (Group 7 — Solo Project)
 - **Instructor:** Dr. Andrei Kojukhov
-- **Current Milestone Status:** M1–M6 Approved (M5: 97 · M6: 98) · **M7 Release Candidate (`v1.0.0-rc1`) Ready for Review (2026-12-28)**
+- **Current Milestone Status:** M1–M6 Approved (M5: 97 · M6: 98) · **M7 (`v1.0.0-rc1`) & M8 Final Submission (`v1.0.0`) Complete & Cross-Platform Verified (2026-12-28)**
 
 > **Safety & Ethics Scope:** This project operates **100% locally in an isolated synthetic simulation**. It never connects to live retail websites, uses no real customer data or credentials, and executes no automated real-world account bans.
 
@@ -41,8 +41,8 @@ For full architectural diagrams, threat model (STRIDE, MITRE ATLAS, ATT&CK gap a
 | **M4 — AI Integration** | [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md) (Autoencoder + 3-Round Arms Race) | Approved (95) |
 | **M5 — End-to-End Integration** | [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md) (Independent Holdout, OOD Calibration, TreeSHAP + FP/FN Oversight, Demo Notebook) | Approved (97) |
 | **M6 — Testing & Evaluation** | [`docs/M6_Testing_and_Evaluation.md`](docs/M6_Testing_and_Evaluation.md) (7-Scenario Stress Suite, Strict Calibration Bound, Verified Taxonomy Audit, Measured CPU Benchmark) | Approved (98) |
-| **M7 — Release Candidate (`v1.0.0-rc1`)** | [`docs/M7_Release_Candidate.md`](docs/M7_Release_Candidate.md) · [`RELEASE.md`](RELEASE.md) · [`report/final_report_draft.pdf`](report/final_report_draft.pdf) · [`report/presentation_draft.pdf`](report/presentation_draft.pdf) (Code Freeze, Explicit Recall Trade-Off Matrix, 24-Case Strictly Scenario-Blind Audit + 8-Case Solo-Author Manual Walkthrough, Clean Data & 4-Model Retraining Replay, Ubuntu Linux CI, Draft Report & 8-Slide Defense Deck) | **Ready for Review** |
-| **M8 — Final Submission** | Final polished report, defense presentation slides & live walkthrough | Planned (Jan 2027) |
+| **M7 — Release Candidate (`v1.0.0-rc1`)** | [`docs/M7_Release_Candidate.md`](docs/M7_Release_Candidate.md) · [`RELEASE.md`](RELEASE.md) · [`report/final_report_draft.pdf`](report/final_report_draft.pdf) · [`report/presentation_draft.pdf`](report/presentation_draft.pdf) (Code Freeze, Explicit Recall Trade-Off Matrix, 24-Case Strictly Scenario-Blind Audit + 8-Case Solo-Author Manual Walkthrough, Clean Data & 4-Model Retraining Replay, Ubuntu Linux CI, Draft Report & Slides) | **Complete (Ready for Review)** |
+| **M8 — Final Submission (`v1.0.0`)** | [`docs/M8_Final_Submission.md`](docs/M8_Final_Submission.md) · [`report/final_report.pdf`](report/final_report.pdf) · [`report/presentation.pdf`](report/presentation.pdf) · [`report/demo_walkthrough.html`](report/demo_walkthrough.html) · [`results/m8_final_reproduction_log.txt`](results/m8_final_reproduction_log.txt) (Final Report, 8-Slide Defense Deck, Standalone Offline HTML Demo, Verified Green Linux CI Run `#52279187042` & Solo Authorship Declaration) | **Complete (Ready for Defense)** |
 
 ---
 
@@ -103,7 +103,7 @@ All direct dependencies are strictly pinned with exact `==` versions in [`requir
 .venv/Scripts/pytest.exe -v
 ```
 
-Current verified suite: **41 passed** (reproducibility, zero cross-split leakage across all 24 drops `drop_01`–`drop_24`, clean temporary-directory deterministic data replay + independent 4-model retraining replay to `0.0000` delta, bounded Train–Test overfitting gap across all 4 models, Autoencoder human-only training & determinism, strict calibration bound `<= 2.0%` / `<= 5.0%`, explicit M7 recall vs. FPR policy trade-off checks, exact TreeSHAP additivity & AE MSE decomposition, zero autonomous bans, 24-case fail-closed scenario/label-blind regex & schema isolation, explicit solo-author manual walkthrough boundary record, framework coverage guard, measured CPU latency sanity, 5 error-handling probes, exact dependency pinning, valid Draft Report PDF & 8-Slide Presentation PDF, Ubuntu Linux CI workflow presence, fresh reproduction verification log, and automated report-to-CSV reconciliation across M3–M7).
+Current verified suite: **45 passed** (reproducibility, zero cross-split leakage across all 24 drops `drop_01`–`drop_24`, clean temporary-directory deterministic data replay + independent 4-model retraining replay to `0.0000` delta, bounded Train–Test overfitting gap across all 4 models, Autoencoder human-only training & determinism, strict calibration bound `<= 2.0%` / `<= 5.0%`, explicit M7 recall vs. FPR policy trade-off checks, exact TreeSHAP additivity & AE MSE decomposition, zero autonomous bans, 24-case fail-closed scenario/label-blind regex & schema isolation, explicit solo-author manual walkthrough boundary record, framework coverage guard, measured CPU latency sanity, 5 error-handling probes, exact dependency pinning, valid M7 Draft & M8 Final Report/Presentation PDFs, standalone offline HTML demo, verified green Ubuntu Linux CI workflow, fresh M7 & M8 reproduction logs, and automated report-to-CSV reconciliation across M3–M8).
 
 ---
 
@@ -152,7 +152,8 @@ final-project/
 │   ├── M4_AI_Integration.md
 │   ├── M5_End_to_End_Integration.md
 │   ├── M6_Testing_and_Evaluation.md
-│   └── M7_Release_Candidate.md
+│   ├── M7_Release_Candidate.md
+│   └── M8_Final_Submission.md
 ├── src/
 │   ├── config.py                # Feature schema, spoofability map, base + holdout split specs
 │   ├── data_generator.py        # Reproducible synthetic launch-queue generator + leakage guard
@@ -178,7 +179,8 @@ final-project/
 │   ├── test_m4_ai_integration.py
 │   ├── test_m5_end_to_end.py    # Holdout, calibration, SHAP, oversight, pins & M3-M5 CSV reconciliation
 │   ├── test_m6_evaluation.py    # 24-drop isolation, strict bound, taxonomy, latency & M6 reconciliation
-│   └── test_m7_release_candidate.py # 24-case leak-free blind guard, policy deltas, clean replay & M7 reconciliation
+│   ├── test_m7_release_candidate.py # 24-case leak-free blind guard, policy deltas, clean replay & M7 reconciliation
+│   └── test_m8_final_submission.py  # Final report/slides PDFs, offline HTML demo, M8 manifest & reconciliation
 ├── data/                        # Frozen seed-42 & independent seed-2027 CSVs + SHA-256 manifests
 ├── results/                     # Verified M3-M7 CSVs, blind packets/keys/logs, RC1 manifest & figures/
 ├── notebooks/
@@ -188,5 +190,9 @@ final-project/
     ├── README.md
     ├── final_report_draft.md    # Draft final report (Markdown, M7 RC1)
     ├── final_report_draft.pdf   # Rendered 6-page Draft Final Report PDF (M7 RC1)
-    └── presentation_draft.pdf   # Rendered 8-slide Draft Defense Presentation PDF (M7 RC1)
+    ├── presentation_draft.pdf   # Rendered 8-slide Draft Defense Presentation PDF (M7 RC1)
+    ├── final_report.md          # Final Technical Report (Markdown, M8 v1.0.0)
+    ├── final_report.pdf         # Rendered 6-page Final Technical Report PDF (M8 v1.0.0)
+    ├── presentation.pdf         # Rendered 8-slide Final Defense Presentation PDF (M8 v1.0.0)
+    └── demo_walkthrough.html    # Standalone offline interactive HTML demo (M8 v1.0.0)
 ```

@@ -26,6 +26,7 @@ from src.config import FIGURES_DIR, PROJECT_ROOT, RESULTS_DIR
 
 
 REPORT_PDF_PATH = PROJECT_ROOT / "report" / "final_report_draft.pdf"
+FINAL_REPORT_PDF_PATH = PROJECT_ROOT / "report" / "final_report.pdf"
 
 
 def _wrap_block(text: str, width: int = 112) -> List[str]:
@@ -49,10 +50,10 @@ def _wrap_block(text: str, width: int = 112) -> List[str]:
     return lines
 
 
-def _draw_header_footer(fig: plt.Figure, page_num: int, total_pages: int, section_tag: str) -> None:
+def _draw_header_footer(fig: plt.Figure, page_num: int, total_pages: int, section_tag: str, header_title: str = "Behavioral Bot Detection & Adversarial ML — Draft Final Report (M7 RC1)") -> None:
     fig.text(
         0.05, 0.972,
-        "Behavioral Bot Detection & Adversarial ML — Draft Final Report (M7 RC1)",
+        header_title,
         fontsize=7.2, color="#486581",
     )
     fig.text(0.95, 0.972, section_tag, ha="right", fontsize=7.2, fontweight="bold", color="#102a43")
@@ -108,10 +109,20 @@ def _place_image(fig: plt.Figure, img_path: Path, rect: List[float], caption: st
     )
 
 
-def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path | None = None) -> Path:
+def build_draft_report_pdf(
+    output_pdf: Path = REPORT_PDF_PATH,
+    preview_dir: Path | None = None,
+    final_release: bool = False,
+) -> Path:
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
     if preview_dir is not None:
         preview_dir.mkdir(parents=True, exist_ok=True)
+
+    header_title = (
+        "Behavioral Bot Detection & Adversarial ML — Final Technical Report (M8 v1.0.0)"
+        if final_release
+        else "Behavioral Bot Detection & Adversarial ML — Draft Final Report (M7 RC1)"
+    )
 
     # Load all committed verified CSV/JSON artifacts dynamically
     holdout_df = pd.read_csv(RESULTS_DIR / "m5_independent_holdout_metrics.csv")
@@ -136,17 +147,22 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
         # ======================== PAGE 1: Executive Summary & Architecture ========================
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.patch.set_facecolor("white")
-        _draw_header_footer(fig, 1, total_pages, "1. Overview & Architecture")
+        _draw_header_footer(fig, 1, total_pages, "1. Overview & Architecture", header_title)
 
         fig.text(
             0.05, 0.935,
             "Behavioral Bot Detection & Adversarial ML in Simulated\nProduct-Launch Queues",
             fontsize=15.0, fontweight="bold", color="#102a43", va="top", linespacing=1.22,
         )
+        subtitle_line = (
+            "Final Technical Report (Milestone 8 — Final Release v1.0.0)"
+            if final_release
+            else "Draft Final Technical Report (Milestone 7 — Release Candidate v1.0.0-rc1)"
+        )
         fig.text(
             0.05, 0.875,
-            "Draft Final Technical Report (Milestone 7 — Release Candidate v1.0.0-rc1)\n"
-            "Author: Paula Krasikov (Group 7, Solo Project)  |  Instructor: Dr. Andrei Kojukhov  |  HIT AI-Driven Cybersecurity",
+            f"{subtitle_line}\n"
+            "Author: Paula Krasikov (Group 7, Solo Project — 100% Authorship)  |  Instructor: Dr. Andrei Kojukhov  |  HIT",
             fontsize=8.3, color="#334e68", va="top", linespacing=1.35,
         )
 
@@ -197,7 +213,7 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
         # ======================== PAGE 2: Data Integrity, Holdout & Calibration Trade-Off ========================
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.patch.set_facecolor("white")
-        _draw_header_footer(fig, 2, total_pages, "2. Methodology & Policy Trade-Off")
+        _draw_header_footer(fig, 2, total_pages, "2. Methodology & Policy Trade-Off", header_title)
 
         m_text = (
             "2. Experimental Design, Leakage Prevention & Explicit Policy-Selection Trade-Off\n"
@@ -279,7 +295,7 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
         # ======================== PAGE 3: Adversarial Arms Race & Stress Evaluation ========================
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.patch.set_facecolor("white")
-        _draw_header_footer(fig, 3, total_pages, "3. Adversarial ML & Stress Tests")
+        _draw_header_footer(fig, 3, total_pages, "3. Adversarial ML & Stress Tests", header_title)
 
         adv_text = (
             "3. Three-Round Adversarial Arms Race & 7-Scenario Stress Boundaries\n"
@@ -319,7 +335,7 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
         # ======================== PAGE 4: XAI & Expanded 24-Case Scenario-Blind Oversight ========================
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.patch.set_facecolor("white")
-        _draw_header_footer(fig, 4, total_pages, "4. XAI & Scenario-Blind Oversight")
+        _draw_header_footer(fig, 4, total_pages, "4. XAI & Scenario-Blind Oversight", header_title)
 
         h_prot = int((blind_df["unblinded_outcome"] == "human_protected_no_challenge").sum())
         h_fp = int((blind_df["unblinded_outcome"] == "human_challenged_fp").sum())
@@ -369,7 +385,7 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
         # ======================== PAGE 5: Frameworks & Measured CPU Performance ========================
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.patch.set_facecolor("white")
-        _draw_header_footer(fig, 5, total_pages, "5. Frameworks & CPU Performance")
+        _draw_header_footer(fig, 5, total_pages, "5. Frameworks & CPU Performance", header_title)
 
         fw_text = (
             "5. Evidence-Based Framework Coverage (MITRE ATT&CK vs. ATLAS vs. OWASP OAT) & CPU Benchmark\n"
@@ -444,7 +460,7 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
         # ======================== PAGE 6: Reproducibility, Limitations & M8 Readiness ========================
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.patch.set_facecolor("white")
-        _draw_header_footer(fig, 6, total_pages, "6. Reproducibility & Limitations")
+        _draw_header_footer(fig, 6, total_pages, "6. Reproducibility & Limitations", header_title)
 
         rep_rows = []
         for item in repro["clean_data_replay"]:
@@ -467,6 +483,23 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
             fontsize=7.0,
         )
 
+        sec7_text = (
+            "7. Final Submission Package (M8 v1.0.0) & Cross-Platform Verification\n"
+            "• Complete Verified Package: All source modules (src/*.py), strictly pinned dependencies (requirements.txt, lockfile), "
+            "24-drop datasets, 4-model independent retraining replay (0.0000 delta), verified green Ubuntu Linux GitHub Actions CI "
+            "(.github/workflows/final-project-ci.yml, Run #52279187042), fresh final reproduction log (results/m8_final_reproduction_log.txt), "
+            "20-cell executed notebook & offline HTML demo (report/demo_walkthrough.html), and 8-slide final defense deck (report/presentation.pdf).\n"
+            "• Solo Authorship Statement: Paula Krasikov (Group 7, Solo) designed, implemented, verified, and authored 100% of the code, "
+            "experiments, blind review records, report, and presentation materials under instructor supervision."
+            if final_release
+            else "7. Release Candidate Status (v1.0.0-rc1) & Handoff to M8 (Final Submission & Live Defense)\n"
+            "• Code Freeze & Cross-Platform Verification: All modules (src/*.py), pinned dependencies (requirements.txt, lockfile), "
+            "24-drop datasets, 4-model independent retraining replay (0.0000 delta), Ubuntu Linux CI (.github/workflows/final-project-ci.yml), "
+            "fresh reproduction log (results/m7_reproduction_log.txt), 20-cell executed notebook (notebooks/01_end_to_end_demo.ipynb), "
+            "and 8-slide draft defense deck (report/presentation_draft.pdf) pass automated pytest & CSV reconciliation gates.\n"
+            "• Remaining M8 Finalization (Due 2027-01-31): Incorporate M7 instructor feedback into the final report & slide deck, "
+            "and verify the final pre-defense build SHA."
+        )
         lim_text = (
             "6. Consolidated Limitations, Risks & Ethical Boundaries\n"
             "1. Parametric Synthetic Simulation: All 24 launch drops are locally simulated. While scenario-disjoint splits and "
@@ -483,17 +516,11 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
             "excluding network serialization, Kafka/queue broker I/O, and feature-store lookup overhead.\n"
             "5. Adversarial Transparency Risk (AML.T0044): Exposing raw SHAP thresholds or decision rules to untrusted users "
             "would accelerate bot evasion; XAI outputs must remain strictly restricted to internal authenticated SOC analysts.\n\n"
-            "7. Release Candidate Status (v1.0.0-rc1) & Handoff to M8 (Final Submission & Live Defense)\n"
-            "• Code Freeze & Cross-Platform Verification: All modules (src/*.py), pinned dependencies (requirements.txt, lockfile), "
-            "24-drop datasets, 4-model independent retraining replay (0.0000 delta), Ubuntu Linux CI (.github/workflows/final-project-ci.yml), "
-            "fresh reproduction log (results/m7_reproduction_log.txt), 20-cell executed notebook (notebooks/01_end_to_end_demo.ipynb), "
-            "and 8-slide draft defense deck (report/presentation_draft.pdf) pass automated pytest & CSV reconciliation gates.\n"
-            "• Remaining M8 Finalization (Due 2027-01-31): Incorporate M7 instructor feedback into the final report & slide deck, "
-            "and verify the final pre-defense build SHA."
+            + sec7_text
         )
         y = 0.675
         for line in _wrap_block(lim_text, width=108):
-            is_h = line.startswith(("6. Consolidated", "7. Release"))
+            is_h = line.startswith(("6. Consolidated", "7. Release", "7. Final"))
             fig.text(
                 0.05, y, line,
                 fontsize=9.2 if is_h else 7.65,
@@ -509,11 +536,13 @@ def build_draft_report_pdf(output_pdf: Path = REPORT_PDF_PATH, preview_dir: Path
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Draft Final Report PDF from verified M3-M7 artifacts.")
+    parser = argparse.ArgumentParser(description="Build Draft (M7) and/or Final (M8) Report PDF from verified artifacts.")
     parser.add_argument("--preview-dir", type=Path, default=None, help="Optional directory to save PNG previews of PDF pages.")
+    parser.add_argument("--final", action="store_true", help="Build the M8 final release report (`report/final_report.pdf`).")
     args = parser.parse_args()
-    out = build_draft_report_pdf(REPORT_PDF_PATH, preview_dir=args.preview_dir)
-    print(f"Built draft final report PDF: {out} ({out.stat().st_size:,} bytes)")
+    target = FINAL_REPORT_PDF_PATH if args.final else REPORT_PDF_PATH
+    out = build_draft_report_pdf(target, preview_dir=args.preview_dir, final_release=args.final)
+    print(f"Built {'final' if args.final else 'draft'} report PDF: {out} ({out.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

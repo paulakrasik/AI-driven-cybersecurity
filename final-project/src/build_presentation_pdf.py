@@ -27,9 +27,17 @@ from src.config import FIGURES_DIR, PROJECT_ROOT, RESULTS_DIR
 
 
 SLIDES_PDF_PATH = PROJECT_ROOT / "report" / "presentation_draft.pdf"
+FINAL_SLIDES_PDF_PATH = PROJECT_ROOT / "report" / "presentation.pdf"
 
 
-def _slide_chrome(fig: plt.Figure, slide_num: int, total: int, title: str, subtitle: str = "") -> None:
+def _slide_chrome(
+    fig: plt.Figure,
+    slide_num: int,
+    total: int,
+    title: str,
+    subtitle: str = "",
+    footer_tag: str = "M7 Release Candidate (v1.0.0-rc1)",
+) -> None:
     fig.patch.set_facecolor("#ffffff")
     # Dark navy top bar
     ax_bar = fig.add_axes([0.0, 0.875, 1.0, 0.125])
@@ -47,7 +55,7 @@ def _slide_chrome(fig: plt.Figure, slide_num: int, total: int, title: str, subti
     fig.lines.append(plt.Line2D([0.035, 0.965], [0.055, 0.055], transform=fig.transFigure, color="#d9e2ec", lw=0.8))
     fig.text(
         0.035, 0.025,
-        "Paula Krasikov (Group 7, Solo)  |  HIT AI-Driven Cybersecurity  |  M7 Release Candidate (v1.0.0-rc1)",
+        f"Paula Krasikov (Group 7, Solo)  |  HIT AI-Driven Cybersecurity  |  {footer_tag}",
         fontsize=8.2, color="#627d98",
     )
     fig.text(
@@ -94,10 +102,16 @@ def _add_image(fig: plt.Figure, img_path: Path, rect: List[float]) -> None:
     ax.axis("off")
 
 
-def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path | None = None) -> Path:
+def build_presentation_pdf(
+    output_pdf: Path = SLIDES_PDF_PATH,
+    preview_dir: Path | None = None,
+    final_release: bool = False,
+) -> Path:
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
     if preview_dir is not None:
         preview_dir.mkdir(parents=True, exist_ok=True)
+
+    footer_tag = "M8 Final Submission (v1.0.0)" if final_release else "M7 Release Candidate (v1.0.0-rc1)"
 
     policy_df = pd.read_csv(RESULTS_DIR / "m7_policy_tradeoff_matrix.csv")
     blind_df = pd.read_csv(RESULTS_DIR / "m7_blind_oversight_summary.csv")
@@ -132,11 +146,16 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
             "Arms Race, Exact TreeSHAP, Evidence-Based Threat Mapping & Strictly Blind Human Oversight",
             fontsize=12.5, color="#d9e2ec", va="top", linespacing=1.45,
         )
+        release_line = (
+            "Final Release: v1.0.0 (M8 Final Submission & Oral Defense Deck)"
+            if final_release
+            else "Release Candidate: v1.0.0-rc1 (M7 Draft Defense Deck — Prepared for M8 Defense)"
+        )
         fig.text(
             0.075, 0.22,
-            "Author: Paula Krasikov (Group 7 — Solo Project)\n"
+            "Author: Paula Krasikov (Group 7 — Solo Project, 100% Authorship)\n"
             "Instructor: Dr. Andrei Kojukhov\n"
-            "Release Candidate: v1.0.0-rc1 (M7 Draft Defense Deck — Prepared for M8 Defense)",
+            f"{release_line}",
             fontsize=11.0, color="#bcccdc", va="top", linespacing=1.55,
         )
         fig.text(
@@ -148,7 +167,7 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
         # ---- SLIDE 2: Problem Statement & Governed Architecture ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 2, total_slides, "1. Problem Statement & Governed Pipeline Architecture", "Balancing scalping bot defense against costly false positives on legitimate flash-drop buyers")
+        _slide_chrome(fig, 2, total_slides, "1. Problem Statement & Governed Pipeline Architecture", "Balancing scalping bot defense against costly false positives on legitimate flash-drop buyers", footer_tag)
         _add_bullets(
             fig, 0.035, 0.81,
             [
@@ -165,7 +184,7 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
         # ---- SLIDE 3: Explicit Policy-Selection Trade-Off (M5 Resolution) ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 3, total_slides, "2. Explicit Policy-Selection Trade-Off (Recall vs. Human FPR)", "Shift-resilient calibration on locked-box OOD holdout (S3, seed=2027) — fit strictly on calibration.csv")
+        _slide_chrome(fig, 3, total_slides, "2. Explicit Policy-Selection Trade-Off (Recall vs. Human FPR)", "Shift-resilient calibration on locked-box OOD holdout (S3, seed=2027) — fit strictly on calibration.csv", footer_tag)
         _add_image(fig, FIGURES_DIR / "m7_policy_recall_fpr_tradeoff.png", [0.03, 0.30, 0.94, 0.54])
 
         s3 = policy_df[policy_df["scenario"] == "S3_ood_flash_drop"].set_index("policy")
@@ -188,7 +207,7 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
         # ---- SLIDE 4: Adversarial ML Arms Race & Spoofability ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 4, total_slides, "3. Three-Round Adversarial Arms Race & Feature Spoofability", "Isolated adaptive bot optimizing behavioral mimicry under flash-drop sellout constraints")
+        _slide_chrome(fig, 4, total_slides, "3. Three-Round Adversarial Arms Race & Feature Spoofability", "Isolated adaptive bot optimizing behavioral mimicry under flash-drop sellout constraints", footer_tag)
         _add_image(fig, FIGURES_DIR / "m4_arms_race_trajectory.png", [0.03, 0.30, 0.94, 0.54])
         fig.text(
             0.035, 0.255,
@@ -202,7 +221,7 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
         # ---- SLIDE 5: 7-Scenario Normal & Abnormal Stress Boundaries ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 5, total_slides, "4. Seven-Scenario Stress Evaluation (11,200 Disjoint Test Sessions)", "Quantifying both strong operational regimes and honest zero-day failure boundaries")
+        _slide_chrome(fig, 5, total_slides, "4. Seven-Scenario Stress Evaluation (11,200 Disjoint Test Sessions)", "Quantifying both strong operational regimes and honest zero-day failure boundaries", footer_tag)
         _add_image(fig, FIGURES_DIR / "m6_scenario_stress_matrix.png", [0.03, 0.09, 0.61, 0.75])
         _add_bullets(
             fig, 0.665, 0.80,
@@ -218,7 +237,7 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
         # ---- SLIDE 6: XAI & Expanded 24-Case Strictly Scenario-Blind Oversight ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 6, total_slides, "5. TreeSHAP Explainability & 24-Case Strictly Scenario-Blind Oversight", "Resolving M6 feedback: zero scenario names, drop IDs, raw session IDs, or ground-truth hints")
+        _slide_chrome(fig, 6, total_slides, "5. TreeSHAP Explainability & 24-Case Strictly Scenario-Blind Oversight", "Resolving M6 feedback: zero scenario names, drop IDs, raw session IDs, or ground-truth hints", footer_tag)
         _add_image(fig, FIGURES_DIR / "m7_blind_oversight_audit.png", [0.03, 0.32, 0.94, 0.51])
 
         h_prot = int((blind_df["unblinded_outcome"] == "human_protected_no_challenge").sum())
@@ -239,7 +258,7 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
         # ---- SLIDE 7: Framework Coverage Gap & Measured CPU Benchmark ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 7, total_slides, "6. Evidence-Based Threat Mapping & Measured CPU Performance", "Empirical ATT&CK vs. OWASP OAT coverage gap + single-threaded laptop CPU latency benchmark")
+        _slide_chrome(fig, 7, total_slides, "6. Evidence-Based Threat Mapping & Measured CPU Performance", "Empirical ATT&CK vs. OWASP OAT coverage gap + single-threaded laptop CPU latency benchmark", footer_tag)
         _add_image(fig, FIGURES_DIR / "m6_framework_coverage_gap.png", [0.03, 0.30, 0.45, 0.53])
         _add_image(fig, FIGURES_DIR / "m6_latency_and_throughput.png", [0.51, 0.30, 0.46, 0.53])
 
@@ -260,16 +279,36 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
         # ---- SLIDE 8: Reproducibility, Limitations & Live Demo ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 8, total_slides, "7. Reproducibility, Limitations & Live Demonstration", "Release Candidate v1.0.0-rc1 verification gates and M8 defense walkthrough")
+        s8_sub = (
+            "Final Release v1.0.0 cross-platform verification gates and live defense walkthrough"
+            if final_release
+            else "Release Candidate v1.0.0-rc1 verification gates and M8 defense walkthrough"
+        )
+        _slide_chrome(fig, 8, total_slides, "7. Reproducibility, Limitations & Live Demonstration", s8_sub, footer_tag)
 
+        left_heading = (
+            "VERIFIED FINAL RELEASE & CROSS-PLATFORM CI (v1.0.0):"
+            if final_release
+            else "VERIFIED REPRODUCIBILITY & CODE FREEZE (v1.0.0-rc1):"
+        )
+        ci_bullet = (
+            "• Cross-Platform Verified: 12/12 pinned deps (Python 3.12) & green Ubuntu Linux GitHub Actions CI (Run #52279187042)."
+            if final_release
+            else "• 12/12 strictly pinned dependencies (requirements.txt + lockfile) & GitHub Actions Ubuntu Linux CI workflow."
+        )
+        demo_bullet = (
+            "• Live & Offline Demo: 20-cell executed notebook (notebooks/01_end_to_end_demo.ipynb) + standalone report/demo_walkthrough.html."
+            if final_release
+            else "• Live Demo Artifact: Executed Jupyter Notebook (notebooks/01_end_to_end_demo.ipynb) covering full M3–M7 pipeline & SHAP."
+        )
         _add_bullets(
             fig, 0.035, 0.80,
             [
-                "VERIFIED REPRODUCIBILITY & CODE FREEZE (v1.0.0-rc1):",
-                "• 12/12 strictly pinned dependencies (requirements.txt + lockfile) & GitHub Actions Ubuntu Linux CI workflow.",
+                left_heading,
+                ci_bullet,
                 "• Clean Replay: 6/6 data splits byte/LF-SHA-256 identical + 4/4 retrained models reproduce holdout metrics to 0.0000.",
-                "• Automated Verification: 40+ pytest checks (24-drop leakage, strict bounds, blind regex guard, M3–M7 CSV reconciliation).",
-                "• Live Demo Artifact: Executed Jupyter Notebook (notebooks/01_end_to_end_demo.ipynb) covering full M3–M7 pipeline & SHAP.",
+                "• Automated Verification: 45+ pytest checks (24-drop leakage, strict bounds, blind regex guard, M3–M8 reconciliation).",
+                demo_bullet,
             ],
             fontsize=10.0, step=0.052, width=54,
         )
@@ -279,16 +318,20 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
                 "HONEST LIMITATIONS & PRODUCTION ROADMAP:",
                 "• Parametric Synthetic Scope: Live deployment requires storefront calibration and customer conversion A/B testing.",
                 "• Single-Telemetry Ceiling: 11 HTTP features alone cannot stop S5 residential proxies; add TLS/JA4, device attestation & payment graphs.",
-                "• Human Study Boundary: 24-case blind review validates the blinding & audit mechanism (solo author); multi-rater SOC study is future work.",
+                "• Human Study Boundary: 24-case blind review & 8-case manual walkthrough validate mechanism (solo author); multi-rater SOC study is future work.",
                 "• XAI OpSec (AML.T0044): Keep TreeSHAP internal to SOC analysts so attackers cannot reverse-engineer thresholds.",
             ],
             fontsize=10.0, step=0.052, width=52,
         )
+        bottom_links = (
+            "Repo: github.com/paulakrasik/AI-driven-cybersecurity/tree/main/final-project  |  Report: report/final_report.pdf  |  Demo: report/demo_walkthrough.html"
+            if final_release
+            else "Repository: https://github.com/paulakrasik/AI-driven-cybersecurity/tree/main/final-project   |   Draft Report: report/final_report_draft.pdf   |   Code Freeze: RELEASE.md"
+        )
         fig.text(
             0.035, 0.14,
-            "Repository: https://github.com/paulakrasik/AI-driven-cybersecurity/tree/main/final-project   |   "
-            "Draft Report: report/final_report_draft.pdf   |   Code Freeze: RELEASE.md",
-            fontsize=9.3, fontweight="bold", color="#2b6cb0",
+            bottom_links,
+            fontsize=9.1 if final_release else 9.3, fontweight="bold", color="#2b6cb0",
         )
         _save(pdf, fig, 8)
 
@@ -296,11 +339,13 @@ def build_presentation_pdf(output_pdf: Path = SLIDES_PDF_PATH, preview_dir: Path
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build 8-slide Draft Defense Presentation PDF from verified artifacts.")
+    parser = argparse.ArgumentParser(description="Build Draft (M7) and/or Final (M8) 8-slide Defense Presentation PDF.")
     parser.add_argument("--preview-dir", type=Path, default=None, help="Optional directory to save PNG previews of slides.")
+    parser.add_argument("--final", action="store_true", help="Build the M8 final defense presentation (`report/presentation.pdf`).")
     args = parser.parse_args()
-    out = build_presentation_pdf(SLIDES_PDF_PATH, preview_dir=args.preview_dir)
-    print(f"Built draft presentation PDF: {out} ({out.stat().st_size:,} bytes)")
+    target = FINAL_SLIDES_PDF_PATH if args.final else SLIDES_PDF_PATH
+    out = build_presentation_pdf(target, preview_dir=args.preview_dir, final_release=args.final)
+    print(f"Built {'final' if args.final else 'draft'} presentation PDF: {out} ({out.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

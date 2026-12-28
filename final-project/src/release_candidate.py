@@ -1054,6 +1054,7 @@ def build_release_artifact_manifest(project_root: Path = PROJECT_ROOT) -> Dict[s
         "docs/*.md",
         "report/*.md",
         "report/*.pdf",
+        "report/*.html",
     ]
     entries: List[Dict[str, Any]] = []
     seen: set[Path] = set()
@@ -1061,8 +1062,13 @@ def build_release_artifact_manifest(project_root: Path = PROJECT_ROOT) -> Dict[s
         for p in sorted(project_root.glob(pat)):
             if not p.is_file() or p in seen:
                 continue
-            # Exclude self-referential manifest & reproduction log (which embeds the tree hash)
-            if p.name in {"m7_release_manifest.json", "m7_reproduction_log.txt"}:
+            # Exclude self-referential manifests & reproduction logs (which embed the tree hash)
+            if p.name in {
+                "m7_release_manifest.json",
+                "m7_reproduction_log.txt",
+                "m8_final_manifest.json",
+                "m8_final_reproduction_log.txt",
+            }:
                 continue
             seen.add(p)
             rel = p.relative_to(project_root).as_posix()

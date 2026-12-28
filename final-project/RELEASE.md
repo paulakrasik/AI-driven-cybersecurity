@@ -1,9 +1,9 @@
-# Release Candidate Record — `v1.0.0-rc1` (Milestone 7 Code Freeze)
+# Release Record — `v1.0.0-rc1` (M7 Code Freeze) & `v1.0.0` (M8 Final Submission)
 
 - **Project:** Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
-- **Author:** Paula Krasikov (Group 7 — Solo Project, Type 2 Integrated Project)
+- **Author:** Paula Krasikov (Group 7 — Solo Project, Type 2 Integrated Project, 100% Authorship)
 - **Instructor:** Dr. Andrei Kojukhov (HIT — AI-Driven Cybersecurity)
-- **Release Status:** **Code Freeze Candidate (`v1.0.0-rc1`)** — ready for M7 instructor review prior to M8 final submission & defense.
+- **Release Status:** **`v1.0.0` Final Submission Ready (M7 RC1 + M8 Final Package Complete)** — verified on Windows (`Python 3.12.16`) and Ubuntu Linux GitHub Actions CI ([Run `#52279187042`](https://github.com/paulakrasik/AI-driven-cybersecurity/actions/runs/52279187042)).
 - **Safety & Scope Boundary:** 100% isolated local synthetic simulation (`drop_01`–`drop_24`); zero live storefront interaction, zero real customer data, zero autonomous permanent account bans.
 
 ---
@@ -90,9 +90,13 @@ pytest -v
 
 ---
 
-## 5. Sign-Off & Path to M8 (Final Submission — Due 2027-01-31)
+## 5. Final Sign-Off — Milestone 8 (`v1.0.0` Final Submission Complete)
 
-- **Code Freeze Candidate Sign-Off:** Ready for M7 instructor review.
-- **Planned M8 Finalization (No Core Algorithm Changes Unless Requested by Instructor):**
-  1. Incorporate any M7 instructor feedback into `report/final_report.pdf` and `report/presentation.pdf` (promoting both drafts to final).
-  2. Run final pre-defense reproduction check & refresh `results/m7_reproduction_log.txt` and `results/m7_release_manifest.json` on the final M8 commit SHA.
+- **M7 Code Freeze (`v1.0.0-rc1`) & M8 Final Release (`v1.0.0`) Complete:** All eight roadmap milestones (`M1`–`M8`) are delivered and verified:
+  - Final Technical Report: [`report/final_report.pdf`](report/final_report.pdf) & [`report/final_report.md`](report/final_report.md)
+  - Final 8-Slide Defense Presentation: [`report/presentation.pdf`](report/presentation.pdf)
+  - Standalone Offline Interactive Demo: [`report/demo_walkthrough.html`](report/demo_walkthrough.html) + [`notebooks/01_end_to_end_demo.ipynb`](notebooks/01_end_to_end_demo.ipynb)
+  - Official M8 Submission & Oral Defense Guide: [`docs/M8_Final_Submission.md`](docs/M8_Final_Submission.md)
+  - Fresh Final Reproduction Log & SHA-256 Manifest: [`results/m8_final_reproduction_log.txt`](results/m8_final_reproduction_log.txt) & [`results/m8_final_manifest.json`](results/m8_final_manifest.json)
+  - Cross-Platform Linux CI Verified Green: [`.github/workflows/final-project-ci.yml`](../.github/workflows/final-project-ci.yml) ([Run `#52279187042`](https://github.com/paulakrasik/AI-driven-cybersecurity/actions/runs/52279187042))
+- **Solo Authorship Statement:** Paula Krasikov (Group 7, Solo) authored and verified 100% of all code, experiments, oversight records, reports, and presentation materials.

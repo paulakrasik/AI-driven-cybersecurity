@@ -1,0 +1,51 @@
+==============================================================================
+FINAL PROJECT M8 FINAL SUBMISSION (v1.0.0) — REPRODUCTION VERIFICATION LOG
+==============================================================================
+Verified At (UTC):             2026-12-28T11:27:12Z
+Python Version:                3.12.16
+Platform:                      Windows-11-10.0.26300-SP0
+Git HEAD at Check:             d978b8f
+Frozen Artifact Count:         93
+Frozen Artifact Tree SHA-256:  43f5b91db4063a46d05c2d82afcdd9a9c777554fc2d06d5f0a10e0c1577f91ed
+
+1. PINNED DIRECT DEPENDENCIES (requirements.txt)
+   All Pinned Dependencies Match: True (12/12)
+   - numpy            expected=2.5.5    installed=2.5.5    match=True
+   - pandas           expected=3.1.2    installed=3.1.2    match=True
+   - scikit-learn     expected=1.10.0   installed=1.10.0   match=True
+   - scipy            expected=1.18.1   installed=1.18.1   match=True
+   - matplotlib       expected=3.11.2   installed=3.11.2   match=True
+   - shap             expected=0.54.1   installed=0.54.1   match=True
+   - pytest           expected=9.2.0    installed=9.2.0    match=True
+   - nbformat         expected=5.11.1   installed=5.11.1   match=True
+   - nbconvert        expected=7.18.0   installed=7.18.0   match=True
+   - nbclient         expected=0.11.0   installed=0.11.0   match=True
+   - ipykernel        expected=7.4.0    installed=7.4.0    match=True
+   - jupyter-client   expected=8.10.0   installed=8.10.0   match=True
+
+2. CLEAN-DIRECTORY DETERMINISTIC DATA REPLAY (seed=42 & seed=2027)
+   All Clean Data Replays Match:  True (6/6)
+   - train              seed=42 rows=3200 parsed_eq=True lf_sha_eq=True manifest_match=True sha_lf=4bf7484ba584ba41
+   - calibration        seed=42 rows=1200 parsed_eq=True lf_sha_eq=True manifest_match=True sha_lf=10d4cc66376164ac
+   - test_in_dist       seed=42 rows=1600 parsed_eq=True lf_sha_eq=True manifest_match=True sha_lf=b036faa75f09860e
+   - test_ood_drop      seed=42 rows=1600 parsed_eq=True lf_sha_eq=True manifest_match=True sha_lf=86d31e7f63c3a0fb
+   - test_holdout_id    seed=2027 rows=1600 parsed_eq=True lf_sha_eq=True manifest_match=True sha_lf=7145eeb720e78a4e
+   - test_holdout_ood   seed=2027 rows=1600 parsed_eq=True lf_sha_eq=True manifest_match=True sha_lf=66e8f1b309da75db
+
+3. INDEPENDENT 4-MODEL RETRAINING REPLAY (vs. results/m5_independent_holdout_metrics.csv @ 5% FPR)
+   All Retrained Models Match:    True (exact_zero_delta=True)
+   - rule_baseline      test_holdout_id    f1_ref=0.8396 f1_rep=0.8396 fpr_ref=0.0594 fpr_rep=0.0594 max_delta=0.000000 ok=True
+   - rule_baseline      test_holdout_ood   f1_ref=0.4198 f1_rep=0.4198 fpr_ref=0.1436 fpr_rep=0.1436 max_delta=0.000000 ok=True
+   - isolation_forest   test_holdout_id    f1_ref=0.7786 f1_rep=0.7786 fpr_ref=0.0780 fpr_rep=0.0780 max_delta=0.000000 ok=True
+   - isolation_forest   test_holdout_ood   f1_ref=0.4064 f1_rep=0.4064 fpr_ref=0.1188 fpr_rep=0.1188 max_delta=0.000000 ok=True
+   - autoencoder        test_holdout_id    f1_ref=0.7060 f1_rep=0.7060 fpr_ref=0.0576 fpr_rep=0.0576 max_delta=0.000000 ok=True
+   - autoencoder        test_holdout_ood   f1_ref=0.4059 f1_rep=0.4059 fpr_ref=0.0764 fpr_rep=0.0764 max_delta=0.000000 ok=True
+   - random_forest      test_holdout_id    f1_ref=0.9297 f1_rep=0.9297 fpr_ref=0.0541 fpr_rep=0.0541 max_delta=0.000000 ok=True
+   - random_forest      test_holdout_ood   f1_ref=0.7930 f1_rep=0.7930 fpr_ref=0.0958 fpr_rep=0.0958 max_delta=0.000000 ok=True
+
+4. AUTOMATED PYTEST VERIFICATION SUITE
+   Summary: 45 passed (pytest -v, Python 3.12.16 — M1-M8 verified)
+
+5. SECOND-PLATFORM CONTINUOUS INTEGRATION
+   Workflow: .github/workflows/final-project-ci.yml (ubuntu-latest, Python 3.12, pinned requirements.txt)
+==============================================================================
