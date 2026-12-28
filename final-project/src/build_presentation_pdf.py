@@ -134,7 +134,7 @@ def build_presentation_pdf(
         fig.patches.append(Rectangle((0.0, 0.0), 0.022, 1.0, transform=fig.transFigure, facecolor="#2b6cb0", edgecolor="none"))
         fig.patches.append(Rectangle((0.075, 0.455), 0.14, 0.005, transform=fig.transFigure, facecolor="#4299e1", edgecolor="none"))
 
-        fig.text(0.075, 0.79, "HIT — AI-DRIVEN CYBERSECURITY  |  FINAL PROJECT (TYPE 2 INTEGRATED)", fontsize=11.0, fontweight="bold", color="#9fb3c8")
+        fig.text(0.075, 0.79, "HIT: AI-DRIVEN CYBERSECURITY  |  FINAL PROJECT (TYPE 2 INTEGRATED)", fontsize=11.0, fontweight="bold", color="#9fb3c8")
         fig.text(
             0.075, 0.69,
             "Behavioral Bot Detection & Adversarial ML\nin Simulated Product-Launch Queues",
@@ -149,11 +149,11 @@ def build_presentation_pdf(
         release_line = (
             "Final Release: v1.0.0 (M8 Final Submission & Oral Defense Deck)"
             if final_release
-            else "Release Candidate: v1.0.0-rc1 (M7 Draft Defense Deck — Prepared for M8 Defense)"
+            else "Release Candidate: v1.0.0-rc1 (M7 Draft Defense Deck, Prepared for M8 Defense)"
         )
         fig.text(
             0.075, 0.22,
-            "Author: Paula Krasikov (Group 7 — Solo Project, 100% Authorship)\n"
+            "Author: Paula Krasikov (Group 7, Solo Project, 100% Authorship)\n"
             "Instructor: Dr. Andrei Kojukhov\n"
             f"{release_line}",
             fontsize=11.0, color="#bcccdc", va="top", linespacing=1.55,
@@ -175,7 +175,7 @@ def build_presentation_pdf(
                 "• Asymmetric Harm: Static rules block anxious human refreshers & campus/mobile NAT shoppers (5:1–10:1 FP:FN cost).",
                 "• Zero-Leakage Design: 24 disjoint launch drops (drop_01–drop_24, 18,800 sessions); train-only scaling & calibration-only thresholds.",
                 "• 4 Detectors Compared at Equal Human FPR: Rule Baseline, Isolation Forest, human-only Autoencoder, and regularized Random Forest.",
-                "• Decision Sovereignty: 3-tier RAI router (ALLOW / HUMAN_REVIEW / RECOMMEND_CHALLENGE) — zero autonomous permanent bans.",
+                "• Decision Sovereignty: 3-tier RAI router (ALLOW / HUMAN_REVIEW / RECOMMEND_CHALLENGE), with zero autonomous permanent bans.",
             ],
             fontsize=9.8, step=0.05, width=48,
         )
@@ -184,7 +184,7 @@ def build_presentation_pdf(
 
         # ---- SLIDE 3: Explicit Policy-Selection Trade-Off (M5 Resolution) ----
         fig = plt.figure(figsize=(13.333, 7.5))
-        _slide_chrome(fig, 3, total_slides, "2. Explicit Policy-Selection Trade-Off (Recall vs. Human FPR)", "Shift-resilient calibration on locked-box OOD holdout (S3, seed=2027) — fit strictly on calibration.csv", footer_tag)
+        _slide_chrome(fig, 3, total_slides, "2. Explicit Policy-Selection Trade-Off (Recall vs. Human FPR)", "Shift-resilient calibration on locked-box OOD holdout (S3, seed=2027), fit strictly on calibration.csv", footer_tag)
         _add_image(fig, FIGURES_DIR / "m7_policy_recall_fpr_tradeoff.png", [0.03, 0.30, 0.94, 0.54])
 
         s3 = policy_df[policy_df["scenario"] == "S3_ood_flash_drop"].set_index("policy")
@@ -228,7 +228,7 @@ def build_presentation_pdf(
             [
                 "• Strong Regimes:\n  - S1 ID Holdout: F1=0.9453, FPR=1.77%\n  - S6 Cred Stuffing: F1=0.9611, Rec=97.7%\n  - S2 Benign Surge: Hybrid RF+AE cuts FPR 12.4% -> 3.8%.",
                 "• Honest Failure Mode #1 (S5 Zero-Day Proxy Stealth):\n  Static detectors miss 89–94% of bots (Rec 5.9–10.9%, bot win rate 0.343). Proves continual hardening + device/payment signals are essential.",
-                "• Honest Failure Mode #2 (S7 Slow-Drip Mimicry):\n  Evades behavioral ML (Rec 0.4%), but slow timing destroys scalping win rate (0.085 vs 0.767) — economic self-deterrence.",
+                "• Honest Failure Mode #2 (S7 Slow-Drip Mimicry):\n  Evades behavioral ML (Rec 0.4%), but slow timing destroys scalping win rate (0.085 vs 0.767), creating economic self-deterrence.",
                 "• Statistical Uncertainty: All metrics verified with B=500 bootstrap 95% confidence intervals.",
             ],
             fontsize=9.3, step=0.055, width=42,

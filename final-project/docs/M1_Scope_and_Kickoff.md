@@ -1,9 +1,9 @@
-# Milestone 1 (M1) — Scope & Kickoff
+# Milestone 1 (M1) - Scope & Kickoff
 
-- **Course:** AI-Driven Cybersecurity (Holon Institute of Technology — HIT)
+- **Course:** AI-Driven Cybersecurity (Holon Institute of Technology, HIT)
 - **Instructor:** Dr. Andrei Kojukhov
-- **Student / Group:** Paula Krasikov (Group 7 — Solo Project)
-- **Project Category:** Type 2 — Integrated Project
+- **Student / Group:** Paula Krasikov (Group 7, Solo Project)
+- **Project Category:** Type 2: Integrated Project
 - **Milestone Status:** Approved by instructor on 7 Dec 2026
 - **Repository Path:** `https://github.com/paulakrasik/AI-driven-cybersecurity/tree/main/final-project`
 
@@ -75,11 +75,11 @@ final-project/
 
 | Milestone | Target Date | Scope | Status |
 |---|---|---|---|
-| **M1** — Scope & Kickoff | 2026-12-06 | Approved topic, solo scope, use case, success criteria, repo plan | Approved |
-| **M2** — Architecture & Data | 2026-12-13 | Architecture diagram, synthetic data design, scenario splits, threat model, evaluation & Meta-AI plan | Approved (2026-12-21) |
-| **M3** — Working Baseline | 2026-12-20 | Runnable baseline pipeline (Rules, Isolation Forest, Random Forest), frozen synthetic data, sample I/O, tests, README | Approved (2026-12-21) |
-| **M4** — AI Integration | 2027-01-03 | Autoencoder model, adversarial evasive bot optimizer, 3-round arms race & feature spoofability analysis | Approved (2026-12-21) |
-| **M5** — End-to-End Integration | 2027-01-10 | Post-tuning independent holdout (`seed=2027`), OOD calibration, exact TreeSHAP + TP/TN/FP/FN human oversight casebook, error handling, pinned dependencies & executed demo notebook | Submitted (2026-12-21) |
-| **M6** — Testing & Evaluation | 2027-01-17 | 7-scenario normal/abnormal stress suite (24 disjoint drops), strict calibration bound audit, verified taxonomy coverage, measured CPU latency benchmark & strictly label-blind human oversight | Submitted (2026-12-27) |
-| **M7** — Release Candidate | 2027-01-24 | Code freeze, draft report, reproducibility audit, instructor feedback | Planned |
-| **M8** — Final Submission | 2027-01-31 | Final code, README, report, evaluation evidence, live demo presentation | Planned |
+| **M1** - Scope & Kickoff | 2026-12-06 | Approved topic, solo scope, use case, success criteria, repo plan | Approved |
+| **M2** - Architecture & Data | 2026-12-13 | Architecture diagram, synthetic data design, scenario splits, threat model, evaluation & Meta-AI plan | Approved (2026-12-21) |
+| **M3** - Working Baseline | 2026-12-20 | Runnable baseline pipeline (Rules, Isolation Forest, Random Forest), frozen synthetic data, sample I/O, tests, README | Approved (2026-12-21) |
+| **M4** - AI Integration | 2027-01-03 | Autoencoder model, adversarial evasive bot optimizer, 3-round arms race & feature spoofability analysis | Approved (2026-12-21) |
+| **M5** - End-to-End Integration | 2027-01-10 | Post-tuning independent holdout (`seed=2027`), OOD calibration, exact TreeSHAP + TP/TN/FP/FN human oversight casebook, error handling, pinned dependencies & executed demo notebook | Submitted (2026-12-21) |
+| **M6** - Testing & Evaluation | 2027-01-17 | 7-scenario normal/abnormal stress suite (24 disjoint drops), strict calibration bound audit, verified taxonomy coverage, measured CPU latency benchmark & strictly label-blind human oversight | Submitted (2026-12-27) |
+| **M7** - Release Candidate | 2027-01-24 | Code freeze, draft report, reproducibility audit, instructor feedback | Planned |
+| **M8** - Final Submission | 2027-01-31 | Final code, README, report, evaluation evidence, live demo presentation | Planned |

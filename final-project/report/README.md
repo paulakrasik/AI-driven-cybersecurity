@@ -2,7 +2,7 @@
 
 This directory stores the written report, defense presentation, and offline interactive demonstration materials for **M7 (Release Candidate `v1.0.0-rc1`)** and **M8 (Final Submission `v1.0.0`)**.
 
-## Final Submission Deliverables (M8 — `v1.0.0`)
+## Final Submission Deliverables (M8, `v1.0.0`)
 - **Final Technical Report (6-Page Rendered PDF):** [`final_report.pdf`](final_report.pdf) (`python -m src.build_report_pdf --final`)
 - **Final Technical Report (Markdown):** [`final_report.md`](final_report.md)
 - **Final Defense Presentation (8-Slide 16:9 Rendered PDF):** [`presentation.pdf`](presentation.pdf) (`python -m src.build_presentation_pdf --final`)

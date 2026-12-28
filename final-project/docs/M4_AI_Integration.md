@@ -1,7 +1,7 @@
-# Milestone 4 (M4) — AI Integration: Neural Autoencoder, Overfitting Audit & Multi-Round Adversarial Arms Race
+# Milestone 4 (M4) - AI Integration: Neural Autoencoder, Overfitting Audit & Multi-Round Adversarial Arms Race
 
 - **Project:** Behavioral Bot Detection and Adversarial ML in Simulated Product-Launch Queues
-- **Student / Group:** Paula Krasikov (Group 7 — Solo, Type 2 Integrated Project)
+- **Student / Group:** Paula Krasikov (Group 7, Solo, Type 2 Integrated Project)
 - **Date:** 2026-12-20
 - **Safety Boundary:** 100% isolated local synthetic simulation. All adversarial optimization probes run strictly against in-memory Python detectors; zero interaction with external retail sites.
 - **Reproducibility:** All tables, JSON/CSV artifacts, figures, and test counts below come directly from verified runs of `python -m src.run_m4_ai_integration` and `pytest -v`.
@@ -12,7 +12,7 @@
 
 Building directly on the M3 baseline (`Rule Baseline`, `Isolation Forest`, regularized `Random Forest` with `max_depth=6, min_samples_leaf=15`), Milestone 4 integrates:
 
-1. **Unsupervised Deep Learning Detector — Neural Autoencoder (`src/models.py:AutoencoderDetector`):**
+1. **Unsupervised Deep Learning Detector, Neural Autoencoder (`src/models.py:AutoencoderDetector`):**
    - Symmetric bottleneck architecture (`11 → 16 → 4 → 16 → 11`, ReLU activations, Adam optimizer, early stopping on an internal 15% validation slice of training humans).
    - Trained **strictly on human sessions (`label == 0`) from `train.csv`** using `LeakageSafePreprocessor` (standardization fit on train humans only).
    - Anomaly score derived from log-scaled reconstruction MSE (`log1p(MSE)`), normalized via robust training quantiles (zero calibration/test leakage) and thresholded strictly on `calibration.csv` human sessions at matched **2%** and **5%** FPR budgets.
@@ -26,7 +26,7 @@ Building directly on the M3 baseline (`Rule Baseline`, `Isolation Forest`, regul
 
 ## 2. Four-Model Comparison & Overfitting Audit
 
-### 2.1 Seed 42 Results — 5% Standard Calibrated Human FPR Budget
+### 2.1 Seed 42 Results - 5% Standard Calibrated Human FPR Budget
 
 Source: [`results/m4_four_model_comparison.csv`](../results/m4_four_model_comparison.csv).
 
@@ -63,7 +63,7 @@ Source: [`results/m4_overfitting_audit.csv`](../results/m4_overfitting_audit.csv
 
 Source: [`results/m4_arms_race_metrics.csv`](../results/m4_arms_race_metrics.csv) and [`results/m4_adversarial_profiles.json`](../results/m4_adversarial_profiles.json).
 
-### 3.1 Random Forest Trajectory (Deployed Primary Gate — Pre vs. Post Hardening, 5% Calibrated Human FPR)
+### 3.1 Random Forest Trajectory (Deployed Primary Gate - Pre vs. Post Hardening, 5% Calibrated Human FPR)
 
 | Round | Phase | Attacker Budget | Cal. Threshold | Recall (Adaptive Bots) | Evasion Rate (`1 - Recall`) | Realized Human FPR | Bot Speed Win Prob | **Effective Bot Win Rate** |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ Source: [`results/m4_arms_race_metrics.csv`](../results/m4_arms_race_metrics.csv
 
 ### Key Arms-Race Insights
 1. **Classic Sawtooth Evasion & Hardening:** Every round of black-box probing significantly drops Random Forest recall (`95.0% → 34.7%` in R1, `53.3%` in R2, `56.3%` in R3), driving Effective Bot Win Rate up to `14.1%–22.6%`. Governed retraining on disjoint analyst-verified discoveries restores RF recall to `60.3% → 89.3% → 71.3%` while keeping Human FPR tightly anchored (`5.7%–6.6%`).
-2. **Unsupervised Manifold Resilience (Autoencoder Beats Rules & IF in Every Adversarial Round):** Although Autoencoder had lower Round-0 baseline recall (`26.1%`), it **outperformed both Rule Baseline and Isolation Forest in all three adversarial rounds** (R1: `17.0%` vs `12.0%/0.7%`; R2: `34.3%` vs `19.7%/18.7%`; R3: `25.3%` vs `6.0%/2.0%`) while holding Human FPR at `4.23%` — demonstrating that perturbations tailored to fool decision trees do not transfer cleanly against a human-manifold reconstruction model.
+2. **Unsupervised Manifold Resilience (Autoencoder Beats Rules & IF in Every Adversarial Round):** Although Autoencoder had lower Round-0 baseline recall (`26.1%`), it **outperformed both Rule Baseline and Isolation Forest in all three adversarial rounds** (R1: `17.0%` vs `12.0%/0.7%`; R2: `34.3%` vs `19.7%/18.7%`; R3: `25.3%` vs `6.0%/2.0%`) while holding Human FPR at `4.23%`, demonstrating that perturbations tailored to fool decision trees do not transfer cleanly against a human-manifold reconstruction model.
 
 ---
 
@@ -130,6 +130,6 @@ All **18 automated tests** across `tests/` passed cleanly on 2026-12-20 (`18 pas
 ## 6. Limitations & Handoff to M5 (Due 2027-01-10)
 
 - **Simulation Scope:** Drop-win probability and proxy cost models are analytical approximations rather than live retail conversion telemetry.
-- **Next Steps (M5 — End-to-End Integration):**
+- **Next Steps (M5: End-to-End Integration):**
   1. Integrate **SHAP** local/global explanations across TP, TN, **False Positives**, and **False Negatives**.
   2. Build the unified end-to-end **Jupyter Notebook** demonstration covering baseline → Autoencoder → 3-round arms race → SHAP → Meta-AI human review casebook.

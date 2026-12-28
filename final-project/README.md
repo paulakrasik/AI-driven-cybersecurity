@@ -1,7 +1,7 @@
 # Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
 
-**HIT — AI-Driven Cybersecurity | Final Project (Type 2: Integrated Project)**
-- **Author:** Paula Krasikov (Group 7 — Solo Project)
+**HIT: AI-Driven Cybersecurity | Final Project (Type 2: Integrated Project)**
+- **Author:** Paula Krasikov (Group 7, Solo Project)
 - **Instructor:** Dr. Andrei Kojukhov
 - **Current Milestone Status:** M1–M6 Approved (M5: 97 · M6: 98) · **M7 (`v1.0.0-rc1`) & M8 Final Submission (`v1.0.0`) Complete & Cross-Platform Verified (2026-12-28)**
 
@@ -35,14 +35,14 @@ For full architectural diagrams, threat model (STRIDE, MITRE ATLAS, ATT&CK gap a
 
 | Milestone | Document / Artifact | Status |
 |---|---|---|
-| **M1 — Scope & Kickoff** | [`docs/M1_Scope_and_Kickoff.md`](docs/M1_Scope_and_Kickoff.md) | Approved (96) |
-| **M2 — Architecture & Data** | [`docs/M2_Architecture_and_Data.md`](docs/M2_Architecture_and_Data.md) | Approved (97) |
-| **M3 — Working Baseline** | [`docs/M3_Working_Baseline.md`](docs/M3_Working_Baseline.md) | Approved (95) |
-| **M4 — AI Integration** | [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md) (Autoencoder + 3-Round Arms Race) | Approved (95) |
-| **M5 — End-to-End Integration** | [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md) (Independent Holdout, OOD Calibration, TreeSHAP + FP/FN Oversight, Demo Notebook) | Approved (97) |
-| **M6 — Testing & Evaluation** | [`docs/M6_Testing_and_Evaluation.md`](docs/M6_Testing_and_Evaluation.md) (7-Scenario Stress Suite, Strict Calibration Bound, Verified Taxonomy Audit, Measured CPU Benchmark) | Approved (98) |
-| **M7 — Release Candidate (`v1.0.0-rc1`)** | [`docs/M7_Release_Candidate.md`](docs/M7_Release_Candidate.md) · [`RELEASE.md`](RELEASE.md) · [`report/final_report_draft.pdf`](report/final_report_draft.pdf) · [`report/presentation_draft.pdf`](report/presentation_draft.pdf) (Code Freeze, Explicit Recall Trade-Off Matrix, 24-Case Strictly Scenario-Blind Audit + 8-Case Solo-Author Manual Walkthrough, Clean Data & 4-Model Retraining Replay, Ubuntu Linux CI, Draft Report & Slides) | **Complete (Ready for Review)** |
-| **M8 — Final Submission (`v1.0.0`)** | [`docs/M8_Final_Submission.md`](docs/M8_Final_Submission.md) · [`report/final_report.pdf`](report/final_report.pdf) · [`report/presentation.pdf`](report/presentation.pdf) · [`report/demo_walkthrough.html`](report/demo_walkthrough.html) · [`results/m8_final_reproduction_log.txt`](results/m8_final_reproduction_log.txt) (Final Report, 8-Slide Defense Deck, Standalone Offline HTML Demo, Verified Green Linux CI Run `#52279187042` & Solo Authorship Declaration) | **Complete (Ready for Defense)** |
+| **M1 - Scope & Kickoff** | [`docs/M1_Scope_and_Kickoff.md`](docs/M1_Scope_and_Kickoff.md) | Approved (96) |
+| **M2 - Architecture & Data** | [`docs/M2_Architecture_and_Data.md`](docs/M2_Architecture_and_Data.md) | Approved (97) |
+| **M3 - Working Baseline** | [`docs/M3_Working_Baseline.md`](docs/M3_Working_Baseline.md) | Approved (95) |
+| **M4 - AI Integration** | [`docs/M4_AI_Integration.md`](docs/M4_AI_Integration.md) (Autoencoder + 3-Round Arms Race) | Approved (95) |
+| **M5 - End-to-End Integration** | [`docs/M5_End_to_End_Integration.md`](docs/M5_End_to_End_Integration.md) (Independent Holdout, OOD Calibration, TreeSHAP + FP/FN Oversight, Demo Notebook) | Approved (97) |
+| **M6 - Testing & Evaluation** | [`docs/M6_Testing_and_Evaluation.md`](docs/M6_Testing_and_Evaluation.md) (7-Scenario Stress Suite, Strict Calibration Bound, Verified Taxonomy Audit, Measured CPU Benchmark) | Approved (98) |
+| **M7 - Release Candidate (`v1.0.0-rc1`)** | [`docs/M7_Release_Candidate.md`](docs/M7_Release_Candidate.md) · [`RELEASE.md`](RELEASE.md) · [`report/final_report_draft.pdf`](report/final_report_draft.pdf) · [`report/presentation_draft.pdf`](report/presentation_draft.pdf) (Code Freeze, Explicit Recall Trade-Off Matrix, 24-Case Strictly Scenario-Blind Audit + 8-Case Solo-Author Manual Walkthrough, Clean Data & 4-Model Retraining Replay, Ubuntu Linux CI, Draft Report & Slides) | **Complete (Ready for Review)** |
+| **M8 - Final Submission (`v1.0.0`)** | [`docs/M8_Final_Submission.md`](docs/M8_Final_Submission.md) · [`report/final_report.pdf`](report/final_report.pdf) · [`report/presentation.pdf`](report/presentation.pdf) · [`report/demo_walkthrough.html`](report/demo_walkthrough.html) · [`results/m8_final_reproduction_log.txt`](results/m8_final_reproduction_log.txt) (Final Report, 8-Slide Defense Deck, Standalone Offline HTML Demo, Verified Green Linux CI Run `#52279187042` & Solo Authorship Declaration) | **Complete (Ready for Defense)** |
 
 ---
 
@@ -51,15 +51,15 @@ For full architectural diagrams, threat model (STRIDE, MITRE ATLAS, ATT&CK gap a
 Run all commands from inside `final-project/`:
 
 ```bash
-# Windows (PowerShell / Git Bash) — Option A: uv (recommended)
+# Windows (PowerShell / Git Bash) - Option A: uv (recommended)
 uv venv .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 
-# Windows — Option B: standard python venv + pip
+# Windows - Option B: standard python venv + pip
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt
 
-# Linux / macOS (Second-Platform Verification — also automated in .github/workflows/final-project-ci.yml)
+# Linux / macOS (Second-Platform Verification, also automated in .github/workflows/final-project-ci.yml)
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip

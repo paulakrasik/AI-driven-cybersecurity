@@ -1,7 +1,7 @@
-# Final Technical Report — Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
+# Final Technical Report - Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
 
-- **Course:** AI-Driven Cybersecurity (HIT) — Final Project (Type 2: Integrated Project)
-- **Author:** Paula Krasikov (Group 7 — Solo Project, 100% Individual Authorship)
+- **Course:** AI-Driven Cybersecurity (HIT), Final Project (Type 2: Integrated Project)
+- **Author:** Paula Krasikov (Group 7, Solo Project, 100% Individual Authorship)
 - **Instructor:** Dr. Andrei Kojukhov
 - **Release Version:** **Milestone 8 Final Submission (`v1.0.0`, 2026-12-28)**
 - **Rendered Final PDF:** [`final_report.pdf`](final_report.pdf) (6 pages, built reproducibly via `python -m src.build_report_pdf --final`)
@@ -13,7 +13,7 @@
 
 ## 1. Problem Statement & System Architecture
 
-Limited-edition e-commerce launches (collectibles, concert tickets) experience intense automated scalping competition inside virtual waiting rooms. Naive high-rate bots are easily blocked by static rules, but **adaptive evasive bots** mimic human pacing, jitter, and navigation paths. Conversely, aggressive automated blocking harms legitimate high-intent shoppers—specifically **anxious refreshers** (rapid page refreshes, fast autofill) and **shared campus/mobile NAT users** (multiple legitimate accounts sharing one IP).
+Limited-edition e-commerce launches (collectibles, concert tickets) experience intense automated scalping competition inside virtual waiting rooms. Naive high-rate bots are easily blocked by static rules, but **adaptive evasive bots** mimic human pacing, jitter, and navigation paths. Conversely, aggressive automated blocking harms legitimate high-intent shoppers, specifically **anxious refreshers** (rapid page refreshes, fast autofill) and **shared campus/mobile NAT users** (multiple legitimate accounts sharing one IP).
 
 This project implements a complete, reproducible, and governed AI detection pipeline:
 1. **Leakage-Safe Behavioral Data & Splits:** 24 disjoint simulated launch drops (`drop_01`–`drop_24`, `18,800` total sessions across development splits, independent post-tuning holdouts, and 7 normal/abnormal stress scenarios) with zero drop/IP/session overlap.
@@ -102,4 +102,4 @@ Exact TreeSHAP attributions (verified additive within `1e-4`) and Autoencoder pe
 2. **Single-Telemetry Observability Ceiling:** `S5` residential-proxy stealth and blind-review FPs prove 11 HTTP/queue features alone are insufficient against well-funded adversaries; production systems require cryptographic device attestation, TLS/JA4 fingerprints, payment-graph clustering, and account-tenure history.
 3. **Adversarial Transparency Risk (`AML.T0044`):** SHAP attributions must remain restricted to internal authenticated analysts so adversaries cannot reverse-engineer thresholds.
 4. **Cross-Platform Reproducibility Verified (Windows + Ubuntu Linux):** Clean temporary-directory replay confirmed **6/6** committed data splits match DataFrame and LF-SHA-256 digests, **4/4** independently retrained models reproduce `m5_independent_holdout_metrics.csv` to **`0.000000` delta**, **12/12** pinned dependencies match, and **GitHub Actions Ubuntu Linux CI** ([`.github/workflows/final-project-ci.yml`](../../.github/workflows/final-project-ci.yml), verified green on Run `#52279187042`) independently passed clean replay + full `pytest` suite (`results/m8_final_reproduction_log.txt`).
-5. **Solo Authorship & Contribution Statement:** **Paula Krasikov (Group 7 — Solo Project)** independently designed, implemented, tested, verified, and authored **100%** of the codebase, synthetic simulation framework, adversarial arms-race protocol, calibration/XAI/governance modules, blind oversight records, final report, presentation slides, and demonstration materials under Dr. Andrei Kojukhov's supervision.
+5. **Solo Authorship & Contribution Statement:** **Paula Krasikov (Group 7, Solo Project)** independently designed, implemented, tested, verified, and authored **100%** of the codebase, synthetic simulation framework, adversarial arms-race protocol, calibration/XAI/governance modules, blind oversight records, final report, presentation slides, and demonstration materials under Dr. Andrei Kojukhov's supervision.

@@ -50,7 +50,7 @@ def _wrap_block(text: str, width: int = 112) -> List[str]:
     return lines
 
 
-def _draw_header_footer(fig: plt.Figure, page_num: int, total_pages: int, section_tag: str, header_title: str = "Behavioral Bot Detection & Adversarial ML — Draft Final Report (M7 RC1)") -> None:
+def _draw_header_footer(fig: plt.Figure, page_num: int, total_pages: int, section_tag: str, header_title: str = "Behavioral Bot Detection & Adversarial ML - Draft Final Report (M7 RC1)") -> None:
     fig.text(
         0.05, 0.972,
         header_title,
@@ -119,9 +119,9 @@ def build_draft_report_pdf(
         preview_dir.mkdir(parents=True, exist_ok=True)
 
     header_title = (
-        "Behavioral Bot Detection & Adversarial ML — Final Technical Report (M8 v1.0.0)"
+        "Behavioral Bot Detection & Adversarial ML - Final Technical Report (M8 v1.0.0)"
         if final_release
-        else "Behavioral Bot Detection & Adversarial ML — Draft Final Report (M7 RC1)"
+        else "Behavioral Bot Detection & Adversarial ML - Draft Final Report (M7 RC1)"
     )
 
     # Load all committed verified CSV/JSON artifacts dynamically
@@ -155,14 +155,14 @@ def build_draft_report_pdf(
             fontsize=15.0, fontweight="bold", color="#102a43", va="top", linespacing=1.22,
         )
         subtitle_line = (
-            "Final Technical Report (Milestone 8 — Final Release v1.0.0)"
+            "Final Technical Report (Milestone 8, Final Release v1.0.0)"
             if final_release
-            else "Draft Final Technical Report (Milestone 7 — Release Candidate v1.0.0-rc1)"
+            else "Draft Final Technical Report (Milestone 7, Release Candidate v1.0.0-rc1)"
         )
         fig.text(
             0.05, 0.875,
             f"{subtitle_line}\n"
-            "Author: Paula Krasikov (Group 7, Solo Project — 100% Authorship)  |  Instructor: Dr. Andrei Kojukhov  |  HIT",
+            "Author: Paula Krasikov (Group 7, Solo Project, 100% Authorship)  |  Instructor: Dr. Andrei Kojukhov  |  HIT",
             fontsize=8.3, color="#334e68", va="top", linespacing=1.35,
         )
 
@@ -322,7 +322,7 @@ def build_draft_report_pdf(
             fig,
             FIGURES_DIR / "m4_arms_race_trajectory.png",
             [0.06, 0.455, 0.88, 0.255],
-            "Figure 3: Three-round adversarial arms race trajectory — recall drop under bot adaptation, recovery after retraining, and effective bot win rate.",
+            "Figure 3: Three-round adversarial arms race trajectory: recall drop under bot adaptation, recovery after retraining, and effective bot win rate.",
         )
         _place_image(
             fig,
@@ -372,7 +372,7 @@ def build_draft_report_pdf(
             fig,
             FIGURES_DIR / "m7_blind_oversight_audit.png",
             [0.05, 0.395, 0.90, 0.255],
-            "Figure 5: Expanded 24-case strictly scenario-blind oversight audit — blind decisions vs. ground truth (left) and outcomes by RAI tier (right).",
+            "Figure 5: Expanded 24-case strictly scenario-blind oversight audit: blind decisions vs. ground truth (left) and outcomes by RAI tier (right).",
         )
         _place_image(
             fig,

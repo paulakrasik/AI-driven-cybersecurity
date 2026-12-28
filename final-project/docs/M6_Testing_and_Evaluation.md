@@ -1,7 +1,7 @@
-# Milestone 6 (M6) — Comprehensive Testing & Evaluation: Normal/Abnormal Stress Scenarios, Strict Calibration Audit, Framework Coverage & Blind Human Oversight
+# Milestone 6 (M6) - Comprehensive Testing & Evaluation: Normal/Abnormal Stress Scenarios, Strict Calibration Audit, Framework Coverage & Blind Human Oversight
 
 - **Project:** Behavioral Bot Detection and Adversarial ML in Simulated Product-Launch Queues
-- **Student / Group:** Paula Krasikov (Group 7 — Solo, Type 2 Integrated Project)
+- **Student / Group:** Paula Krasikov (Group 7, Solo, Type 2 Integrated Project)
 - **Date:** 2026-12-27
 - **Execution Environment:** Python `3.12.16` (CPU-only, Windows), pinned dependencies in [`requirements.txt`](../requirements.txt) & [`requirements-lock.txt`](../requirements-lock.txt).
 - **Safety Boundary:** 100% isolated local synthetic simulation across 24 disjoint launch drops (`drop_01`–`drop_24`); zero live retail interaction, zero real customer data, zero autonomous permanent bans.
@@ -101,7 +101,7 @@ Source: [`results/m6_scenario_stress_matrix.csv`](../results/m6_scenario_stress_
 
 ![M6 Scenario Stress Matrix](../results/figures/m6_scenario_stress_matrix.png)
 
-### 2.2 Statistical Uncertainty — 95% Non-Parametric Bootstrap Confidence Intervals (`B = 500`)
+### 2.2 Statistical Uncertainty - 95% Non-Parametric Bootstrap Confidence Intervals (`B = 500`)
 
 Source: [`results/m6_bootstrap_confidence_intervals.csv`](../results/m6_bootstrap_confidence_intervals.csv) (Random Forest Conformal UCB `0.4917` vs. Subgroup-Aware `0.6300`).
 
@@ -148,7 +148,7 @@ Source: [`results/m6_triage_and_asymmetric_cost.csv`](../results/m6_triage_and_a
 ### Key Operational & Security Conclusions
 1. **Calibrated Policy Dominates Under Realistic E-Commerce FP Penalties:** `m5_calibrated_policy` strictly lowers `human_challenge_fp_rate` and cuts analyst manual review backlog by **19%–49%** in **all 7/7 scenarios**, achieving lower expected asymmetric cost in **7/7 scenarios at 10:1 FP:FN** and **6/7 scenarios at 5:1 FP:FN** (only slightly higher at 5:1 on `S4` where 71% of traffic is malicious).
 2. **Honest Zero-Day Failure Mode (`S5_residential_proxy_stealth`):** Against a well-funded zero-day adversary combining residential proxies (`1–2` accounts/IP), anti-detect headers, and moderate ~10.5s checkouts, static-trained behavioral detectors miss `89%–94%` of bots (`effective_bot_win_rate = 0.3431`). Defending against `S5` strictly requires **continual adversarial hardening (M4 arms-race loop)** plus **independent out-of-band signals** (cryptographic device attestation, payment-instrument graph analysis, account age).
-3. **Economic Self-Deterrence of Extreme Stealth (`S7_slow_drip_low_and_slow`):** While a slow-drip bot can mimic human browsing cleanly enough to evade behavioral ML (`recall = 0.0042`), doing so collapses its unmitigated sellout-win probability to **`0.0858`** (`effective_bot_win_rate = 0.0850` vs. `0.7670` in `S1`) — confirming that the flash-launch sellout clock imposes a real physical lower bound on profitable bot stealth.
+3. **Economic Self-Deterrence of Extreme Stealth (`S7_slow_drip_low_and_slow`):** While a slow-drip bot can mimic human browsing cleanly enough to evade behavioral ML (`recall = 0.0042`), doing so collapses its unmitigated sellout-win probability to **`0.0858`** (`effective_bot_win_rate = 0.0850` vs. `0.7670` in `S1`), confirming that the flash-launch sellout clock imposes a real physical lower bound on profitable bot stealth.
 
 ---
 
@@ -160,9 +160,9 @@ Source: [`results/m6_verified_taxonomy_registry.json`](../results/m6_verified_ta
 
 | Framework | Verified ID | Official Name | Tactic / Category | Operational Applicability |
 |---|---|---|---|---|
-| MITRE ATT&CK (Enterprise) | `T1110.004` | Brute Force: Credential Stuffing | `TA0006` — Credential Access | Conditional (`hypothesis_only` when `failed_logins >= 3` & `accounts_per_ip >= 3`; requires IdP/breach-list corroboration) |
-| MITRE ATT&CK (Enterprise) | `T1119` | Automated Collection | `TA0009` — Collection | Weak analogy (post-compromise harvesting; conservatively gated at `RPM >= 35` & `CV <= 0.25`) |
-| MITRE ATT&CK (Enterprise) | `T1078` | Valid Accounts | `TA0001` — Initial Access | Not asserted from session telemetry alone (cannot separate created vs. compromised accounts) |
+| MITRE ATT&CK (Enterprise) | `T1110.004` | Brute Force: Credential Stuffing | `TA0006` - Credential Access | Conditional (`hypothesis_only` when `failed_logins >= 3` & `accounts_per_ip >= 3`; requires IdP/breach-list corroboration) |
+| MITRE ATT&CK (Enterprise) | `T1119` | Automated Collection | `TA0009` - Collection | Weak analogy (post-compromise harvesting; conservatively gated at `RPM >= 35` & `CV <= 0.25`) |
+| MITRE ATT&CK (Enterprise) | `T1078` | Valid Accounts | `TA0001` - Initial Access | Not asserted from session telemetry alone (cannot separate created vs. compromised accounts) |
 | MITRE ATLAS | `AML.T0040` | ML Model Inference API Access | ML Model Access | Direct fit (black-box score probing in adversarial arms race) |
 | MITRE ATLAS | `AML.T0015` | Evade ML Model | Defense Evasion | Direct fit (behavioral mimicry pushing risk score below threshold) |
 | MITRE ATLAS | `AML.T0043` | Craft Adversarial Data | ML Attack Staging | Direct fit (optimizing jitter/decoy/proxy profiles under sellout utility) |
@@ -188,7 +188,7 @@ Source: [`results/m6_framework_coverage_audit.csv`](../results/m6_framework_cove
 
 ![M6 Empirical Framework Coverage Gap](../results/figures/m6_framework_coverage_gap.png)
 
-This audit provides direct empirical justification for Instructor M1/M2 guidance: Enterprise ATT&CK drops to **`0.0000`** coverage on stealth scalping (`S5`, `S7`) — where **OWASP OAT** (`1.0000`) and **MITRE ATLAS** are the accurate frameworks — while selectively flagging `T1110.004` (`0.8313`) when genuine credential-stuffing evidence appears (`S6`), with **`0.0000`** false ATT&CK triggers on `casual_buyer` humans across all 7 scenarios.
+This audit provides direct empirical justification for Instructor M1/M2 guidance: Enterprise ATT&CK drops to **`0.0000`** coverage on stealth scalping (`S5`, `S7`), where **OWASP OAT** (`1.0000`) and **MITRE ATLAS** are the accurate frameworks, while selectively flagging `T1110.004` (`0.8313`) when genuine credential-stuffing evidence appears (`S6`), with **`0.0000`** false ATT&CK triggers on `casual_buyer` humans across all 7 scenarios.
 
 ---
 
@@ -208,7 +208,7 @@ Source: [`results/m6_cpu_latency_benchmark.csv`](../results/m6_cpu_latency_bench
 
 ![M6 Measured CPU Latency and Throughput](../results/figures/m6_latency_and_throughput.png)
 
-**Engineering Insight:** On a standard laptop CPU with zero GPU acceleration, scoring 1,000 launch sessions takes **`18.870 ms` p50** (`20.431 ms` p95) for Random Forest and **`1.118 ms` p50** for the neural Autoencoder — comfortably exceeding real-time queue triage needs (`>50,000` sessions/sec). Because exact TreeSHAP is ~34× heavier per session (`63.485 ms` per 100 sessions), running SHAP **selectively on `HUMAN_REVIEW` and `RECOMMEND_CHALLENGE` sessions** (typically 5%–15% of queue volume) keeps total end-to-end batch latency under `~85 ms` per 1,000 sessions while preserving full analyst explainability.
+**Engineering Insight:** On a standard laptop CPU with zero GPU acceleration, scoring 1,000 launch sessions takes **`18.870 ms` p50** (`20.431 ms` p95) for Random Forest and **`1.118 ms` p50** for the neural Autoencoder, comfortably exceeding real-time queue triage needs (`>50,000` sessions/sec). Because exact TreeSHAP is ~34× heavier per session (`63.485 ms` per 100 sessions), running SHAP **selectively on `HUMAN_REVIEW` and `RECOMMEND_CHALLENGE` sessions** (typically 5%–15% of queue volume) keeps total end-to-end batch latency under `~85 ms` per 1,000 sessions while preserving full analyst explainability.
 
 ---
 
@@ -228,7 +228,7 @@ Source: [`results/m6_oversight_stress_metrics.csv`](../results/m6_oversight_stre
 | `S6_credential_stuffing_burst` | 0.1913 | 0.1473 | **0.0000** | 30 | 496 | **0** |
 | `S7_slow_drip_low_and_slow` | 0.1100 | 0.1375 | **0.9542** | 26 | 16 | **0** |
 
-Notice that on `S5` (`0.8518`) and `S7` (`0.9542`), **all four models unanimously agreed `ALLOW` on the vast majority of evasive bots** — proving quantitatively why cross-model consensus over a single session log is *not* independent proof of benignity and why periodic post-drop FN auditing is mandatory.
+Notice that on `S5` (`0.8518`) and `S7` (`0.9542`), **all four models unanimously agreed `ALLOW` on the vast majority of evasive bots**, proving quantitatively why cross-model consensus over a single session log is *not* independent proof of benignity and why periodic post-drop FN auditing is mandatory.
 
 ### 6.2 Strictly Label-Blind Abnormal-Scenario Review Queue & Post-Decision Audit
 
@@ -248,5 +248,5 @@ To preserve true blind human review, [`results/m6_blind_analyst_review_queue.jso
 1. **Parametric Simulation Scope:** All 24 launch drops (`drop_01`–`drop_24`) are synthetic; while deliberately overlapping and scenario-disjoint, real e-commerce deployments require calibration on live storefront logs and A/B testing of customer conversion drop-off.
 2. **Single-Telemetry Ceiling (`S5` & `S7`):** As empirically demonstrated in Section 2, any behavioral detector operating solely on 11 per-session HTTP/queue features has a fundamental observability ceiling against residential-proxy + anti-detect adversaries. Real production defense requires multi-source corroboration (TLS/JA4 telemetry, cryptographic device attestation, payment-instrument clustering, and historical account tenure).
 3. **Single-Machine CPU Benchmark:** Measured CPU timings reflect a single Windows x86_64 Python `3.12.16` process without Kafka/network serialization overhead; production queue systems must also budget for network I/O and feature-store lookup latency.
-4. **Automated Verification:** All **33 automated tests** (`pytest -v`) across M3–M6 — including strict calibration bound enforcement, 24-drop leakage isolation, blind-queue ground-truth exclusion, asymmetric-cost dominance, latency sanity, pinned dependencies, and 100% Markdown-to-CSV reconciliation across M3, M4, M5, and M6 — pass cleanly.
-5. **Handoff to M7 (Release Candidate — Due 2027-01-24):** Freeze codebase, run clean-environment reproducibility check from `requirements-lock.txt`, assemble the unified draft final report (`report/`), and incorporate final instructor feedback before M8 presentation.
+4. **Automated Verification:** All **33 automated tests** (`pytest -v`) across M3-M6, including strict calibration bound enforcement, 24-drop leakage isolation, blind-queue ground-truth exclusion, asymmetric-cost dominance, latency sanity, pinned dependencies, and 100% Markdown-to-CSV reconciliation across M3, M4, M5, and M6, pass cleanly.
+5. **Handoff to M7 (Release Candidate, Due 2027-01-24):** Freeze codebase, run clean-environment reproducibility check from `requirements-lock.txt`, assemble the unified draft final report (`report/`), and incorporate final instructor feedback before M8 presentation.

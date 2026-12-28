@@ -1,7 +1,7 @@
-# Milestone 2 (M2) — Architecture, Data Design, Threat Model & Evaluation Plan
+# Milestone 2 (M2) - Architecture, Data Design, Threat Model & Evaluation Plan
 
 - **Project:** Behavioral Bot Detection and Adversarial ML in Simulated Product-Launch Queues
-- **Student / Group:** Paula Krasikov (Group 7 — Solo, Type 2 Integrated Project)
+- **Student / Group:** Paula Krasikov (Group 7, Solo, Type 2 Integrated Project)
 - **Date:** 2026-12-20
 - **Safety Boundary:** 100% local, isolated synthetic simulation. No live scraping, no external retail interaction, no real user data or credentials.
 
@@ -18,9 +18,9 @@ flowchart TD
     B --> C["Deterministic Feature Pipeline<br/>11 Behavioral & Network Features<br/>(StandardScaler fit on Train ONLY)"]
 
     C --> D1["Rule-Based Baseline<br/>(Transparent Heuristic Score)"]
-    C --> D2["Isolation Forest<br/>(Unsupervised — Fit on Train Humans Only)"]
-    C --> D3["Random Forest<br/>(Supervised — Fit on Train All Classes)"]
-    C --> D4["Autoencoder [M4]<br/>(Unsupervised DL — Fit on Train Humans Only)"]
+    C --> D2["Isolation Forest<br/>(Unsupervised - Fit on Train Humans Only)"]
+    C --> D3["Random Forest<br/>(Supervised - Fit on Train All Classes)"]
+    C --> D4["Autoencoder [M4]<br/>(Unsupervised DL - Fit on Train Humans Only)"]
 
     D1 & D2 & D3 & D4 --> E["Threshold Calibration Engine<br/>(Fit on Calibration Split ONLY)<br/>Equal-FPR Budgets: 2% Strict / 5% Standard"]
 
@@ -59,7 +59,7 @@ A common failure mode of synthetic cybersecurity datasets is overly clean class 
 | **Human (`label=0`)** | `anxious_refresher` | 12% | Legitimate fan refreshing rapidly before/during drop launch (elevated request rate, shorter delays, lower page variety) | **FP stress test:** mimics bot speed |
 | **Human (`label=0`)** | `shared_nat_mobile` | 10% | Legitimate buyer on university/office Wi-Fi or carrier-grade NAT (4–9 accounts sharing one IP, occasional login typo) | **FP stress test:** mimics bot IP sharing |
 | **Simple Bot (`label=1`)** | `naive_scalper` | 18% | High request rate, very low inter-request variance (robotic cadence), skips product browsing straight to cart/checkout (`direct_checkout_ratio` high), many accounts per IP, elevated failed logins | Baseline automated threat |
-| **Evasive Bot (`label=1`)** | `stealth_scalper` | 12% | Injects random timing jitter, visits 2–4 decoy pages to mimic browsing, moderates request rate, uses semi-rotated proxy pools — yet remains constrained by launch sellout speed and multi-account economics | Core adversarial challenge |
+| **Evasive Bot (`label=1`)** | `stealth_scalper` | 12% | Injects random timing jitter, visits 2–4 decoy pages to mimic browsing, moderates request rate, uses semi-rotated proxy pools, yet remains constrained by launch sellout speed and multi-account economics | Core adversarial challenge |
 
 ### 2.2 Feature Schema & Spoofability Taxonomy
 
@@ -106,7 +106,7 @@ The OOD scenarios simulate a high-hype flash launch whose generative parameters 
 ### 3.1 Protected Assets & Adversary Profile
 - **Protected Assets:** Fair queue allocation for legitimate human customers, limited inventory integrity, authentication service availability, and detector/governance integrity.
 - **Adversary:** Financially motivated scalping operator running automated checkout bots across multiple accounts and proxies.
-  - **Knowledge / Access:** Black-box to grey-box query access — the operator cannot edit model weights, but observes outcomes (blocked / challenged / allowed / checkout success) across launch attempts and iteratively adjusts bot parameters (timing, jitter, browsing sequence, proxy density).
+  - **Knowledge / Access:** Black-box to grey-box query access: the operator cannot edit model weights, but observes outcomes (blocked / challenged / allowed / checkout success) across launch attempts and iteratively adjusts bot parameters (timing, jitter, browsing sequence, proxy density).
   - **Economic & Physical Constraints:** Must complete checkout within the limited inventory window (e.g., `T_sellout`), and faces real monetary cost for residential proxies (reducing `accounts_per_ip`) and browser-fingerprint realism (`header_anomaly_score`).
 
 ### 3.2 Pipeline Threat Analysis (STRIDE Summary)
@@ -126,25 +126,25 @@ Because this project explicitly studies an adaptive adversary targeting an ML de
 
 | Observed / Simulated Behavior | MITRE ATLAS Technique | Evidence Basis & Scope |
 |---|---|---|
-| Bot iteratively queries simulated launch endpoint and observes risk/block feedback | [AML.T0040 — ML Model Inference API Access](https://atlas.mitre.org/techniques/AML.T0040) | Direct: evasive bot queries the detector interface in simulation rounds |
-| Bot tunes delays, jitter, and page transitions to push risk score below threshold | [AML.T0015 — Evade ML Model](https://atlas.mitre.org/techniques/AML.T0015) / [AML.T0043 — Craft Adversarial Data](https://atlas.mitre.org/techniques/AML.T0043) | Direct: parameter optimization across arms-race rounds 1–3+ |
-| Risk of attacker abusing leaked SHAP explanations to identify high-weight features | [AML.T0044 — Full ML Model Access / Reconnaissance](https://atlas.mitre.org/techniques/AML.T0044) | Analytical risk discussed in XAI security section |
+| Bot iteratively queries simulated launch endpoint and observes risk/block feedback | [AML.T0040 - ML Model Inference API Access](https://atlas.mitre.org/techniques/AML.T0040) | Direct: evasive bot queries the detector interface in simulation rounds |
+| Bot tunes delays, jitter, and page transitions to push risk score below threshold | [AML.T0015 - Evade ML Model](https://atlas.mitre.org/techniques/AML.T0015) / [AML.T0043 - Craft Adversarial Data](https://atlas.mitre.org/techniques/AML.T0043) | Direct: parameter optimization across arms-race rounds 1–3+ |
+| Risk of attacker abusing leaked SHAP explanations to identify high-weight features | [AML.T0044 - Full ML Model Access / Reconnaissance](https://atlas.mitre.org/techniques/AML.T0044) | Analytical risk discussed in XAI security section |
 
 ### 3.4 Evidence-Based MITRE ATT&CK Mapping & Explicit Framework Limitations
 
-Following course standards (Lab 1 / Lab 2a / Instructor M1 feedback), **MITRE ATT&CK is mapped strictly where telemetry provides concrete evidence — and NOT forced onto behaviors outside ATT&CK's domain.**
+Following course standards (Lab 1 / Lab 2a / Instructor M1 feedback), **MITRE ATT&CK is mapped strictly where telemetry provides concrete evidence, and is NOT forced onto behaviors outside ATT&CK's domain.**
 
 | Observable Session Evidence | Candidate MITRE ATT&CK Mapping | Confidence & Caveat (Observed vs. Inferred) |
 |---|---|---|
-| Elevated `failed_logins` (≥ 3) combined with high `accounts_per_ip` | [TA0006 Credential Access — T1110.004 Credential Stuffing](https://attack.mitre.org/techniques/T1110/004/) | **Moderate (hypothesis only):** High failed logins on shared IPs are *consistent* with credential stuffing, but can also reflect a user forgetting a password behind campus NAT. Cannot confirm compromise without identity-provider/breach-list corroboration. |
-| Automated rapid traversal of product/inventory pages (`requests_per_min` high, low `inter_req_cv`) | [TA0009 Collection — T1119 Automated Collection](https://attack.mitre.org/techniques/T1119/) | **Weak / Partial analogy:** Technically captures automated data retrieval, but ATT&CK defines T1119 primarily for post-compromise enterprise data harvesting rather than public storefront scraping. |
-| Suspected use of purchased or compromised shopper accounts | [TA0001 Initial Access — T1078 Valid Accounts](https://attack.mitre.org/techniques/T1078/) | **Inferred only (unconfirmed):** Behavioral telemetry alone cannot distinguish a newly created bot account from a compromised legitimate account. |
+| Elevated `failed_logins` (≥ 3) combined with high `accounts_per_ip` | [TA0006 Credential Access - T1110.004 Credential Stuffing](https://attack.mitre.org/techniques/T1110/004/) | **Moderate (hypothesis only):** High failed logins on shared IPs are *consistent* with credential stuffing, but can also reflect a user forgetting a password behind campus NAT. Cannot confirm compromise without identity-provider/breach-list corroboration. |
+| Automated rapid traversal of product/inventory pages (`requests_per_min` high, low `inter_req_cv`) | [TA0009 Collection - T1119 Automated Collection](https://attack.mitre.org/techniques/T1119/) | **Weak / Partial analogy:** Technically captures automated data retrieval, but ATT&CK defines T1119 primarily for post-compromise enterprise data harvesting rather than public storefront scraping. |
+| Suspected use of purchased or compromised shopper accounts | [TA0001 Initial Access - T1078 Valid Accounts](https://attack.mitre.org/techniques/T1078/) | **Inferred only (unconfirmed):** Behavioral telemetry alone cannot distinguish a newly created bot account from a compromised legitimate account. |
 
 #### Where MITRE ATT&CK Does NOT Fit (Gap Analysis)
 Enterprise MITRE ATT&CK models **post-compromise enterprise intrusions** (endpoint execution, privilege escalation, lateral movement, data exfiltration). In e-commerce product-launch bot defense:
 1. **No host compromise occurs:** Scalping bots operate externally against public web APIs using valid HTTP flows. Tactics such as *Execution*, *Persistence*, *Privilege Escalation*, and *Lateral Movement* do not apply.
 2. **Economic abuse vs. classic intrusion:** Queue jumping, inventory hoarding, and scalping exploit **business logic** rather than software vulnerabilities.
-3. **Better-aligned complementary taxonomy:** **OWASP Automated Threats to Web Applications (OAT)** directly describes these behaviors — specifically **OAT-005 (Scalping)**, **OAT-021 (Denial of Inventory)**, **OAT-019 (Account Creation)**, and **OAT-008 (Credential Stuffing)**. Documenting this boundary avoids misleading SOC alerts and demonstrates calibrated CTI reasoning.
+3. **Better-aligned complementary taxonomy:** **OWASP Automated Threats to Web Applications (OAT)** directly describes these behaviors, specifically **OAT-005 (Scalping)**, **OAT-021 (Denial of Inventory)**, **OAT-019 (Account Creation)**, and **OAT-008 (Credential Stuffing)**. Documenting this boundary avoids misleading SOC alerts and demonstrates calibrated CTI reasoning.
 
 ---
 
@@ -158,14 +158,14 @@ Comparing an unsupervised model and a supervised model at arbitrary default thre
 
 ### 4.2 Quantitative Targets
 
-| Metric | Scope | Target (M3 Baseline — ID Test) | Target (M3 Baseline — OOD Test) | Rationale |
+| Metric | Scope | Target (M3 Baseline - ID Test) | Target (M3 Baseline - OOD Test) | Rationale |
 |---|---|---|---|---|
 | **Human FPR (Strict Tier)** | All models | **≤ 2.5%** (target calibrated at 2.0%) | **≤ 5.0%** (explicitly measure drift!) | Protects real customers; OOD drift reveals fragility |
 | **Human FPR (Standard Tier)** | All models | **≤ 5.5%** (target calibrated at 5.0%) | **≤ 8.0%** | Bounded alert/challenge burden |
-| **Random Forest — Recall (All Bots @ 5% FPR)** | Supervised | **≥ 0.88** | **≥ 0.70** | Strong in-distribution performance; OOD drop expected & analyzed |
-| **Random Forest — Evasive Bot Recall (@ 5% FPR)** | Supervised | **≥ 0.72** | **≥ 0.50** | Tests detection beyond trivial naive bots |
-| **Isolation Forest — Recall (All Bots @ 5% FPR)** | Unsupervised | **≥ 0.60** | **≥ 0.50** | Trained on humans only — lower ID recall than RF, potentially steadier under unseen bot shifts |
-| **Rule Baseline — Recall (@ matched FPR)** | Heuristic | Benchmark reference | Benchmark reference | Demonstrates where static rules fail on evasive bots and over-flag anxious humans |
+| **Random Forest - Recall (All Bots @ 5% FPR)** | Supervised | **≥ 0.88** | **≥ 0.70** | Strong in-distribution performance; OOD drop expected & analyzed |
+| **Random Forest - Evasive Bot Recall (@ 5% FPR)** | Supervised | **≥ 0.72** | **≥ 0.50** | Tests detection beyond trivial naive bots |
+| **Isolation Forest - Recall (All Bots @ 5% FPR)** | Unsupervised | **≥ 0.60** | **≥ 0.50** | Trained on humans only - lower ID recall than RF, potentially steadier under unseen bot shifts |
+| **Rule Baseline - Recall (@ matched FPR)** | Heuristic | Benchmark reference | Benchmark reference | Demonstrates where static rules fail on evasive bots and over-flag anxious humans |
 | **Multi-Seed Stability** | 5 seeds (`42, 101, 202, 303, 404`) | Report Mean ± Std for all metrics | Report Mean ± Std for all metrics | Prevents cherry-picking a single lucky seed |
 
 ### 4.3 Cost of False Positives vs. False Negatives
@@ -197,7 +197,7 @@ All adversarial experiments run **strictly inside the local Python simulator**:
 ## 6. XAI, RAI & Meta-AI Human Oversight Protocol
 
 Directly applying Lecture 5 and Lab 2a (*Decision Sovereignty*):
-1. **Explainability (XAI — SHAP in M5, Transparent Feature Deviations in M3):**
+1. **Explainability (XAI, SHAP in M5, Transparent Feature Deviations in M3):**
    - Explain **True Positives**, **True Negatives**, **False Positives** (e.g., anxious human refresher or shared-NAT buyer), and **False Negatives** (stealth bot that slipped past threshold).
    - Explicitly test whether explanations can be **plausible yet misleading** (e.g., SHAP highlighting `accounts_per_ip` on a legitimate campus NAT user).
 2. **Meta-AI Verification & Challenge Protocol:**
@@ -206,7 +206,7 @@ Directly applying Lecture 5 and Lab 2a (*Decision Sovereignty*):
      - **Model agreement / disagreement** across Rule Baseline, Isolation Forest, and Random Forest (recognizing that agreement across models trained on the *same* session log is **correlated**, not independent corroboration!)
      - **Uncertainty indicators** (borderline score proximity, OOD feature range warning, missing external corroboration such as device attestation / payment instrument / historical account age)
      - **Missed-event audit sampling:** A small random sample of low-score sessions (potential FNs) is included in periodic review so analysts verify blind spots, not only alerts.
-   - **Five Governed Human Decisions:** `approve`, `reject`, `escalate`, `request_more_evidence`, `defer` — each recorded with mandatory free-text justification referencing observed evidence, uncertainty, and proportionality.
+   - **Five Governed Human Decisions:** `approve`, `reject`, `escalate`, `request_more_evidence`, `defer`, each recorded with mandatory free-text justification referencing observed evidence, uncertainty, and proportionality.
 
 ---
 

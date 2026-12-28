@@ -1,9 +1,9 @@
-# Release Record — `v1.0.0-rc1` (M7 Code Freeze) & `v1.0.0` (M8 Final Submission)
+# Release Record - `v1.0.0-rc1` (M7 Code Freeze) & `v1.0.0` (M8 Final Submission)
 
 - **Project:** Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
-- **Author:** Paula Krasikov (Group 7 — Solo Project, Type 2 Integrated Project, 100% Authorship)
-- **Instructor:** Dr. Andrei Kojukhov (HIT — AI-Driven Cybersecurity)
-- **Release Status:** **`v1.0.0` Final Submission Ready (M7 RC1 + M8 Final Package Complete)** — verified on Windows (`Python 3.12.16`) and Ubuntu Linux GitHub Actions CI ([Run `#52279187042`](https://github.com/paulakrasik/AI-driven-cybersecurity/actions/runs/52279187042)).
+- **Author:** Paula Krasikov (Group 7, Solo Project, Type 2 Integrated Project, 100% Authorship)
+- **Instructor:** Dr. Andrei Kojukhov (HIT: AI-Driven Cybersecurity)
+- **Release Status:** **`v1.0.0` Final Submission Ready (M7 RC1 + M8 Final Package Complete)**, verified on Windows (`Python 3.12.16`) and Ubuntu Linux GitHub Actions CI ([Run `#52279187042`](https://github.com/paulakrasik/AI-driven-cybersecurity/actions/runs/52279187042)).
 - **Safety & Scope Boundary:** 100% isolated local synthetic simulation (`drop_01`–`drop_24`); zero live storefront interaction, zero real customer data, zero autonomous permanent account bans.
 
 ---
@@ -85,12 +85,12 @@ pytest -v
 ## 4. Explicit Scope & Governance Boundaries (Output Quality vs. Supervisory Mechanism vs. Human Competence)
 
 1. **Output Quality:** Evaluated across 24 synthetic disjoint drops (`S1`–`S7`), openly reporting both strong regimes (`S1` F1 `0.9453`, `S6` F1 `0.9611`) and honest static-model failure boundaries (`S5` zero-day residential-proxy recall `0.0589–0.1089`, `S7` slow-drip recall `0.0042` with economic win-rate collapse to `0.0850`).
-2. **Supervisory Mechanisms:** Enforced deterministically in code — 3-tier RAI routing, zero autonomous permanent bans, strict fail-closed scenario/label blinding on 24 review cases, and SHA-256 telemetry audit logging.
+2. **Supervisory Mechanisms:** Enforced deterministically in code: 3-tier RAI routing, zero autonomous permanent bans, strict fail-closed scenario/label blinding on 24 review cases, and SHA-256 telemetry audit logging.
 3. **Deterministic Protocol vs. Solo-Author Manual Review (Human Competence Boundary):** We explicitly separate the 24-case **deterministic telemetry-only blind protocol** (`results/m7_blind_decisions_log.jsonl`: `8/12` humans protected, `4/12` reversible step-up FPs, `6/12` bots caught/escalated, `4/12` stealth bots deferred) from our transparent 8-case **Solo-Author Manual Walkthrough** (`results/m7_human_manual_review_record.json`: `4/8` agreement with the deterministic protocol; prevented 2 rush-human FPs and caught 1 `tau_low`-cliff stealth bot while honestly deferring 1 slow-checkout stealth bot). Both validate the **blinding and audit workflow** under single-telemetry ambiguity; neither is claimed to be an independent multi-rater external SOC human-factors trial.
 
 ---
 
-## 5. Final Sign-Off — Milestone 8 (`v1.0.0` Final Submission Complete)
+## 5. Final Sign-Off - Milestone 8 (`v1.0.0` Final Submission Complete)
 
 - **M7 Code Freeze (`v1.0.0-rc1`) & M8 Final Release (`v1.0.0`) Complete:** All eight roadmap milestones (`M1`–`M8`) are delivered and verified:
   - Final Technical Report: [`report/final_report.pdf`](report/final_report.pdf) & [`report/final_report.md`](report/final_report.md)

@@ -1,7 +1,7 @@
-# Milestone 5 (M5) — End-to-End Integration: OOD Calibration, XAI (SHAP), Human Oversight & Independent Holdout Verification
+# Milestone 5 (M5) - End-to-End Integration: OOD Calibration, XAI (SHAP), Human Oversight & Independent Holdout Verification
 
 - **Project:** Behavioral Bot Detection and Adversarial ML in Simulated Product-Launch Queues
-- **Student / Group:** Paula Krasikov (Group 7 — Solo, Type 2 Integrated Project)
+- **Student / Group:** Paula Krasikov (Group 7, Solo, Type 2 Integrated Project)
 - **Date:** 2026-12-21
 - **Execution Environment:** Python `3.12.16` (CPU-only, Windows), exact pinned versions in [`requirements.txt`](../requirements.txt), [`pyproject.toml`](../pyproject.toml), and full transitive freeze in [`requirements-lock.txt`](../requirements-lock.txt).
 - **Safety Boundary:** 100% isolated local synthetic simulation; zero interaction with live e-commerce websites, zero real user data, and zero autonomous permanent account bans.
@@ -73,7 +73,7 @@ Source: [`data/holdout_manifest.json`](../data/holdout_manifest.json).
 | `data/test_holdout_id.csv` | `drop_11`–`drop_12` | 1,600 | 1,128 | 472 | casual: 756; anxious: 194; shared_nat: 178; naive_bot: 262; stealth_bot: 210 | `98ae1b28798a` |
 | `data/test_holdout_ood.csv` | `drop_13`–`drop_14` | 1,600 | 1,086 | 514 | casual: 457; anxious: 382; shared_nat: 247; naive_bot: 103; stealth_ood: 411 | `c4ea7045a317` |
 
-- **Leakage Verification:** `verify_no_leakage` confirms **0 shared `drop_id`, `session_id`, `account_id`, or `ip_cluster_id`** across all 6 splits (`train`, `calibration`, `test_in_dist`, `test_ood_drop`, `test_holdout_id`, `test_holdout_ood` — 14 drops total, 10,800 sessions).
+- **Leakage Verification:** `verify_no_leakage` confirms **0 shared `drop_id`, `session_id`, `account_id`, or `ip_cluster_id`** across all 6 splits (`train`, `calibration`, `test_in_dist`, `test_ood_drop`, `test_holdout_id`, `test_holdout_ood`, 14 drops total, 10,800 sessions).
 - **Harder Shifted OOD Mix (`test_holdout_ood`):** Increases anxious human shoppers to 24% (382 sessions), shared-NAT mobile buyers to 15.4% (247 sessions), and unseen `stealth_scalper_ood` bots to 25.7% (411 sessions).
 
 ### 2.1 Four-Model Baseline Performance on the Independent Holdout (Standard 5% & Strict 2% Budgets)
@@ -140,7 +140,7 @@ Source: [`results/m5_calibration_comparison.csv`](../results/m5_calibration_comp
 
 - **Recommended Two-Threshold Operational Policy:** Pair **`rf_split_conformal_ucb` (`0.4917`)** as `tau_low` (entry into `HUMAN_REVIEW`, preserving `0.7315` OOD bot recall while nearly halving OOD FPR to `0.0589`) with **`rf_subgroup_aware` (`0.6300`)** as `tau_high` (entry into `RECOMMEND_CHALLENGE`, keeping OOD human FPR at just `0.0230` and anxious-shopper FPR at `0.0288` with `0.9226` precision). On `test_holdout_id`, `rf_subgroup_aware` even *improves* F1 (`0.9297 → 0.9453`) while slashing overall human FPR by 3× (`0.0541 → 0.0177`).
 
-### 3.4 Probability Calibration (`Brier` & `ECE`) — Crucial OOD Caveat
+### 3.4 Probability Calibration (`Brier` & `ECE`) - Crucial OOD Caveat
 
 Source: [`results/m5_probability_calibration.csv`](../results/m5_probability_calibration.csv). Post-hoc Isotonic and Platt calibrators were fit strictly on `calibration.csv`.
 
@@ -210,14 +210,14 @@ Source: [`results/m5_human_oversight_casebook.json`](../results/m5_human_oversig
 
 ### 5.2 Deep-Dive XAI Critique on Misclassifications (FP & FN)
 
-1. **False Positives — Faithful SHAP Can Still Be Operationally Misleading:**
+1. **False Positives, Faithful SHAP Can Still Be Operationally Misleading:**
    - **Anxious Human Shoppers (`drop_12_sess_00398` ID, RF=`0.8649`; `drop_13_sess_00341` OOD, RF=`0.8970`):** TreeSHAP faithfully explains *why* Random Forest fired (`accounts_per_ip` `+0.1649`/`+0.1519`, `checkout_fill_sec` `+0.0360`/`+0.1454`, `header_anomaly_score` `+0.0634`/`+0.0751`). Yet the Autoencoder (`0.2371`/`0.1515`), Isolation Forest (`0.2444`/`0.3286`), and Rule Baseline (`0.2281`/`0.2561`) all strongly disagree (`cross_model_disagreement = True`). Without shopper context (browser autofill, privacy extensions, household Wi-Fi), an analyst blindly trusting RF+SHAP would permanently block a genuine fan. **Governed Decision:** `reject` permanent block.
    - **Shared-NAT Mobile Buyer (`drop_11_sess_00542` ID, RF=`0.8541`, AE=`0.1505`):** Driven by `checkout_fill_sec=8.27s` (`+0.1640`) and `accounts_per_ip=5.0` (`+0.1399`), while `direct_checkout_ratio=0.2012` (`-0.0552`) and `session_duration_sec=99.05s` (`-0.0542`) show normal human browsing. Session telemetry alone cannot distinguish carrier-grade NAT from a bot proxy pool. **Governed Decision:** `request_more_evidence` (device attestation & payment-instrument uniqueness).
-2. **False Negatives — How SHAP Exposes Evasion Mechanics & Single-Source Blind Spots:**
+2. **False Negatives, How SHAP Exposes Evasion Mechanics & Single-Source Blind Spots:**
    - **ID & OOD Missed Stealth Bots (`drop_11_sess_00755`, RF=`0.1486`; `drop_13_sess_00763`, RF=`0.0657`):** All four detectors unanimously scored `ALLOW` (`cross_model_disagreement = False`). Post-drop random FN auditing + TreeSHAP exposes the exact evasion mechanism: spoofing `accounts_per_ip=2.0` (`SHAP -0.1464` / `-0.1448`), clean `header_anomaly_score` (`-0.0956` / `-0.1267`), and throttled `checkout_fill_sec` (`-0.0851` / `-0.1050`) completely overpowered residual high request speed (`requests_per_min=26.01`/`25.93`, `SHAP +0.0598`/`+0.0471`). Notice also on OOD FN `drop_13_sess_00763` that the Autoencoder reconstructed `inter_req_cv=0.901` (`MSE 1.0628`) and `page_seq_entropy=0.9959` (`MSE 0.6964`) poorly (`AE=0.2453` vs `RF=0.0657`), providing a subtle secondary anomaly clue. **Governed Decision:** `escalate` verified traces to threat engineering for the next adversarial hardening round.
 3. **Borderline Uncertainty (`drop_14_sess_00766`, RF=`0.6128`, `HUMAN_REVIEW`) vs. Clear Bot (`drop_13_sess_00587`, RF=`0.9997`, AE=`1.0000`):**
    - On `drop_14_sess_00766`, competing SHAP forces (`accounts_per_ip=3.0` `+0.1124` vs. `header_anomaly_score=0.1305` `-0.1224`) place the session inside the `HUMAN_REVIEW` gray band (`[0.5963, 0.6300)`), triggering `request_more_evidence` rather than an autonomous ban.
-   - Only on `drop_13_sess_00587`, where multiple concordant indicators align (`checkout_fill_sec=1.94s`, `accounts_per_ip=11`, `requests_per_min=80.02`, `header_anomaly_score=0.82`), does the analyst select `approve` for a proportionate step-up challenge — still deferring any permanent ban until independent account-level corroboration arrives.
+   - Only on `drop_13_sess_00587`, where multiple concordant indicators align (`checkout_fill_sec=1.94s`, `accounts_per_ip=11`, `requests_per_min=80.02`, `header_anomaly_score=0.82`), does the analyst select `approve` for a proportionate step-up challenge, still deferring any permanent ban until independent account-level corroboration arrives.
 
 ---
 

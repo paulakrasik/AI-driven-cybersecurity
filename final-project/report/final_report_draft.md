@@ -1,7 +1,7 @@
-# Draft Final Technical Report — Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
+# Draft Final Technical Report - Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
 
-- **Course:** AI-Driven Cybersecurity (HIT) — Final Project (Type 2: Integrated Project)
-- **Author:** Paula Krasikov (Group 7 — Solo Project)
+- **Course:** AI-Driven Cybersecurity (HIT), Final Project (Type 2: Integrated Project)
+- **Author:** Paula Krasikov (Group 7, Solo Project)
 - **Instructor:** Dr. Andrei Kojukhov
 - **Version:** Milestone 7 Release Candidate Draft (`v1.0.0-rc1`, 2026-12-28)
 - **Rendered PDF Version:** [`final_report_draft.pdf`](final_report_draft.pdf) (6 pages, built reproducibly via `python -m src.build_report_pdf`)
@@ -11,7 +11,7 @@
 
 ## 1. Problem Statement & System Architecture
 
-Limited-edition e-commerce launches (collectibles, concert tickets) experience intense automated scalping competition inside virtual waiting rooms. Naive high-rate bots are easily blocked by static rules, but **adaptive evasive bots** mimic human pacing, jitter, and navigation paths. Conversely, aggressive automated blocking harms legitimate high-intent shoppers—specifically **anxious refreshers** (rapid page refreshes, fast autofill) and **shared campus/mobile NAT users** (multiple legitimate accounts sharing one IP).
+Limited-edition e-commerce launches (collectibles, concert tickets) experience intense automated scalping competition inside virtual waiting rooms. Naive high-rate bots are easily blocked by static rules, but **adaptive evasive bots** mimic human pacing, jitter, and navigation paths. Conversely, aggressive automated blocking harms legitimate high-intent shoppers, specifically **anxious refreshers** (rapid page refreshes, fast autofill) and **shared campus/mobile NAT users** (multiple legitimate accounts sharing one IP).
 
 This project implements a complete, reproducible, and governed AI detection pipeline:
 1. **Leakage-Safe Behavioral Data & Splits:** 24 disjoint simulated launch drops (`drop_01`–`drop_24`, `18,800` total sessions across development splits, independent post-tuning holdouts, and 7 normal/abnormal stress scenarios) with zero drop/IP/session overlap.
@@ -99,4 +99,4 @@ Exact TreeSHAP attributions (verified additive within `1e-4`) and Autoencoder pe
 2. **Single-Telemetry Observability Ceiling:** `S5` residential-proxy stealth and blind-review FPs prove 11 HTTP/queue features alone are insufficient against well-funded adversaries; production systems require cryptographic device attestation, TLS/JA4 fingerprints, payment-graph clustering, and account-tenure history.
 3. **Adversarial Transparency Risk (`AML.T0044`):** SHAP attributions must remain restricted to internal authenticated analysts so adversaries cannot reverse-engineer thresholds.
 4. **Reproducibility & Cross-Platform CI Verified:** Clean temporary-directory replay confirmed **6/6** committed data splits match DataFrame and LF-SHA-256 digests, **4/4** independently retrained models reproduce `m5_independent_holdout_metrics.csv` to **`0.000000` delta** (`results/m7_reproducibility_check.json`, `results/m7_reproduction_log.txt`), **12/12** pinned dependencies match, Ubuntu Linux second-platform CI is configured (`.github/workflows/final-project-ci.yml`), and all automated `pytest` verification gates pass.
-5. **Draft Defense Deck & Next Step (M8 — Final Submission, Due 2027-01-31):** An 8-slide 16:9 draft presentation (`report/presentation_draft.pdf`) and 20-cell executed demo notebook (`notebooks/01_end_to_end_demo.ipynb`) are ready alongside this report; M8 will incorporate instructor feedback and confirm the final pre-defense build SHA.
+5. **Draft Defense Deck & Next Step (M8: Final Submission, Due 2027-01-31):** An 8-slide 16:9 draft presentation (`report/presentation_draft.pdf`) and 20-cell executed demo notebook (`notebooks/01_end_to_end_demo.ipynb`) are ready alongside this report; M8 will incorporate instructor feedback and confirm the final pre-defense build SHA.

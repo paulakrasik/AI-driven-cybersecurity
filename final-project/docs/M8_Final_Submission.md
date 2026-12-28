@@ -1,8 +1,8 @@
-# Milestone 8 (M8) — Final Submission Package & Oral Defense Guide (`v1.0.0`)
+# Milestone 8 (M8) - Final Submission Package & Oral Defense Guide (`v1.0.0`)
 
 - **Project:** Behavioral Bot Detection & Adversarial ML in Simulated Product-Launch Queues
-- **Course:** AI-Driven Cybersecurity (HIT) — Final Project (Type 2: Integrated Project)
-- **Author:** **Paula Krasikov (Group 7 — Solo Project, 100% Individual Authorship)**
+- **Course:** AI-Driven Cybersecurity (HIT), Final Project (Type 2: Integrated Project)
+- **Author:** **Paula Krasikov (Group 7, Solo Project, 100% Individual Authorship)**
 - **Instructor:** Dr. Andrei Kojukhov
 - **Final Release Version:** **`v1.0.0`** (2026-12-28)
 - **Safety & Ethics Scope:** 100% isolated local synthetic simulation across 24 disjoint launch drops (`drop_01`–`drop_24`); zero live storefront interaction, zero real customer data, zero autonomous permanent bans.

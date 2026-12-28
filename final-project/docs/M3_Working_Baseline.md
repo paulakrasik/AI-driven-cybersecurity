@@ -1,7 +1,7 @@
-# Milestone 3 (M3) — Working Baseline Pipeline, Evidence & Verification
+# Milestone 3 (M3) - Working Baseline Pipeline, Evidence & Verification
 
 - **Project:** Behavioral Bot Detection and Adversarial ML in Simulated Product-Launch Queues
-- **Student / Group:** Paula Krasikov (Group 7 — Solo, Type 2 Integrated Project)
+- **Student / Group:** Paula Krasikov (Group 7, Solo, Type 2 Integrated Project)
 - **Date:** 2026-12-20
 - **Execution Environment:** Python 3.12.16 (CPU-only, Windows), `scikit-learn==1.10.0`, `numpy==2.5.5`, `pandas==3.1.2`, `matplotlib==3.11.2`, `pytest==9.2.0`
 - **Reproducibility Status:** Executed end-to-end locally; all tables, JSON/CSV artifacts, figures, and test results below come directly from verified runs of `python -m src.run_baseline` and `pytest -v`.
@@ -44,9 +44,9 @@ All splits are generated locally with `src/data_generator.py` using disjoint `dr
 
 ## 3. Baseline Model Results (Equal Human-FPR Budgets)
 
-All three M3 models — **Rule-Based Baseline**, **Isolation Forest** (unsupervised, trained strictly on `train` human sessions), and **Random Forest** (supervised, trained on all `train` sessions) — have their decision thresholds calibrated **exclusively on `calibration.csv` human sessions** to hit matched FPR budgets of **2% (Strict)** and **5% (Standard)**.
+All three M3 models (**Rule-Based Baseline**, **Isolation Forest** trained strictly on `train` human sessions, and **Random Forest** trained on all `train` sessions) have their decision thresholds calibrated **exclusively on `calibration.csv` human sessions** to hit matched FPR budgets of **2% (Strict)** and **5% (Standard)**.
 
-### 3.1 Seed 42 Results — Calibrated Thresholds & Performance (5% Standard FPR Budget)
+### 3.1 Seed 42 Results - Calibrated Thresholds & Performance (5% Standard FPR Budget)
 
 Source: [`results/baseline_summary.csv`](../results/baseline_summary.csv) and [`results/baseline_metrics.json`](../results/baseline_metrics.json).
 
@@ -62,7 +62,7 @@ Source: [`results/baseline_summary.csv`](../results/baseline_summary.csv) and [`
 | **`test_ood_drop`** | **Isolation Forest** | 0.4072 | 0.6398 | 0.3858 | 1.0000 | **0.1436** | 0.4813 | 0.6588 | **0.1088** | 0.1860 | 0.2203 |
 | **`test_ood_drop`** | **Random Forest** | 0.4187 | 0.7974 | 0.7959 | 1.0000 | **0.7154** | 0.7966 | 0.8951 | **0.1013** | 0.1890 | 0.1822 |
 
-### 3.2 Seed 42 Results — Strict 2% Human FPR Budget (Challenge Tier)
+### 3.2 Seed 42 Results - Strict 2% Human FPR Budget (Challenge Tier)
 
 | Split | Model | Cal. Threshold | Precision | Recall (All Bots) | Recall (Evasive) | F1 | Human FPR (Overall) | FPR: Anxious | FPR: Shared NAT |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -106,17 +106,17 @@ Source: [`results/multi_seed_summary.csv`](../results/multi_seed_summary.csv).
 
 Full sample inputs/outputs are saved in [`results/sample_predictions.csv`](../results/sample_predictions.csv) and [`results/sample_review_queue.json`](../results/sample_review_queue.json) (16 structured cases spanning ID and OOD). Below are three concrete observed cases demonstrating Meta-AI verification, challenge, and Decision Sovereignty:
 
-### Case A — Borderline Human Trap (`drop_07_sess_00552`, `test_in_dist`, Ground Truth: Human `shared_nat_mobile`)
+### Case A - Borderline Human Trap (`drop_07_sess_00552`, `test_in_dist`, Ground Truth: Human `shared_nat_mobile`)
 - **Observed Telemetry:** `accounts_per_ip = 7.0` ($z = +2.65$ vs. human mean `2.03`), `checkout_fill_sec = 8.47 s`, `requests_per_min = 16.6`, `page_seq_entropy = 1.85`, `failed_logins = 0`, `header_anomaly_score = 0.11`.
 - **Model Scores (5% threshold):** Rule Baseline = `0.1842` (Allow), Isolation Forest = `0.2250` (Allow), Random Forest = `0.5408` (Flagged → **`HUMAN_REVIEW`** tier; `cross_model_disagreement = True`).
 - **Meta-AI Verification & Analyst Decision:** Only `accounts_per_ip` deviates strongly; browsing entropy, timing, and header score look completely human. Consistent with university/office NAT. **Governed Decision:** `request_more_evidence` (check payment instrument uniqueness / device attestation; do NOT block).
 
-### Case B — High-Risk False Positive (`drop_07_sess_00458`, `test_in_dist`, Ground Truth: Human `anxious_refresher`)
+### Case B - High-Risk False Positive (`drop_07_sess_00458`, `test_in_dist`, Ground Truth: Human `anxious_refresher`)
 - **Observed Telemetry:** `direct_checkout_ratio = 0.6535`, `unique_pages_ratio = 0.1344`, `checkout_fill_sec = 8.72 s`, `header_anomaly_score = 0.3701`, `accounts_per_ip = 3.0`, `failed_logins = 0`, `requests_per_min = 15.5`.
 - **Model Scores:** Rule Baseline = `0.1936` (Allow), Isolation Forest = `0.3765` (Allow), Random Forest = `0.9160` (**`RECOMMEND_CHALLENGE`**; `autonomous_ban_permitted = False`).
 - **Meta-AI Challenge:** Despite RF emitting **0.9160**, both Rule Baseline and Isolation Forest disagree, and `requests_per_min` (`15.5`) plus `failed_logins` (`0`) contradict aggressive bot automation. Treating `0.916` as a calibrated 91.6% probability of malice would wrongly ban a legitimate buyer using browser autofill and a privacy extension. **Governed Decision:** `reject` permanent block; at most issue a reversible step-up challenge or `request_more_evidence`.
 
-### Case C — Missed-Event Audit Sample / False Negative (`drop_08_sess_00739`, `test_in_dist`, Ground Truth: `stealth_scalper` Bot)
+### Case C - Missed-Event Audit Sample / False Negative (`drop_08_sess_00739`, `test_in_dist`, Ground Truth: `stealth_scalper` Bot)
 - **Observed Telemetry:** `requests_per_min = 14.2`, `inter_req_cv = 0.33`, `page_seq_entropy = 2.18`, `checkout_fill_sec = 12.04 s`, `accounts_per_ip = 4.0`, `header_anomaly_score = 0.31` ($z = +1.83$).
 - **Model Scores:** Rule Baseline = `0.1703` (Allow), Isolation Forest = `0.2606` (Allow), Random Forest = `0.2284` (Allow). **All three models unanimously agreed `ALLOW`.**
 - **Meta-AI Reflection:** Unanimous agreement across three detectors reading the *same* session telemetry did **not** guarantee benignity. By throttling checkout and spoofing browsing breadth, the evasive bot blended into normal traffic. Including random low-score sessions in post-drop audit queues is necessary to surface blind spots and feed verified labels into M4–M5 adversarial retraining.
@@ -129,7 +129,7 @@ All **18 automated tests** across M3 and M4 (including `test_bounded_train_vs_te
 
 ---
 
-## 7. Current Limitations & Next Steps (M4 — Due 2027-01-03)
+## 7. Current Limitations & Next Steps (M4, Due 2027-01-03)
 
 - **Synthetic boundary:** Results reflect controlled synthetic launch telemetry, not production retail logs.
 - **Unimplemented M4–M5 components (by design per roadmap):**

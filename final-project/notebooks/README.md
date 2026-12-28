@@ -2,7 +2,7 @@
 
 This directory stores reproducible interactive demonstration notebooks for the project.
 
-- **[`01_end_to_end_demo.ipynb`](01_end_to_end_demo.ipynb)** *(Implemented & executed in M5)* — Unified end-to-end walkthrough covering:
+- **[`01_end_to_end_demo.ipynb`](01_end_to_end_demo.ipynb)** *(Implemented & executed in M5)*: Unified end-to-end walkthrough covering:
   1. Frozen base splits (`seed=42`) & independent post-tuning holdout (`seed=2027`) leakage audit.
   2. Four-model comparison (Rule Baseline, Isolation Forest, Autoencoder, Random Forest) and overfitting audit.
   3. Calibration-only OOD False Positive mitigation (Split-Conformal UCB, Subgroup-Aware, Hybrid RF+AE) & probability calibration (`Brier`/`ECE`).
