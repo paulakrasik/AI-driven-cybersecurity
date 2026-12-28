@@ -1,0 +1,139 @@
+{
+  "release_candidate_version": "v1.0.0-rc1",
+  "checked_at_utc": "2026-12-28T10:25:16Z",
+  "python_version": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "git_head_at_check": "4bbaab8",
+  "all_pinned_dependencies_match": true,
+  "all_clean_data_replays_match": true,
+  "pinned_dependencies": [
+    {
+      "package": "numpy",
+      "expected": "2.5.5",
+      "installed": "2.5.5",
+      "match": true
+    },
+    {
+      "package": "pandas",
+      "expected": "3.1.2",
+      "installed": "3.1.2",
+      "match": true
+    },
+    {
+      "package": "scikit-learn",
+      "expected": "1.10.0",
+      "installed": "1.10.0",
+      "match": true
+    },
+    {
+      "package": "scipy",
+      "expected": "1.18.1",
+      "installed": "1.18.1",
+      "match": true
+    },
+    {
+      "package": "matplotlib",
+      "expected": "3.11.2",
+      "installed": "3.11.2",
+      "match": true
+    },
+    {
+      "package": "shap",
+      "expected": "0.54.1",
+      "installed": "0.54.1",
+      "match": true
+    },
+    {
+      "package": "pytest",
+      "expected": "9.2.0",
+      "installed": "9.2.0",
+      "match": true
+    },
+    {
+      "package": "nbformat",
+      "expected": "5.11.1",
+      "installed": "5.11.1",
+      "match": true
+    },
+    {
+      "package": "nbconvert",
+      "expected": "7.18.0",
+      "installed": "7.18.0",
+      "match": true
+    },
+    {
+      "package": "nbclient",
+      "expected": "0.11.0",
+      "installed": "0.11.0",
+      "match": true
+    },
+    {
+      "package": "ipykernel",
+      "expected": "7.4.0",
+      "installed": "7.4.0",
+      "match": true
+    },
+    {
+      "package": "jupyter-client",
+      "expected": "8.10.0",
+      "installed": "8.10.0",
+      "match": true
+    }
+  ],
+  "clean_data_replay": [
+    {
+      "split": "train",
+      "seed": 42,
+      "rows": 3200,
+      "parsed_dataframe_equal": true,
+      "lf_normalized_sha256_equal": true,
+      "committed_matches_manifest": true,
+      "sha256_lf": "4bf7484ba584ba41"
+    },
+    {
+      "split": "calibration",
+      "seed": 42,
+      "rows": 1200,
+      "parsed_dataframe_equal": true,
+      "lf_normalized_sha256_equal": true,
+      "committed_matches_manifest": true,
+      "sha256_lf": "10d4cc66376164ac"
+    },
+    {
+      "split": "test_in_dist",
+      "seed": 42,
+      "rows": 1600,
+      "parsed_dataframe_equal": true,
+      "lf_normalized_sha256_equal": true,
+      "committed_matches_manifest": true,
+      "sha256_lf": "b036faa75f09860e"
+    },
+    {
+      "split": "test_ood_drop",
+      "seed": 42,
+      "rows": 1600,
+      "parsed_dataframe_equal": true,
+      "lf_normalized_sha256_equal": true,
+      "committed_matches_manifest": true,
+      "sha256_lf": "86d31e7f63c3a0fb"
+    },
+    {
+      "split": "test_holdout_id",
+      "seed": 2027,
+      "rows": 1600,
+      "parsed_dataframe_equal": true,
+      "lf_normalized_sha256_equal": true,
+      "committed_matches_manifest": true,
+      "sha256_lf": "7145eeb720e78a4e"
+    },
+    {
+      "split": "test_holdout_ood",
+      "seed": 2027,
+      "rows": 1600,
+      "parsed_dataframe_equal": true,
+      "lf_normalized_sha256_equal": true,
+      "committed_matches_manifest": true,
+      "sha256_lf": "66e8f1b309da75db"
+    }
+  ]
+}

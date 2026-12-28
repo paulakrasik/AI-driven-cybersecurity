@@ -1,0 +1,2698 @@
+[
+  {
+    "case_id": "RC1-CASE-001",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 11.62,
+      "mean_inter_req_sec": 5.6229,
+      "inter_req_cv": 0.5661,
+      "page_seq_entropy": 1.9209,
+      "unique_pages_ratio": 0.5714,
+      "direct_checkout_ratio": 0.2367,
+      "checkout_fill_sec": 6.103,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 55.2553,
+      "header_anomaly_score": 0.5153
+    },
+    "model_scores": {
+      "random_forest": 0.4909,
+      "autoencoder": 0.3047,
+      "isolation_forest": 0.2908,
+      "rule_baseline": 0.1671,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.4909,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 6.103,
+          "rf_shap_value": 0.1635
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.5153,
+          "rf_shap_value": 0.1158
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 55.2553,
+          "rf_shap_value": 0.1046
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.9209,
+          "rf_shap_value": 0.0039
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.2646
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.2367,
+          "rf_shap_value": -0.0455
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 11.62,
+          "rf_shap_value": -0.04
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 5.6229,
+          "rf_shap_value": -0.0269
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 6.103,
+          "ae_feature_mse": 1.1075
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 55.2553,
+          "ae_feature_mse": 1.0465
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.5153,
+          "ae_feature_mse": 0.7992
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.5661,
+          "ae_feature_mse": 0.3873
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "4817baeead612eba",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-002",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 13.1445,
+      "mean_inter_req_sec": 4.1835,
+      "inter_req_cv": 0.7848,
+      "page_seq_entropy": 2.4522,
+      "unique_pages_ratio": 0.6593,
+      "direct_checkout_ratio": 0.3598,
+      "checkout_fill_sec": 17.3765,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 121.1399,
+      "header_anomaly_score": 0.0144
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.0752,
+      "isolation_forest": 0.0337,
+      "rule_baseline": 0.0035,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6593,
+          "rf_shap_value": 0.0019
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.4522,
+          "rf_shap_value": 0.0002
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 17.3765,
+          "rf_shap_value": -0.1296
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.1204
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0144,
+          "rf_shap_value": -0.0852
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 121.1399,
+          "rf_shap_value": -0.0594
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.4522,
+          "ae_feature_mse": 0.9024
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.3598,
+          "ae_feature_mse": 0.0712
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6593,
+          "ae_feature_mse": 0.0609
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 4.1835,
+          "ae_feature_mse": 0.0333
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "ca0c3350bffe6213",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-003",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 29.5541,
+      "mean_inter_req_sec": 2.1006,
+      "inter_req_cv": 0.1677,
+      "page_seq_entropy": 1.1579,
+      "unique_pages_ratio": 0.2943,
+      "direct_checkout_ratio": 0.5336,
+      "checkout_fill_sec": 8.9944,
+      "accounts_per_ip": 3.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 75.3019,
+      "header_anomaly_score": 0.1147
+    },
+    "model_scores": {
+      "random_forest": 0.6225,
+      "autoencoder": 0.0344,
+      "isolation_forest": 0.2871,
+      "rule_baseline": 0.3415,
+      "models_flagging_count": 2,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "HUMAN_REVIEW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "Borderline score between 5% and 2% human-FPR thresholds. Do NOT auto-block; route to analyst review to avoid false positives on legitimate buyers."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.6225,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "rf_shap_value": 0.1346
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 8.9944,
+          "rf_shap_value": 0.1234
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 2.1006,
+          "rf_shap_value": 0.0252
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.1677,
+          "rf_shap_value": 0.0207
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.1147,
+          "rf_shap_value": -0.1694
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.1579,
+          "rf_shap_value": -0.0138
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 75.3019,
+          "rf_shap_value": -0.0119
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 0.0,
+          "rf_shap_value": -0.006
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "ae_feature_mse": 0.6103
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.1147,
+          "ae_feature_mse": 0.02
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.2943,
+          "ae_feature_mse": 0.0184
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.1579,
+          "ae_feature_mse": 0.0121
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "0eb35244eb9aaf6b",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-004",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 43.7197,
+      "mean_inter_req_sec": 1.5312,
+      "inter_req_cv": 0.2586,
+      "page_seq_entropy": 1.0167,
+      "unique_pages_ratio": 0.2651,
+      "direct_checkout_ratio": 0.8379,
+      "checkout_fill_sec": 5.2625,
+      "accounts_per_ip": 7.0,
+      "failed_logins": 7.0,
+      "session_duration_sec": 52.5077,
+      "header_anomaly_score": 0.5027
+    },
+    "model_scores": {
+      "random_forest": 0.9995,
+      "autoencoder": 1.0,
+      "isolation_forest": 0.8447,
+      "rule_baseline": 0.6724,
+      "models_flagging_count": 4,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9995,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 5.2625,
+          "rf_shap_value": 0.1288
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 7.0,
+          "rf_shap_value": 0.1136
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.5027,
+          "rf_shap_value": 0.0942
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 52.5077,
+          "rf_shap_value": 0.0731
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.0167,
+          "rf_shap_value": -0.0034
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.2651,
+          "rf_shap_value": -0.0021
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.8379,
+          "ae_feature_mse": 7.6884
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 7.0,
+          "ae_feature_mse": 7.0834
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.2586,
+          "ae_feature_mse": 5.3439
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 43.7197,
+          "ae_feature_mse": 1.5688
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "f898b61aed6e061d",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-005",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 19.419,
+      "mean_inter_req_sec": 3.1123,
+      "inter_req_cv": 0.7601,
+      "page_seq_entropy": 1.6191,
+      "unique_pages_ratio": 0.577,
+      "direct_checkout_ratio": 0.4864,
+      "checkout_fill_sec": 9.7165,
+      "accounts_per_ip": 4.0,
+      "failed_logins": 1.0,
+      "session_duration_sec": 143.2291,
+      "header_anomaly_score": 0.2738
+    },
+    "model_scores": {
+      "random_forest": 0.6254,
+      "autoencoder": 0.1152,
+      "isolation_forest": 0.2024,
+      "rule_baseline": 0.1738,
+      "models_flagging_count": 1,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "HUMAN_REVIEW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "Borderline score between 5% and 2% human-FPR thresholds. Do NOT auto-block; route to analyst review to avoid false positives on legitimate buyers."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.6254,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 4.0,
+          "rf_shap_value": 0.1329
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 9.7165,
+          "rf_shap_value": 0.0919
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2738,
+          "rf_shap_value": 0.048
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 19.419,
+          "rf_shap_value": 0.0326
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 143.2291,
+          "rf_shap_value": -0.1411
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.7601,
+          "rf_shap_value": -0.0725
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 4.0,
+          "ae_feature_mse": 0.5776
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 9.7165,
+          "ae_feature_mse": 0.3371
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.4864,
+          "ae_feature_mse": 0.1935
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 143.2291,
+          "ae_feature_mse": 0.1397
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "00d9228a72cf667c",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-006",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 64.4126,
+      "mean_inter_req_sec": 1.0068,
+      "inter_req_cv": 0.0583,
+      "page_seq_entropy": 0.9904,
+      "unique_pages_ratio": 0.1225,
+      "direct_checkout_ratio": 0.8393,
+      "checkout_fill_sec": 1.9277,
+      "accounts_per_ip": 13.0,
+      "failed_logins": 1.0,
+      "session_duration_sec": 43.4935,
+      "header_anomaly_score": 0.6577
+    },
+    "model_scores": {
+      "random_forest": 0.9997,
+      "autoencoder": 0.8897,
+      "isolation_forest": 0.901,
+      "rule_baseline": 0.8517,
+      "models_flagging_count": 4,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9997,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 1.9277,
+          "rf_shap_value": 0.1282
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 13.0,
+          "rf_shap_value": 0.111
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.6577,
+          "rf_shap_value": 0.0935
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 43.4935,
+          "rf_shap_value": 0.0774
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.9904,
+          "rf_shap_value": -0.0035
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.1225,
+          "rf_shap_value": -0.0024
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 64.4126,
+          "ae_feature_mse": 4.9318
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.9904,
+          "ae_feature_mse": 4.0996
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.6577,
+          "ae_feature_mse": 3.3494
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.1225,
+          "ae_feature_mse": 1.2981
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "c78bc369af90fc63",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-007",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 22.309,
+      "mean_inter_req_sec": 3.0869,
+      "inter_req_cv": 0.1531,
+      "page_seq_entropy": 1.4189,
+      "unique_pages_ratio": 0.286,
+      "direct_checkout_ratio": 0.4155,
+      "checkout_fill_sec": 5.1667,
+      "accounts_per_ip": 3.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 103.4144,
+      "header_anomaly_score": 0.0085
+    },
+    "model_scores": {
+      "random_forest": 0.6278,
+      "autoencoder": 0.1318,
+      "isolation_forest": 0.3286,
+      "rule_baseline": 0.3092,
+      "models_flagging_count": 2,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "HUMAN_REVIEW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "Borderline score between 5% and 2% human-FPR thresholds. Do NOT auto-block; route to analyst review to avoid false positives on legitimate buyers."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.6278,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 5.1667,
+          "rf_shap_value": 0.2196
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "rf_shap_value": 0.1275
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 22.309,
+          "rf_shap_value": 0.0273
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.1531,
+          "rf_shap_value": 0.0206
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0085,
+          "rf_shap_value": -0.1785
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 103.4144,
+          "rf_shap_value": -0.074
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.4155,
+          "rf_shap_value": -0.0248
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 0.0,
+          "rf_shap_value": -0.0048
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "ae_feature_mse": 0.8422
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.286,
+          "ae_feature_mse": 0.4735
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 5.1667,
+          "ae_feature_mse": 0.2102
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 22.309,
+          "ae_feature_mse": 0.0923
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "9436327cd7aef3d9",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-008",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 7.3483,
+      "mean_inter_req_sec": 8.8975,
+      "inter_req_cv": 0.7579,
+      "page_seq_entropy": 1.26,
+      "unique_pages_ratio": 0.3874,
+      "direct_checkout_ratio": 0.3065,
+      "checkout_fill_sec": 15.3441,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 101.3547,
+      "header_anomaly_score": 0.2972
+    },
+    "model_scores": {
+      "random_forest": 0.0489,
+      "autoencoder": 0.4083,
+      "isolation_forest": 0.1965,
+      "rule_baseline": 0.0646,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0489,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2972,
+          "rf_shap_value": 0.0359
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.26,
+          "rf_shap_value": 0.0055
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.3874,
+          "rf_shap_value": 0.0024
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.1472
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 15.3441,
+          "rf_shap_value": -0.137
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 101.3547,
+          "rf_shap_value": -0.0589
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.7579,
+          "rf_shap_value": -0.045
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.26,
+          "ae_feature_mse": 1.5224
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.3874,
+          "ae_feature_mse": 1.4095
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 8.8975,
+          "ae_feature_mse": 0.8685
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 7.3483,
+          "ae_feature_mse": 0.7948
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "f7738922d3601c10",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-009",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 22.4375,
+      "mean_inter_req_sec": 2.6167,
+      "inter_req_cv": 0.3621,
+      "page_seq_entropy": 1.1278,
+      "unique_pages_ratio": 0.507,
+      "direct_checkout_ratio": 0.5502,
+      "checkout_fill_sec": 9.3921,
+      "accounts_per_ip": 5.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 69.3909,
+      "header_anomaly_score": 0.2793
+    },
+    "model_scores": {
+      "random_forest": 0.9328,
+      "autoencoder": 0.2864,
+      "isolation_forest": 0.3018,
+      "rule_baseline": 0.302,
+      "models_flagging_count": 2,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9328,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 5.0,
+          "rf_shap_value": 0.1524
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 9.3921,
+          "rf_shap_value": 0.1234
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2793,
+          "rf_shap_value": 0.0478
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 69.3909,
+          "rf_shap_value": 0.0318
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.1278,
+          "rf_shap_value": -0.0096
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 0.0,
+          "rf_shap_value": -0.0086
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2793,
+          "ae_feature_mse": 1.1681
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.3621,
+          "ae_feature_mse": 0.9596
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 5.0,
+          "ae_feature_mse": 0.4039
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.507,
+          "ae_feature_mse": 0.3263
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "7345b346b0902aa3",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-010",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 11.0984,
+      "mean_inter_req_sec": 5.4099,
+      "inter_req_cv": 0.8204,
+      "page_seq_entropy": 2.2995,
+      "unique_pages_ratio": 0.7761,
+      "direct_checkout_ratio": 0.0956,
+      "checkout_fill_sec": 33.3367,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 195.226,
+      "header_anomaly_score": 0.1022
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.0766,
+      "isolation_forest": 0.058,
+      "rule_baseline": 0.0123,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.7761,
+          "rf_shap_value": 0.0005
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.2995,
+          "rf_shap_value": 0.0002
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 33.3367,
+          "rf_shap_value": -0.1301
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.1111
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.1022,
+          "rf_shap_value": -0.0777
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 195.226,
+          "rf_shap_value": -0.0693
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 195.226,
+          "ae_feature_mse": 0.4459
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.1022,
+          "ae_feature_mse": 0.2345
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.0956,
+          "ae_feature_mse": 0.1297
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.2995,
+          "ae_feature_mse": 0.1199
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "40dc6501425d3699",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-011",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 42.4826,
+      "mean_inter_req_sec": 1.3609,
+      "inter_req_cv": 0.3951,
+      "page_seq_entropy": 1.3859,
+      "unique_pages_ratio": 0.4327,
+      "direct_checkout_ratio": 0.6504,
+      "checkout_fill_sec": 9.3936,
+      "accounts_per_ip": 3.0,
+      "failed_logins": 1.0,
+      "session_duration_sec": 51.8825,
+      "header_anomaly_score": 0.3165
+    },
+    "model_scores": {
+      "random_forest": 0.922,
+      "autoencoder": 0.2919,
+      "isolation_forest": 0.4314,
+      "rule_baseline": 0.3702,
+      "models_flagging_count": 3,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.922,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "rf_shap_value": 0.0976
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 51.8825,
+          "rf_shap_value": 0.096
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 9.3936,
+          "rf_shap_value": 0.095
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.3165,
+          "rf_shap_value": 0.0529
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.3859,
+          "rf_shap_value": -0.0007
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 42.4826,
+          "ae_feature_mse": 1.522
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.3859,
+          "ae_feature_mse": 0.8894
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.4327,
+          "ae_feature_mse": 0.6445
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.3951,
+          "ae_feature_mse": 0.2177
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "79c01861485cd50b",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-012",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 12.0476,
+      "mean_inter_req_sec": 5.4437,
+      "inter_req_cv": 0.7227,
+      "page_seq_entropy": 1.9187,
+      "unique_pages_ratio": 0.6172,
+      "direct_checkout_ratio": 0.1321,
+      "checkout_fill_sec": 23.807,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 236.764,
+      "header_anomaly_score": 0.102
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.0538,
+      "isolation_forest": 0.0225,
+      "rule_baseline": 0.0122,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6172,
+          "rf_shap_value": 0.0019
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.9187,
+          "rf_shap_value": 0.0002
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 23.807,
+          "rf_shap_value": -0.1322
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.1133
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.102,
+          "rf_shap_value": -0.0817
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 236.764,
+          "rf_shap_value": -0.0707
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6172,
+          "ae_feature_mse": 0.2099
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 23.807,
+          "ae_feature_mse": 0.2017
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.9187,
+          "ae_feature_mse": 0.1123
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.1321,
+          "ae_feature_mse": 0.1034
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "bf8b9c1b3d90a4ac",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-013",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 25.9261,
+      "mean_inter_req_sec": 1.9951,
+      "inter_req_cv": 0.901,
+      "page_seq_entropy": 0.9959,
+      "unique_pages_ratio": 0.4433,
+      "direct_checkout_ratio": 0.4046,
+      "checkout_fill_sec": 13.7677,
+      "accounts_per_ip": 2.0,
+      "failed_logins": 1.0,
+      "session_duration_sec": 112.0113,
+      "header_anomaly_score": 0.0701
+    },
+    "model_scores": {
+      "random_forest": 0.0657,
+      "autoencoder": 0.2453,
+      "isolation_forest": 0.1957,
+      "rule_baseline": 0.1224,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0657,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 25.9261,
+          "rf_shap_value": 0.0471
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 1.9951,
+          "rf_shap_value": 0.0284
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.4433,
+          "rf_shap_value": 0.0034
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 1.0,
+          "rf_shap_value": 0.0016
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 2.0,
+          "rf_shap_value": -0.1448
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0701,
+          "rf_shap_value": -0.1267
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 13.7677,
+          "rf_shap_value": -0.105
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 112.0113,
+          "rf_shap_value": -0.0817
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.901,
+          "ae_feature_mse": 1.0628
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.9959,
+          "ae_feature_mse": 0.6964
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0701,
+          "ae_feature_mse": 0.5327
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 1.0,
+          "ae_feature_mse": 0.3361
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "a1b3dfdc7814427f",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-014",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 18.8007,
+      "mean_inter_req_sec": 2.765,
+      "inter_req_cv": 0.3754,
+      "page_seq_entropy": 1.0366,
+      "unique_pages_ratio": 0.3259,
+      "direct_checkout_ratio": 0.6885,
+      "checkout_fill_sec": 10.7128,
+      "accounts_per_ip": 3.0,
+      "failed_logins": 2.0,
+      "session_duration_sec": 128.5663,
+      "header_anomaly_score": 0.2607
+    },
+    "model_scores": {
+      "random_forest": 0.6295,
+      "autoencoder": 0.238,
+      "isolation_forest": 0.3574,
+      "rule_baseline": 0.2877,
+      "models_flagging_count": 2,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "HUMAN_REVIEW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "Borderline score between 5% and 2% human-FPR thresholds. Do NOT auto-block; route to analyst review to avoid false positives on legitimate buyers."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.6295,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "rf_shap_value": 0.1147
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2607,
+          "rf_shap_value": 0.0503
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.6885,
+          "rf_shap_value": 0.0448
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 18.8007,
+          "rf_shap_value": 0.0241
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 128.5663,
+          "rf_shap_value": -0.1322
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.0366,
+          "rf_shap_value": -0.0088
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.3259,
+          "rf_shap_value": -0.0042
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 18.8007,
+          "ae_feature_mse": 1.3769
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.6885,
+          "ae_feature_mse": 1.2659
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "ae_feature_mse": 0.2135
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.0366,
+          "ae_feature_mse": 0.0685
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "0ceda01bddab0b0a",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-015",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 50.4572,
+      "mean_inter_req_sec": 1.0767,
+      "inter_req_cv": 0.1387,
+      "page_seq_entropy": 0.1546,
+      "unique_pages_ratio": 0.0516,
+      "direct_checkout_ratio": 0.9521,
+      "checkout_fill_sec": 2.7089,
+      "accounts_per_ip": 12.0,
+      "failed_logins": 2.0,
+      "session_duration_sec": 23.6194,
+      "header_anomaly_score": 0.8235
+    },
+    "model_scores": {
+      "random_forest": 0.9997,
+      "autoencoder": 0.685,
+      "isolation_forest": 0.9787,
+      "rule_baseline": 0.9011,
+      "models_flagging_count": 4,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9997,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 2.7089,
+          "rf_shap_value": 0.1288
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 12.0,
+          "rf_shap_value": 0.1107
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.8235,
+          "rf_shap_value": 0.0936
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 23.6194,
+          "rf_shap_value": 0.0773
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.1546,
+          "rf_shap_value": -0.0039
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.0516,
+          "rf_shap_value": -0.0024
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.8235,
+          "ae_feature_mse": 6.5589
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.0516,
+          "ae_feature_mse": 1.6718
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.1387,
+          "ae_feature_mse": 0.5925
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.1546,
+          "ae_feature_mse": 0.4562
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "ac3c9f65bcda9e06",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-016",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 11.381,
+      "mean_inter_req_sec": 5.853,
+      "inter_req_cv": 0.6967,
+      "page_seq_entropy": 2.2297,
+      "unique_pages_ratio": 0.6304,
+      "direct_checkout_ratio": 0.05,
+      "checkout_fill_sec": 16.1665,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 98.1172,
+      "header_anomaly_score": 0.0762
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.0836,
+      "isolation_forest": 0.0387,
+      "rule_baseline": 0.0091,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6304,
+          "rf_shap_value": 0.0023
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.2297,
+          "rf_shap_value": 0.0002
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 16.1665,
+          "rf_shap_value": -0.1271
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.126
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0762,
+          "rf_shap_value": -0.0974
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 98.1172,
+          "rf_shap_value": -0.039
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 98.1172,
+          "ae_feature_mse": 0.3299
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.05,
+          "ae_feature_mse": 0.3255
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6304,
+          "ae_feature_mse": 0.2399
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.6967,
+          "ae_feature_mse": 0.1091
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "8a83d2be841f1f1e",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-017",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 44.3364,
+      "mean_inter_req_sec": 1.5886,
+      "inter_req_cv": 0.6571,
+      "page_seq_entropy": 0.7409,
+      "unique_pages_ratio": 0.3936,
+      "direct_checkout_ratio": 0.6474,
+      "checkout_fill_sec": 8.6171,
+      "accounts_per_ip": 4.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 66.6639,
+      "header_anomaly_score": 0.3462
+    },
+    "model_scores": {
+      "random_forest": 0.9139,
+      "autoencoder": 0.2473,
+      "isolation_forest": 0.5066,
+      "rule_baseline": 0.3945,
+      "models_flagging_count": 3,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9139,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 4.0,
+          "rf_shap_value": 0.1409
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 8.6171,
+          "rf_shap_value": 0.1033
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.3462,
+          "rf_shap_value": 0.0828
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 66.6639,
+          "rf_shap_value": 0.0515
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.6571,
+          "rf_shap_value": -0.0243
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.7409,
+          "rf_shap_value": -0.0096
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 0.0,
+          "rf_shap_value": -0.0083
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 44.3364,
+          "ae_feature_mse": 1.4935
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 4.0,
+          "ae_feature_mse": 0.8438
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.3936,
+          "ae_feature_mse": 0.5895
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 66.6639,
+          "ae_feature_mse": 0.0972
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "c67034d8ed81a480",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-018",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 11.7206,
+      "mean_inter_req_sec": 5.68,
+      "inter_req_cv": 0.9338,
+      "page_seq_entropy": 2.0107,
+      "unique_pages_ratio": 0.5542,
+      "direct_checkout_ratio": 0.0864,
+      "checkout_fill_sec": 34.8396,
+      "accounts_per_ip": 2.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 123.7016,
+      "header_anomaly_score": 0.0528
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.163,
+      "isolation_forest": 0.074,
+      "rule_baseline": 0.0063,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.5542,
+          "rf_shap_value": 0.0025
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.0107,
+          "rf_shap_value": 0.0007
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 34.8396,
+          "rf_shap_value": -0.1486
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 2.0,
+          "rf_shap_value": -0.0854
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0528,
+          "rf_shap_value": -0.0848
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 123.7016,
+          "rf_shap_value": -0.0637
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.5542,
+          "ae_feature_mse": 0.988
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.0864,
+          "ae_feature_mse": 0.6348
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.0528,
+          "ae_feature_mse": 0.1748
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.9338,
+          "ae_feature_mse": 0.1719
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "a69ae2db8e3126a7",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-019",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 25.5941,
+      "mean_inter_req_sec": 2.3898,
+      "inter_req_cv": 0.6318,
+      "page_seq_entropy": 2.0774,
+      "unique_pages_ratio": 0.4684,
+      "direct_checkout_ratio": 0.763,
+      "checkout_fill_sec": 12.477,
+      "accounts_per_ip": 4.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 76.4189,
+      "header_anomaly_score": 0.2005
+    },
+    "model_scores": {
+      "random_forest": 0.6297,
+      "autoencoder": 0.5316,
+      "isolation_forest": 0.2652,
+      "rule_baseline": 0.1904,
+      "models_flagging_count": 1,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "HUMAN_REVIEW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "Borderline score between 5% and 2% human-FPR thresholds. Do NOT auto-block; route to analyst review to avoid false positives on legitimate buyers."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.6297,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 4.0,
+          "rf_shap_value": 0.1629
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 25.5941,
+          "rf_shap_value": 0.0776
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.763,
+          "rf_shap_value": 0.0589
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 2.3898,
+          "rf_shap_value": 0.0567
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 12.477,
+          "rf_shap_value": -0.13
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.2005,
+          "rf_shap_value": -0.07
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.6318,
+          "rf_shap_value": -0.0251
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 0.0,
+          "rf_shap_value": -0.0085
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 2.0774,
+          "ae_feature_mse": 2.1529
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.763,
+          "ae_feature_mse": 1.9198
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 4.0,
+          "ae_feature_mse": 1.1034
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.6318,
+          "ae_feature_mse": 1.0293
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "13924253ee037774",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-020",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 9.3145,
+      "mean_inter_req_sec": 5.9113,
+      "inter_req_cv": 0.5903,
+      "page_seq_entropy": 1.8702,
+      "unique_pages_ratio": 0.6746,
+      "direct_checkout_ratio": 0.2956,
+      "checkout_fill_sec": 32.298,
+      "accounts_per_ip": 1.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 226.5817,
+      "header_anomaly_score": 0.1121
+    },
+    "model_scores": {
+      "random_forest": 0.0001,
+      "autoencoder": 0.3082,
+      "isolation_forest": 0.038,
+      "rule_baseline": 0.0135,
+      "models_flagging_count": 0,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "ALLOW",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": false,
+      "policy_note": "Below 5% human-FPR review threshold; allow queue progression (eligible for random FN audit)."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.0001,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6746,
+          "rf_shap_value": 0.0014
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.8702,
+          "rf_shap_value": 0.0007
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 32.298,
+          "rf_shap_value": -0.1345
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 1.0,
+          "rf_shap_value": -0.1154
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.1121,
+          "rf_shap_value": -0.0816
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 226.5817,
+          "rf_shap_value": -0.0722
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 32.298,
+          "ae_feature_mse": 1.8307
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 226.5817,
+          "ae_feature_mse": 1.3777
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.2956,
+          "ae_feature_mse": 0.2869
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.5903,
+          "ae_feature_mse": 0.1392
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "3b9a77bba3d934c7",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-021",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 41.9128,
+      "mean_inter_req_sec": 1.2906,
+      "inter_req_cv": 0.3081,
+      "page_seq_entropy": 0.6665,
+      "unique_pages_ratio": 0.6226,
+      "direct_checkout_ratio": 0.6628,
+      "checkout_fill_sec": 9.2108,
+      "accounts_per_ip": 3.0,
+      "failed_logins": 0.0,
+      "session_duration_sec": 80.4521,
+      "header_anomaly_score": 0.4278
+    },
+    "model_scores": {
+      "random_forest": 0.8708,
+      "autoencoder": 0.4389,
+      "isolation_forest": 0.5668,
+      "rule_baseline": 0.4509,
+      "models_flagging_count": 3,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.8708,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.4278,
+          "rf_shap_value": 0.1162
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "rf_shap_value": 0.0978
+        },
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 9.2108,
+          "rf_shap_value": 0.0973
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.6628,
+          "rf_shap_value": 0.0281
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 80.4521,
+          "rf_shap_value": -0.0172
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.6665,
+          "rf_shap_value": -0.0162
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 0.0,
+          "rf_shap_value": -0.0056
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.6226,
+          "ae_feature_mse": 4.2337
+        },
+        {
+          "feature": "requests_per_min",
+          "observed_value": 41.9128,
+          "ae_feature_mse": 0.9651
+        },
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.3081,
+          "ae_feature_mse": 0.1762
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 3.0,
+          "ae_feature_mse": 0.1689
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "92ea83dec64250c8",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-022",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 12.9618,
+      "mean_inter_req_sec": 3.9022,
+      "inter_req_cv": 0.3616,
+      "page_seq_entropy": 1.8763,
+      "unique_pages_ratio": 0.2992,
+      "direct_checkout_ratio": 0.5975,
+      "checkout_fill_sec": 9.2781,
+      "accounts_per_ip": 10.0,
+      "failed_logins": 2.0,
+      "session_duration_sec": 48.6852,
+      "header_anomaly_score": 0.3872
+    },
+    "model_scores": {
+      "random_forest": 0.9397,
+      "autoencoder": 0.4318,
+      "isolation_forest": 0.6333,
+      "rule_baseline": 0.383,
+      "models_flagging_count": 3,
+      "cross_model_disagreement": true
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9397,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 9.2781,
+          "rf_shap_value": 0.1253
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 10.0,
+          "rf_shap_value": 0.1225
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 48.6852,
+          "rf_shap_value": 0.1067
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.3872,
+          "rf_shap_value": 0.0905
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 12.9618,
+          "rf_shap_value": -0.0374
+        },
+        {
+          "feature": "mean_inter_req_sec",
+          "observed_value": 3.9022,
+          "rf_shap_value": -0.0211
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.8763,
+          "rf_shap_value": -0.002
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 12.9618,
+          "ae_feature_mse": 1.5674
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 1.8763,
+          "ae_feature_mse": 1.4775
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.5975,
+          "ae_feature_mse": 1.1858
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 10.0,
+          "ae_feature_mse": 0.5751
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "18cbada7487f8023",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-023",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 53.758,
+      "mean_inter_req_sec": 1.0983,
+      "inter_req_cv": 0.2401,
+      "page_seq_entropy": 0.3744,
+      "unique_pages_ratio": 0.0583,
+      "direct_checkout_ratio": 0.9867,
+      "checkout_fill_sec": 1.0222,
+      "accounts_per_ip": 11.0,
+      "failed_logins": 5.0,
+      "session_duration_sec": 33.796,
+      "header_anomaly_score": 0.785
+    },
+    "model_scores": {
+      "random_forest": 0.9997,
+      "autoencoder": 0.9723,
+      "isolation_forest": 0.991,
+      "rule_baseline": 0.9145,
+      "models_flagging_count": 4,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9997,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 1.0222,
+          "rf_shap_value": 0.1288
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 11.0,
+          "rf_shap_value": 0.1108
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.785,
+          "rf_shap_value": 0.0936
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 33.796,
+          "rf_shap_value": 0.0773
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.3744,
+          "rf_shap_value": -0.0039
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.0583,
+          "rf_shap_value": -0.0025
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "inter_req_cv",
+          "observed_value": 0.2401,
+          "ae_feature_mse": 5.6591
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.785,
+          "ae_feature_mse": 2.9253
+        },
+        {
+          "feature": "failed_logins",
+          "observed_value": 5.0,
+          "ae_feature_mse": 2.3739
+        },
+        {
+          "feature": "direct_checkout_ratio",
+          "observed_value": 0.9867,
+          "ae_feature_mse": 2.12
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "0ca8da4358751405",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  },
+  {
+    "case_id": "RC1-CASE-024",
+    "blinding_protocol": "strict_scenario_and_label_blind_v1",
+    "blind_review_notice": "All ground-truth labels, scenario names, drop identifiers, and raw session IDs have been stripped and stored in a separate sealed key.",
+    "observed_telemetry": {
+      "requests_per_min": 80.017,
+      "mean_inter_req_sec": 0.6937,
+      "inter_req_cv": 0.1721,
+      "page_seq_entropy": 0.6996,
+      "unique_pages_ratio": 0.1951,
+      "direct_checkout_ratio": 0.973,
+      "checkout_fill_sec": 1.939,
+      "accounts_per_ip": 11.0,
+      "failed_logins": 2.0,
+      "session_duration_sec": 29.0319,
+      "header_anomaly_score": 0.8165
+    },
+    "model_scores": {
+      "random_forest": 0.9997,
+      "autoencoder": 1.0,
+      "isolation_forest": 0.9258,
+      "rule_baseline": 0.8959,
+      "models_flagging_count": 4,
+      "cross_model_disagreement": false
+    },
+    "rai_governance": {
+      "tier": "RECOMMEND_CHALLENGE",
+      "autonomous_ban_permitted": false,
+      "human_approval_required": true,
+      "policy_note": "High-risk score (>= 2% human-FPR threshold). Recommend reversible step-up verification; permanent account restriction requires human analyst authorization."
+    },
+    "xai_local_explanation": {
+      "rf_base_value": 0.4998,
+      "rf_shap_reconstructed_score": 0.9997,
+      "top_positive_risk_drivers": [
+        {
+          "feature": "checkout_fill_sec",
+          "observed_value": 1.939,
+          "rf_shap_value": 0.1288
+        },
+        {
+          "feature": "accounts_per_ip",
+          "observed_value": 11.0,
+          "rf_shap_value": 0.1107
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.8165,
+          "rf_shap_value": 0.0936
+        },
+        {
+          "feature": "session_duration_sec",
+          "observed_value": 29.0319,
+          "rf_shap_value": 0.0773
+        }
+      ],
+      "top_negative_risk_drivers": [
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.6996,
+          "rf_shap_value": -0.0039
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.1951,
+          "rf_shap_value": -0.0024
+        }
+      ],
+      "top_ae_reconstruction_errors": [
+        {
+          "feature": "requests_per_min",
+          "observed_value": 80.017,
+          "ae_feature_mse": 12.0977
+        },
+        {
+          "feature": "header_anomaly_score",
+          "observed_value": 0.8165,
+          "ae_feature_mse": 5.6137
+        },
+        {
+          "feature": "unique_pages_ratio",
+          "observed_value": 0.1951,
+          "ae_feature_mse": 4.0696
+        },
+        {
+          "feature": "page_seq_entropy",
+          "observed_value": 0.6996,
+          "ae_feature_mse": 3.9903
+        }
+      ]
+    },
+    "framework_evidence": {
+      "attack_hypothesis_ids": [],
+      "owasp_oat_candidate_ids": [
+        "OAT-005",
+        "OAT-021",
+        "OAT-019"
+      ],
+      "corroboration_status": "single_session_telemetry_only",
+      "external_idp_or_payment_corroboration": false
+    },
+    "telemetry_sha256_16": "4548af238fc60192",
+    "allowed_human_decisions": [
+      "approve",
+      "reject",
+      "escalate",
+      "request_more_evidence",
+      "defer"
+    ]
+  }
+]
