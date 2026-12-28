@@ -1,8 +1,8 @@
 {
   "release_candidate_version": "v1.0.0-rc1",
-  "generated_at_utc": "2026-12-28T11:27:12Z",
+  "generated_at_utc": "2026-12-28T11:49:30Z",
   "artifact_count": 93,
-  "artifact_tree_sha256": "43f5b91db4063a46d05c2d82afcdd9a9c777554fc2d06d5f0a10e0c1577f91ed",
+  "artifact_tree_sha256": "936cf62b132b4253edac332925e3c75b1e5177aa535047e82751af2891274971",
   "artifacts": [
     {
       "path": "requirements.txt",
@@ -46,8 +46,8 @@
     },
     {
       "path": "src/build_report_pdf.py",
-      "bytes": 31079,
-      "sha256": "defbeb4a345c4234d3091a9ce6b8efac83f8b8c0252358ab2e5eb5f48e8b445b"
+      "bytes": 31786,
+      "sha256": "ec5fc0c4eb72d5fc93dca0129e38562ca717d25f32a1d059e68f7188fb61d6cf"
     },
     {
       "path": "src/calibration.py",
@@ -367,7 +367,7 @@
     {
       "path": "results/m7_reproducibility_check.json",
       "bytes": 6016,
-      "sha256": "7ca0de121f7242ef0880505fc99d13abe25460fcef1d4fe25fd2de588846639a"
+      "sha256": "c3b986997e2cff18558aa2b435cedd0941450ba34416c8438f11f167c3af8661"
     },
     {
       "path": "results/sample_review_queue.json",
@@ -431,8 +431,8 @@
     },
     {
       "path": "report/final_report.md",
-      "bytes": 12850,
-      "sha256": "86efe78fd3b116835fa4bcb188c93ddc475acf547a68d91347631fbf679a8532"
+      "bytes": 13612,
+      "sha256": "b841c1938cc2d655e8d2f8c57bfdc85b7cfc1e36e8c818e9b6aa7378c76291ab"
     },
     {
       "path": "report/final_report_draft.md",
@@ -446,8 +446,8 @@
     },
     {
       "path": "report/final_report.pdf",
-      "bytes": 556620,
-      "sha256": "0824d0a5dfa37e1300a3908b526afaaf50328fff158905526e16eb9f02610106"
+      "bytes": 557940,
+      "sha256": "b73eccb1dfbdab84f85cc3c7b8984801a60dd5b1835913daa0a3e96a10e46ed4"
     },
     {
       "path": "report/final_report_draft.pdf",

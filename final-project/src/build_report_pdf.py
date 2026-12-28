@@ -443,16 +443,27 @@ def build_draft_report_pdf(
             fontsize=6.9,
         )
 
+        tech_note = (
+            "Chosen Technologies & Acceleration Rationale: Strictly pinned Python 3.12.16 + scikit-learn + shap + numpy/pandas "
+            "guarantees deterministic cross-OS reproduction (Windows + Ubuntu CI) with 52,994 sess/s RF throughput and <85 ms/1k "
+            "end-to-end latency on CPU. For hyperscale streaming (>100k sess/s) or GPU sequence models, the same modular scoring/XAI "
+            "stages map directly to NVIDIA Morpheus, RAPIDS cuML/cuDF, and Triton Inference Server."
+        )
+        ty = 0.425
+        for line in _wrap_block(tech_note, width=116):
+            fig.text(0.05, ty, line, fontsize=7.25, color="#243b53", va="top")
+            ty -= 0.0138
+
         _place_image(
             fig,
             FIGURES_DIR / "m6_framework_coverage_gap.png",
-            [0.05, 0.095, 0.43, 0.325],
+            [0.05, 0.080, 0.43, 0.285],
             "Figure 7: ATT&CK vs. OWASP OAT coverage gap.",
         )
         _place_image(
             fig,
             FIGURES_DIR / "m6_latency_and_throughput.png",
-            [0.52, 0.095, 0.43, 0.325],
+            [0.52, 0.080, 0.43, 0.285],
             "Figure 8: Measured CPU latency & throughput.",
         )
         _save_page(pdf, fig, 5)

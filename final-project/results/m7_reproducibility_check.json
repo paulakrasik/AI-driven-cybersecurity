@@ -1,9 +1,9 @@
 {
   "release_candidate_version": "v1.0.0-rc1",
-  "checked_at_utc": "2026-12-28T11:27:12Z",
+  "checked_at_utc": "2026-12-28T11:49:30Z",
   "python_version": "3.12.16",
   "platform": "Windows-11-10.0.26300-SP0",
-  "git_head_at_check": "d978b8f",
+  "git_head_at_check": "1470e65",
   "all_pinned_dependencies_match": true,
   "all_clean_data_replays_match": true,
   "all_model_retraining_replays_match": true,
